@@ -1,0 +1,24 @@
+{
+  "slug": "highclass-2026-05-28",
+  "client": "HighClass",
+  "title": "Relatorio HighClass - 28/05/2026",
+  "period": "28/05/2026",
+  "reportDate": "2026-05-28",
+  "primaryReport": "relatorio/index.html",
+  "publication": {
+    "status": "interno",
+    "domain": "",
+    "suggestedDomain": "highclass-28maio2026.luminus.app"
+  },
+  "notes": "Entrega diaria/pontual com Meta Ads e Forms.",
+  "tax": {
+    "provider": "Meta Ads Brasil",
+    "rate": 0.1215,
+    "components": {
+      "pisCofins": 0.0925,
+      "iss": 0.029
+    },
+    "label": "PIS/COFINS 9,25% + ISS 2,9%",
+    "calculation": "spend_with_tax = spend_without_tax * 1.1215"
+  }
+}

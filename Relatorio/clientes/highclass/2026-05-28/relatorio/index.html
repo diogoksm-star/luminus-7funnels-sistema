@@ -1,0 +1,520 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<title>Relatório HighClass — 28/05/2026</title>
+<style>
+:root {
+  --navy:#0D1B2A; --navy2:#1a3a5c; --gold:#C9A84C; --gold-light:#E8D5A3;
+  --white:#fff; --g50:#F8F9FA; --g100:#F0F2F5; --g200:#E2E8F0;
+  --g500:#64748B; --g700:#334155; --g900:#0F172A;
+  --green:#10B981; --gbg:#ECFDF5;
+  --yellow:#F59E0B; --ybg:#FFFBEB;
+  --red:#EF4444; --rbg:#FEF2F2;
+  --blue:#3B82F6; --bbg:#EFF6FF;
+}
+*{margin:0;padding:0;box-sizing:border-box;}
+body{font-family:'Segoe UI',Arial,sans-serif;background:var(--g50);color:var(--g900);font-size:13px;line-height:1.6;}
+
+/* COVER */
+.cover{background:linear-gradient(135deg,var(--navy) 0%,var(--navy2) 100%);color:var(--white);padding:56px 50px 40px;position:relative;overflow:hidden;}
+.cover::before{content:'';position:absolute;top:-80px;right:-80px;width:350px;height:350px;border-radius:50%;background:rgba(201,168,76,.07);}
+.cover::after{content:'';position:absolute;bottom:-60px;left:-40px;width:200px;height:200px;border-radius:50%;background:rgba(201,168,76,.05);}
+.badge{display:inline-block;background:var(--gold);color:var(--navy);font-weight:700;font-size:10px;letter-spacing:1.5px;text-transform:uppercase;padding:4px 12px;border-radius:4px;margin-bottom:18px;}
+.cover h1{font-size:34px;font-weight:700;line-height:1.2;margin-bottom:6px;}
+.cover h1 span{color:var(--gold);}
+.cover p{color:rgba(255,255,255,.65);font-size:14px;margin-bottom:36px;}
+.cover-meta{display:flex;gap:36px;border-top:1px solid rgba(255,255,255,.12);padding-top:24px;flex-wrap:wrap;}
+.cover-meta-item label{display:block;font-size:10px;color:rgba(255,255,255,.45);text-transform:uppercase;letter-spacing:1px;margin-bottom:3px;}
+.cover-meta-item value{display:block;font-size:17px;font-weight:700;color:var(--gold-light);}
+
+/* LAYOUT */
+.container{max-width:1080px;margin:0 auto;padding:36px 28px;}
+
+/* SECTION */
+.section{margin-bottom:44px;}
+.section-header{display:flex;align-items:center;gap:10px;margin-bottom:18px;padding-bottom:12px;border-bottom:2px solid var(--g200);}
+.section-icon{width:30px;height:30px;background:var(--navy);border-radius:7px;display:flex;align-items:center;justify-content:center;font-size:14px;flex-shrink:0;}
+.section-title{font-size:17px;font-weight:700;color:var(--navy);}
+.section-sub{font-size:12px;color:var(--g500);margin-top:1px;}
+
+/* KPI GRID */
+.kpi-grid{display:grid;grid-template-columns:repeat(5,1fr);gap:14px;margin-bottom:30px;}
+.kpi-card{background:var(--white);border-radius:11px;padding:18px;box-shadow:0 1px 3px rgba(0,0,0,.06);border:1px solid var(--g200);border-top:3px solid var(--g200);}
+.kpi-card.t-gold{border-top-color:var(--gold);}
+.kpi-card.t-green{border-top-color:var(--green);}
+.kpi-card.t-blue{border-top-color:var(--blue);}
+.kpi-card.t-red{border-top-color:var(--red);}
+.kpi-label{font-size:10px;font-weight:700;color:var(--g500);text-transform:uppercase;letter-spacing:.8px;margin-bottom:8px;}
+.kpi-value{font-size:21px;font-weight:700;color:var(--navy);margin-bottom:3px;}
+.kpi-note{font-size:11px;color:var(--g500);}
+
+/* CAMPAIGN CARD */
+.camp-card{background:var(--white);border-radius:11px;border:1px solid var(--g200);box-shadow:0 1px 3px rgba(0,0,0,.05);margin-bottom:22px;overflow:hidden;}
+.camp-head{background:var(--navy);color:var(--white);padding:13px 18px;display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;}
+.camp-name{font-size:13px;font-weight:700;}
+.camp-file{font-size:10px;color:rgba(255,255,255,.45);font-family:monospace;margin-top:2px;}
+.camp-spend{font-size:15px;font-weight:700;color:var(--gold-light);white-space:nowrap;}
+.camp-stats{display:grid;grid-template-columns:repeat(6,1fr);padding:14px 18px;gap:12px;border-bottom:1px solid var(--g100);}
+.cs label{font-size:10px;color:var(--g500);text-transform:uppercase;letter-spacing:.6px;display:block;margin-bottom:1px;}
+.cs value{font-size:14px;font-weight:700;color:var(--navy);}
+.cs.good value{color:var(--green);}
+.cs.bad value{color:var(--red);}
+
+/* TABLE */
+.tw{overflow-x:auto;padding:0 18px 18px;}
+table{width:100%;border-collapse:collapse;font-size:12px;}
+th{background:var(--g50);color:var(--g700);font-weight:700;text-align:left;padding:8px 9px;border-bottom:2px solid var(--g200);font-size:10px;text-transform:uppercase;letter-spacing:.5px;white-space:nowrap;}
+td{padding:7px 9px;border-bottom:1px solid var(--g100);color:var(--g700);vertical-align:middle;}
+tr:last-child td{border-bottom:none;}
+tr:hover td{background:var(--g50);}
+.td-name{font-weight:600;color:var(--navy);}
+.td-r{text-align:right;}
+.td-c{text-align:center;}
+
+/* BADGES */
+.bdg{display:inline-block;padding:2px 8px;border-radius:20px;font-size:10px;font-weight:700;}
+.bdg-green{background:var(--gbg);color:#059669;}
+.bdg-yellow{background:var(--ybg);color:#D97706;}
+.bdg-red{background:var(--rbg);color:#DC2626;}
+.bdg-gray{background:var(--g100);color:var(--g500);}
+.bdg-gold{background:#FEF3C7;color:#92400E;}
+.bdg-blue{background:var(--bbg);color:#1D4ED8;}
+.bdg-navy{background:var(--navy);color:var(--gold-light);}
+
+/* ALERT */
+.alert{border-radius:8px;padding:11px 14px;margin-bottom:10px;font-size:12px;border-left:3px solid;}
+.alert-green{background:var(--gbg);border-color:var(--green);color:#065F46;}
+.alert-yellow{background:var(--ybg);border-color:var(--yellow);color:#92400E;}
+.alert-red{background:var(--rbg);border-color:var(--red);color:#991B1B;}
+.alert-blue{background:var(--bbg);border-color:var(--blue);color:#1E40AF;}
+.alert strong{font-weight:700;}
+
+/* RANK */
+.rn{display:inline-flex;width:20px;height:20px;border-radius:50%;background:var(--navy);color:#fff;font-size:10px;font-weight:700;align-items:center;justify-content:center;}
+.rn.g{background:var(--gold);color:var(--navy);}
+.rn.s{background:#94A3B8;}
+.rn.b{background:#CD7F32;}
+
+/* 2-COL */
+.two-col{display:grid;grid-template-columns:1fr 1fr;gap:20px;}
+.box-card{background:var(--white);border-radius:11px;border:1px solid var(--g200);padding:18px;}
+.box-card h4{font-size:13px;font-weight:700;color:var(--navy);margin-bottom:12px;padding-bottom:10px;border-bottom:1px solid var(--g100);}
+
+/* DIVIDER */
+.divider{height:1px;background:var(--g200);margin:32px 0;}
+
+/* FOOTER */
+footer{background:var(--navy);color:rgba(255,255,255,.4);text-align:center;padding:18px;font-size:11px;margin-top:40px;}
+
+@media print{
+  body{background:#fff;}
+  .camp-card,.kpi-card,.box-card{box-shadow:none;}
+  .cover,.camp-head{-webkit-print-color-adjust:exact;print-color-adjust:exact;}
+}
+
+
+
+.tax-section{margin:0 0 32px;}
+.tax-eyebrow{font-size:11px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:var(--gold,#B8860B);margin-bottom:8px;}
+.tax-title{font-size:22px;font-weight:900;color:var(--black,#0A0A0A);margin:0 0 6px;}
+.tax-sub{font-size:13px;color:var(--g600,#525252);margin:0 0 18px;line-height:1.5;}
+.tax-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;}
+.tax-card{background:var(--white,#FFFFFF);border:1px solid var(--border,#E5E5E5);border-radius:18px;padding:18px;box-shadow:0 14px 40px rgba(0,0,0,.06);}
+.tax-card.tax-total{border-color:rgba(184,134,11,.35);box-shadow:0 16px 50px rgba(184,134,11,.12);}
+.tax-label{font-size:11px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--g500,#737373);margin-bottom:10px;}
+.tax-value{font-size:26px;font-weight:900;color:var(--black,#0A0A0A);letter-spacing:-.03em;}
+.tax-card.tax-total .tax-value{color:var(--gold-dark,#8B6508);}
+.tax-note{margin-top:12px;border-radius:14px;background:rgba(184,134,11,.08);border:1px solid rgba(184,134,11,.18);padding:12px 14px;color:var(--g700,#404040);font-size:12px;line-height:1.55;}
+@media(max-width:800px){.tax-grid{grid-template-columns:1fr}.tax-value{font-size:24px}}
+</style>
+</head>
+<body>
+
+<!-- ═══════════════ CAPA ═══════════════ -->
+<div class="cover">
+  <div class="badge">Relatório de Performance</div>
+  <h1>HighClass — <span>28 de Maio 2026</span></h1>
+  <p>Análise do dia 28/05/2026 · Campanhas, criativos e formulários Respondi</p>
+  <div class="cover-meta">
+    <div class="cover-meta-item"><label>Investimento Total</label><value>R$ 56,05</value></div>
+    <div class="cover-meta-item"><label>Campanha Ativa</label><value>1</value></div>
+    <div class="cover-meta-item"><label>Formulários (Pago)</label><value>2</value></div>
+    <div class="cover-meta-item"><label>Formulários (Orgânico)</label><value>1</value></div>
+    <div class="cover-meta-item"><label>Qualificados Respondi</label><value>1</value></div>
+    <div class="cover-meta-item"><label>CPQ</label><value>R$ 56,05</value></div>
+    <div class="cover-meta-item"><label>Período</label><value>28/05/2026</value></div>
+  </div>
+</div>
+
+<div class="container">
+
+
+
+<section class="section tax-section" data-luminus-meta-tax="12.15">
+  <div class="tax-eyebrow">Tributacao Meta Ads Brasil</div>
+  <h2 class="tax-title">Investimento com e sem imposto</h2>
+  <p class="tax-sub">Camada operacional para leitura financeira do trafego pago. O gasto principal segue como valor de midia sem imposto; abaixo fica o impacto estimado da taxa informada.</p>
+  <div class="tax-grid">
+    <div class="tax-card">
+      <div class="tax-label">Gasto sem imposto</div>
+      <div class="tax-value">R$ 56,05</div>
+    </div>
+    <div class="tax-card">
+      <div class="tax-label">Imposto estimado 12,15%</div>
+      <div class="tax-value">R$ 6,81</div>
+    </div>
+    <div class="tax-card tax-total">
+      <div class="tax-label">Gasto com imposto</div>
+      <div class="tax-value">R$ 62,86</div>
+    </div>
+  </div>
+  <div class="tax-note">Calculo aplicado: gasto com imposto = gasto de midia x 1,1215. Composicao usada: PIS/COFINS 9,25% + ISS 2,9%. Conferir sempre com a cobranca/fatura oficial da conta de anuncios.</div>
+</section>
+<!-- ═══════════════ SEÇÃO 1: KPIs GERAIS ═══════════════ -->
+<div class="section">
+  <div class="section-header">
+    <div class="section-icon">📊</div>
+    <div><div class="section-title">Resumo Executivo</div><div class="section-sub">Métricas consolidadas do dia 28/05/2026</div></div>
+  </div>
+
+  <div class="kpi-grid">
+    <div class="kpi-card t-gold">
+      <div class="kpi-label">Investimento Total</div>
+      <div class="kpi-value">R$ 56,05</div>
+      <div class="kpi-note">1 campanha ativa</div>
+    </div>
+    <div class="kpi-card t-blue">
+      <div class="kpi-label">Impressões</div>
+      <div class="kpi-value">300</div>
+      <div class="kpi-note">CPM R$ 186,83</div>
+    </div>
+    <div class="kpi-card">
+      <div class="kpi-label">Cliques no Link</div>
+      <div class="kpi-value">4</div>
+      <div class="kpi-note">CTR 1,33%</div>
+    </div>
+    <div class="kpi-card t-green">
+      <div class="kpi-label">Forms Totais</div>
+      <div class="kpi-value">3</div>
+      <div class="kpi-note">2 pagos · 1 orgânico (IG)</div>
+    </div>
+    <div class="kpi-card t-red">
+      <div class="kpi-label">Qualificados (Respondi)</div>
+      <div class="kpi-value">1</div>
+      <div class="kpi-note">CPQ R$ 56,05 · via HK1 CP4 CTA1</div>
+    </div>
+  </div>
+
+  <div class="alert alert-blue">
+    <strong>Como ler este relatório:</strong> "Qualificados" = conversões do pixel Respondi (<code>RespondiConversion</code>) registradas no Gerenciador de Anúncios. Esses eventos disparam quando o lead passa pelo crivo de qualificação no formulário Respondi. A coluna "Forms" considera todos os preenchimentos rastreados via UTM no arquivo de aplicação.
+  </div>
+  <div class="alert alert-yellow">
+    <strong>Anúncio HK3 CP2 CTA4(1) não entregou:</strong> Zero impressões e zero gasto no dia — o anúncio estava ativo mas não recebeu verba da campanha. Provavelmente em fase de revisão ou sem prioridade no leilão.
+  </div>
+</div>
+
+<!-- ═══════════════ SEÇÃO 2: VISÃO GERAL DAS CAMPANHAS ═══════════════ -->
+<div class="section">
+  <div class="section-header">
+    <div class="section-icon">🎯</div>
+    <div><div class="section-title">Visão Geral das Campanhas</div><div class="section-sub">Campanha do dia com seus anúncios vinculados</div></div>
+  </div>
+
+  <div class="tw" style="padding:0 0 18px;">
+    <table>
+      <thead>
+        <tr>
+          <th>Campanha</th>
+          <th>Anúncios</th>
+          <th class="td-r">Gasto</th>
+          <th class="td-r">Impressões</th>
+          <th class="td-r">Cliques</th>
+          <th class="td-r">CTR</th>
+          <th class="td-r">Conv.</th>
+          <th>Tipo Conv.</th>
+          <th class="td-r">CPQ</th>
+          <th class="td-r">Forms</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td class="td-name">[LEADS] 28/05 [APLICAÇÃO]</td>
+          <td><span class="bdg bdg-navy">3 anúncios</span></td>
+          <td class="td-r">R$ 56,05</td>
+          <td class="td-r">300</td>
+          <td class="td-r">4</td>
+          <td class="td-r">1,33%</td>
+          <td class="td-r"><strong>1</strong></td>
+          <td><span class="bdg bdg-gold">Respondi</span></td>
+          <td class="td-r"><span class="bdg bdg-yellow">R$ 56,05</span></td>
+          <td class="td-r">2</td>
+        </tr>
+        <tr>
+          <td class="td-name">Orgânico (Instagram)</td>
+          <td><span class="bdg bdg-gray">link_in_bio</span></td>
+          <td class="td-r">—</td>
+          <td class="td-r">—</td>
+          <td class="td-r">—</td>
+          <td class="td-r">—</td>
+          <td class="td-r">—</td>
+          <td><span class="bdg bdg-gray">Sem pixel</span></td>
+          <td class="td-r">—</td>
+          <td class="td-r">1</td>
+        </tr>
+        <tr style="background:var(--g50);font-weight:700;">
+          <td colspan="2"><strong>TOTAL</strong></td>
+          <td class="td-r">R$ 56,05</td>
+          <td class="td-r">300</td>
+          <td class="td-r">4</td>
+          <td class="td-r">1,33%</td>
+          <td class="td-r">1 Respondi</td>
+          <td></td>
+          <td class="td-r">R$ 56,05</td>
+          <td class="td-r">3</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+  <div style="display:flex;gap:12px;flex-wrap:wrap;">
+    <span class="bdg bdg-green">Verde = CPQ ≤ R$30</span>
+    <span class="bdg bdg-yellow">Amarelo = CPQ R$30–65</span>
+    <span class="bdg bdg-red">Vermelho = CPQ > R$65</span>
+    <span class="bdg bdg-gray">Cinza = sem conversão Respondi</span>
+  </div>
+</div>
+
+<!-- ═══════════════ SEÇÃO 3: CAMPANHA DETALHADA ═══════════════ -->
+<div class="section">
+  <div class="section-header">
+    <div class="section-icon">📋</div>
+    <div><div class="section-title">Campanha + Criativos Detalhados</div><div class="section-sub">Anúncios com gastos e conversões individuais</div></div>
+  </div>
+
+  <!-- C1: LEADS 28/05 APLICAÇÃO -->
+  <div class="camp-card">
+    <div class="camp-head">
+      <div>
+        <div class="camp-name">[LEADS] 28/05 [APLICAÇÃO]</div>
+        <div class="camp-file">arquivo → HC---01-Anúncios-28-de-mai-de-2026.csv · orçamento: R$50/dia · status: active</div>
+      </div>
+      <div class="camp-spend">R$ 56,05</div>
+    </div>
+    <div class="camp-stats">
+      <div class="cs"><label>Impressões</label><value>300</value></div>
+      <div class="cs"><label>Cliques no Link</label><value>4</value></div>
+      <div class="cs"><label>CTR</label><value>1,33%</value></div>
+      <div class="cs"><label>CPM</label><value>R$ 186,83</value></div>
+      <div class="cs good"><label>Qualificados</label><value>1</value></div>
+      <div class="cs"><label>CPQ</label><value>R$ 56,05</value></div>
+    </div>
+    <div class="tw">
+      <table>
+        <thead><tr>
+          <th>#</th><th>Anúncio</th><th class="td-r">Gasto</th><th class="td-r">Impressões</th><th class="td-r">Cliques</th><th class="td-r">CTR</th><th class="td-r">Conv.</th><th class="td-r">CPQ</th><th class="td-r">LPV</th>
+        </tr></thead>
+        <tbody>
+          <tr style="background:#ECFDF5;">
+            <td class="td-c"><span class="rn g">1</span></td>
+            <td class="td-name">HK1 CP4 CTA1 ⭐</td>
+            <td class="td-r">R$ 49,64</td>
+            <td class="td-r">286</td>
+            <td class="td-r">4</td>
+            <td class="td-r">1,40%</td>
+            <td class="td-c"><strong>1</strong></td>
+            <td class="td-r"><span class="bdg bdg-yellow">R$ 49,64</span></td>
+            <td class="td-c">3</td>
+          </tr>
+          <tr>
+            <td class="td-c"><span class="rn">2</span></td>
+            <td class="td-name">HK1 CP5 CTA1-</td>
+            <td class="td-r">R$ 6,41</td>
+            <td class="td-r">14</td>
+            <td class="td-r">0</td>
+            <td class="td-r">—</td>
+            <td class="td-c">—</td>
+            <td class="td-c">—</td>
+            <td class="td-c">—</td>
+          </tr>
+          <tr>
+            <td class="td-c"><span class="rn">3</span></td>
+            <td class="td-name">HK3 CP2 CTA4(1)</td>
+            <td class="td-r">R$ 0,00</td>
+            <td class="td-r">0</td>
+            <td class="td-r">0</td>
+            <td class="td-r">—</td>
+            <td class="td-c">—</td>
+            <td class="td-c">—</td>
+            <td class="td-c">—</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+    <div style="padding:0 18px 14px;">
+      <div class="alert alert-green"><strong>HK1 CP4 CTA1</strong> foi o único anúncio a entregar de verdade: concentrou 88,6% do gasto (R$ 49,64), gerou os 4 cliques no link, as 3 visualizações de página de destino e a única qualificação Respondi do dia. CPM alto (R$ 173,57) — audiência pequena ou muito disputada.</div>
+      <div class="alert alert-yellow"><strong>HK1 CP5 CTA1-</strong> gastou R$ 6,41 sem gerar nenhum clique (14 impressões, CPM R$ 457,86) — performance muito fraca. Avaliar pausar ou substituir o criativo.</div>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════════════ SEÇÃO 4: FORMULÁRIOS (APLICAÇÃO) ═══════════════ -->
+<div class="section">
+  <div class="section-header">
+    <div class="section-icon">📝</div>
+    <div><div class="section-title">Formulários de Aplicação — 28/05</div><div class="section-sub">Leads que preencheram o formulário Respondi no dia</div></div>
+  </div>
+
+  <div class="tw" style="padding:0 0 18px;">
+    <table>
+      <thead>
+        <tr>
+          <th>#</th>
+          <th>Nome</th>
+          <th>Profissão</th>
+          <th>Renda</th>
+          <th>Capital Disponível</th>
+          <th>Prazo p/ Resultado</th>
+          <th>Origem</th>
+          <th>Anúncio / Placement</th>
+          <th class="td-c">Pontuação</th>
+          <th class="td-c">Status</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td class="td-c"><span class="rn">1</span></td>
+          <td class="td-name">Éster Moia Wille</td>
+          <td>—</td>
+          <td>—</td>
+          <td>—</td>
+          <td>—</td>
+          <td><span class="bdg bdg-gold">Pago</span></td>
+          <td style="font-size:11px;">HK1 CP4 CTA1 · Facebook Reels</td>
+          <td class="td-c">0</td>
+          <td class="td-c"><span class="bdg bdg-red">Incompleto</span></td>
+        </tr>
+        <tr>
+          <td class="td-c"><span class="rn">2</span></td>
+          <td class="td-name">Marco</td>
+          <td>Motoboy</td>
+          <td>Até R$ 5 mil</td>
+          <td>Até R$ 10 mil</td>
+          <td>Imediato (30 dias)</td>
+          <td><span class="bdg bdg-gray">Orgânico</span></td>
+          <td style="font-size:11px;">Instagram · link_in_bio</td>
+          <td class="td-c">0</td>
+          <td class="td-c"><span class="bdg bdg-red">Baixo perfil</span></td>
+        </tr>
+        <tr style="background:#ECFDF5;">
+          <td class="td-c"><span class="rn g">3</span></td>
+          <td class="td-name">Edson ⭐</td>
+          <td>Autônomo</td>
+          <td>R$ 6k – R$ 12k</td>
+          <td>R$ 30k – R$ 100k</td>
+          <td>Médio prazo (6 meses)</td>
+          <td><span class="bdg bdg-gold">Pago</span></td>
+          <td style="font-size:11px;">HK1 CP4 CTA1 · Instagram Reels</td>
+          <td class="td-c">0</td>
+          <td class="td-c"><span class="bdg bdg-yellow">A qualificar</span></td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="two-col">
+    <div class="box-card">
+      <h4>Análise dos Leads</h4>
+      <div class="alert alert-red" style="margin-bottom:8px;">
+        <strong>Éster:</strong> Formulário enviado sem preencher nenhuma resposta. Provavelmente clicou no anúncio e enviou o form em branco. Não qualificável.
+      </div>
+      <div class="alert alert-red" style="margin-bottom:8px;">
+        <strong>Marco:</strong> Perfil abaixo do mínimo — renda até R$5k e capital até R$10k. Veio pelo orgânico (link_in_bio do IG), sem atribuição de anúncio. Não qualificado.
+      </div>
+      <div class="alert alert-green">
+        <strong>Edson:</strong> Autônomo, renda R$6–12k, capital disponível R$30–100k, prazo realista (6 meses). Melhor perfil do dia. Veio via HK1 CP4 CTA1 no Instagram Reels — provável candidato à qualificação Respondi registrada no pixel.
+      </div>
+    </div>
+    <div class="box-card">
+      <h4>Qualificação Respondi (Pixel)</h4>
+      <p style="font-size:12px;color:var(--g500);margin-bottom:12px;">O Gerenciador registrou <strong>1 RespondiConversion</strong> no dia — atribuída ao anúncio HK1 CP4 CTA1 (único com conversão).</p>
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;">
+        <div style="background:var(--g50);border-radius:8px;padding:12px;">
+          <div style="font-size:10px;color:var(--g500);text-transform:uppercase;letter-spacing:.6px;margin-bottom:4px;">Forms pagos</div>
+          <div style="font-size:22px;font-weight:700;color:var(--navy);">2</div>
+          <div style="font-size:11px;color:var(--g500);">Éster + Edson (fbclid)</div>
+        </div>
+        <div style="background:var(--g50);border-radius:8px;padding:12px;">
+          <div style="font-size:10px;color:var(--g500);text-transform:uppercase;letter-spacing:.6px;margin-bottom:4px;">Qualificados Pixel</div>
+          <div style="font-size:22px;font-weight:700;color:var(--green);">1</div>
+          <div style="font-size:11px;color:var(--g500);">Taxa de qualif. 50% (pagos)</div>
+        </div>
+        <div style="background:var(--g50);border-radius:8px;padding:12px;">
+          <div style="font-size:10px;color:var(--g500);text-transform:uppercase;letter-spacing:.6px;margin-bottom:4px;">Forms orgânicos</div>
+          <div style="font-size:22px;font-weight:700;color:var(--navy);">1</div>
+          <div style="font-size:11px;color:var(--g500);">Marco (link_in_bio IG)</div>
+        </div>
+        <div style="background:var(--g50);border-radius:8px;padding:12px;">
+          <div style="font-size:10px;color:var(--g500);text-transform:uppercase;letter-spacing:.6px;margin-bottom:4px;">CPQ (pago)</div>
+          <div style="font-size:22px;font-weight:700;color:var(--yellow);">R$ 56,05</div>
+          <div style="font-size:11px;color:var(--g500);">Meta orçamentária: ok</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════════════ SEÇÃO 5: ANÁLISE E RECOMENDAÇÕES ═══════════════ -->
+<div class="section">
+  <div class="section-header">
+    <div class="section-icon">💡</div>
+    <div><div class="section-title">Análise e Recomendações</div><div class="section-sub">Diagnóstico do dia e próximos passos</div></div>
+  </div>
+
+  <div class="two-col">
+    <div>
+      <div class="alert alert-green" style="margin-bottom:8px;">
+        <strong>O que funcionou:</strong> HK1 CP4 CTA1 provou ser o criativo principal — entregou a única conversão do dia com CPQ de R$ 49,64, dentro da meta. Placement Instagram Reels gerou o lead mais qualificado (Edson).
+      </div>
+      <div class="alert alert-yellow" style="margin-bottom:8px;">
+        <strong>Atenção:</strong> CPM alto (R$ 173–186) indica audiência pequena ou saturada. Com apenas 253 pessoas no alcance e orçamento de R$ 50/dia, a escala é limitada. Considerar expandir a segmentação ou aumentar o orçamento com cautela.
+      </div>
+      <div class="alert alert-red">
+        <strong>Pausar / Avaliar:</strong> HK1 CP5 CTA1- gastou R$ 6,41 com CPM de R$ 457,86 e zero cliques. Performance muito abaixo — criativo ou segmentação não está ressonando. Recomenda-se pausar ou substituir.
+      </div>
+    </div>
+    <div>
+      <div class="box-card">
+        <h4>Comparativo: dia vs. tendência do mês</h4>
+        <div style="font-size:12px;color:var(--g700);line-height:1.8;">
+          <div style="display:flex;justify-content:space-between;padding:5px 0;border-bottom:1px solid var(--g100);">
+            <span>CPM médio maio</span><span style="font-weight:700;">R$ 47,19</span>
+          </div>
+          <div style="display:flex;justify-content:space-between;padding:5px 0;border-bottom:1px solid var(--g100);">
+            <span>CPM em 28/05</span><span style="font-weight:700;color:var(--red);">R$ 186,83 (+296%)</span>
+          </div>
+          <div style="display:flex;justify-content:space-between;padding:5px 0;border-bottom:1px solid var(--g100);">
+            <span>CPQ médio maio</span><span style="font-weight:700;">R$ 60,20</span>
+          </div>
+          <div style="display:flex;justify-content:space-between;padding:5px 0;border-bottom:1px solid var(--g100);">
+            <span>CPQ em 28/05</span><span style="font-weight:700;color:var(--yellow);">R$ 56,05 (–7%)</span>
+          </div>
+          <div style="display:flex;justify-content:space-between;padding:5px 0;">
+            <span>Taxa qualif. média</span><span style="font-weight:700;">41,8%</span>
+          </div>
+        </div>
+        <div class="alert alert-blue" style="margin-top:12px;">
+          O CPQ de R$ 56,05 está <strong>ligeiramente abaixo da média do mês</strong> (R$ 60,20), sinal positivo para um único dia. O CPM, porém, está bem acima — o algoritmo ainda está em fase de aprendizado nessa campanha nova de 28/05.
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+</div><!-- /container -->
+
+<footer>
+  HighClass · Relatório gerado automaticamente · 28/05/2026 · Fonte: Meta Ads Manager + Respondi
+</footer>
+
+</body>
+</html>

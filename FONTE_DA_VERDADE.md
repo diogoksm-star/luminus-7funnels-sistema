@@ -1,0 +1,73 @@
+# Fonte da Verdade — Conteúdo & Terminologia luminus
+
+> Documento de referência obrigatória antes de escrever **qualquer** conteúdo no ecossistema (páginas, mocks, copy, dados, documentos renderizados). Evita reintroduzir nomenclatura aposentada.
+
+---
+
+## ⛔ Termos APOSENTADOS — nunca usar
+
+A arquitetura de oferta v1 usava o modelo **SCAN / BUILD / RUN** (RUN Core, RUN Growth) e **STACK**. **Esse modelo não existe mais.** Misturava projeto pontual com operação recorrente e gerava nomenclatura bifurcada (público vs interno).
+
+| ❌ Aposentado | ✅ Usar agora |
+|---|---|
+| SCAN | **Diagnóstico** (call gratuita pós-aplicação) ou **Diagnóstico das 5 camadas do FLUXO™** |
+| BUILD | **Projetos de Implementação** (Oferta, Landing Page, Tracking, Automação) |
+| RUN / RUN Core / RUN Growth | **FLUXO Essencial / FLUXO Core / FLUXO Scale** (serviço recorrente) |
+| STACK | (não tem equivalente — era o pacote completo; hoje é FLUXO Scale + projetos) |
+| 7Funnels / 7FUNNELS | **luminus** (sempre caixa baixa) |
+| Accent azul `#3B82F6` | Dourado **`#C9A227`** |
+
+Se encontrar qualquer um desses termos em conteúdo, mock ou copy: **corrigir**.
+
+---
+
+## ✅ Arquitetura de Oferta atual (v2.0 — maio 2026)
+
+### Serviços recorrentes — Sistema FLUXO™
+| Plano | Investimento | ICP |
+|---|---|---|
+| FLUXO Essencial | R$2.500/mês | R$30–50k/mês |
+| FLUXO Core | R$3.500/mês | R$40–100k/mês |
+| FLUXO Scale | R$4.800/mês | R$80–200k/mês |
+
+Contrato inicial 90 dias · renovação mensal automática · cancelamento 15 dias · mídia fora do fee.
+
+### Projetos de Implementação (sob demanda, escopo separado)
+| Projeto | Investimento | Prazo |
+|---|---|---|
+| Projeto de Oferta | R$2.500–4.000 | 10 dias úteis |
+| Projeto de Landing Page | R$1.800–3.000 | 7 dias úteis |
+| Projeto de Tracking | R$1.200–1.800 | 5 dias úteis |
+| Projeto de Automação | R$2.000–3.000 | 10 dias úteis |
+
+### Fluxo de entrada
+`Aplicação luminus → Score interno → Diagnóstico (call 30–45min, gratuita) → Proposta → Onboarding em 7 dias`
+
+---
+
+## Vocabulário proprietário (usar exatamente assim)
+
+- **Sistema FLUXO™** — a metodologia. Nunca "método", "processo", "framework".
+- **Arquitetura de Receita** — a categoria. Nunca "agência", "consultoria".
+- **Aplicação luminus** — entrada seletiva. Nunca "formulário de contato".
+- **Diagnóstico** — a call gratuita. Nunca "reunião", "call de vendas".
+- **FLUXO Essencial / Core / Scale** — sempre com "FLUXO".
+- **Projetos de Implementação** — escopo único, separado do recorrente.
+
+---
+
+## Arquivos autoritativos (fonte de conteúdo)
+
+| Tema | Arquivo |
+|---|---|
+| Marca / design tokens | `marca/luminus/luminus_brand_guide.md` |
+| Oferta | `comercial/7_funnels_produtos_entregaveis.md` |
+| Terminologia / decisão de oferta | memória `project-offer-architecture` |
+
+> ⚠️ Arquivos antigos com `entregaveis/` (SCAN/BUILD/RUN/STACK) estão **vazios/aposentados** — não usar como fonte. O PRD original (`PRD_ecossistema_luminus.md`) ainda contém referências a esses entregáveis; tratá-las como obsoletas.
+
+---
+
+## Tom de voz (resumo)
+
+Frases curtas, peso por palavra. Afirmações, não promessas. Diagnostica antes de prescrever. Nunca "vamos juntos transformar", nunca "confira abaixo", nunca lista de dicas. Exemplos da marca: *"Autoridade sem sistema vira conteúdo." · "A diferença é sistema."*

@@ -1,0 +1,992 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<title>Relatório Clube Carvão — 01/06/2026</title>
+<style>
+:root {
+  --ember:#D4501A; --ember2:#A03A10; --ember-light:#F4A97A;
+  --charcoal:#1A1A18; --charcoal2:#2C2C25; --charcoal3:#3D3D35;
+  --white:#fff; --g50:#F8F8F6; --g100:#F0F0EC; --g200:#E2E2DA;
+  --g500:#6A6A60; --g700:#3A3A30; --g900:#1A1A12;
+  --green:#10B981; --gbg:#ECFDF5;
+  --yellow:#F59E0B; --ybg:#FFFBEB;
+  --red:#EF4444; --rbg:#FEF2F2;
+  --blue:#3B82F6; --bbg:#EFF6FF;
+  --gold:#C9A84C; --gold-light:#E8D5A3;
+}
+*{margin:0;padding:0;box-sizing:border-box;}
+body{font-family:'Segoe UI',Arial,sans-serif;background:var(--g50);color:var(--g900);font-size:13px;line-height:1.6;}
+
+.cover{background:linear-gradient(135deg,var(--charcoal) 0%,var(--charcoal2) 60%,var(--charcoal3) 100%);color:var(--white);padding:56px 50px 40px;position:relative;overflow:hidden;}
+.cover::before{content:'';position:absolute;top:-80px;right:-80px;width:350px;height:350px;border-radius:50%;background:rgba(212,80,26,.10);}
+.cover::after{content:'';position:absolute;bottom:-60px;left:-40px;width:200px;height:200px;border-radius:50%;background:rgba(201,168,76,.06);}
+.badge{display:inline-block;background:var(--ember);color:var(--white);font-weight:700;font-size:10px;letter-spacing:1.5px;text-transform:uppercase;padding:4px 12px;border-radius:4px;margin-bottom:18px;}
+.cover h1{font-size:34px;font-weight:700;line-height:1.2;margin-bottom:6px;}
+.cover h1 span{color:var(--ember-light);}
+.cover p{color:rgba(255,255,255,.65);font-size:14px;margin-bottom:36px;}
+.cover-meta{display:flex;gap:36px;border-top:1px solid rgba(255,255,255,.12);padding-top:24px;flex-wrap:wrap;}
+.cover-meta-item label{display:block;font-size:10px;color:rgba(255,255,255,.45);text-transform:uppercase;letter-spacing:1px;margin-bottom:3px;}
+.cover-meta-item value{display:block;font-size:17px;font-weight:700;color:var(--gold-light);}
+
+.container{max-width:1080px;margin:0 auto;padding:36px 28px;}
+
+.section{margin-bottom:44px;}
+.section-header{display:flex;align-items:center;gap:10px;margin-bottom:18px;padding-bottom:12px;border-bottom:2px solid var(--g200);}
+.section-icon{width:30px;height:30px;background:var(--charcoal);border-radius:7px;display:flex;align-items:center;justify-content:center;font-size:14px;flex-shrink:0;}
+.section-title{font-size:17px;font-weight:700;color:var(--charcoal);}
+.section-sub{font-size:12px;color:var(--g500);margin-top:1px;}
+
+.kpi-grid{display:grid;grid-template-columns:repeat(5,1fr);gap:14px;margin-bottom:30px;}
+.kpi-card{background:var(--white);border-radius:11px;padding:18px;box-shadow:0 1px 3px rgba(0,0,0,.06);border:1px solid var(--g200);border-top:3px solid var(--g200);}
+.kpi-card.t-ember{border-top-color:var(--ember);}
+.kpi-card.t-green{border-top-color:var(--green);}
+.kpi-card.t-blue{border-top-color:var(--blue);}
+.kpi-card.t-gold{border-top-color:var(--gold);}
+.kpi-card.t-red{border-top-color:var(--red);}
+.kpi-label{font-size:10px;font-weight:700;color:var(--g500);text-transform:uppercase;letter-spacing:.8px;margin-bottom:8px;}
+.kpi-value{font-size:21px;font-weight:700;color:var(--charcoal);margin-bottom:3px;}
+.kpi-note{font-size:11px;color:var(--g500);}
+
+.camp-card{background:var(--white);border-radius:11px;border:1px solid var(--g200);box-shadow:0 1px 3px rgba(0,0,0,.05);margin-bottom:22px;overflow:hidden;}
+.camp-head{background:var(--charcoal);color:var(--white);padding:13px 18px;display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;}
+.camp-name{font-size:13px;font-weight:700;}
+.camp-file{font-size:10px;color:rgba(255,255,255,.45);font-family:monospace;margin-top:2px;}
+.camp-spend{font-size:15px;font-weight:700;color:var(--gold-light);white-space:nowrap;}
+.camp-stats{display:grid;grid-template-columns:repeat(6,1fr);padding:14px 18px;gap:12px;border-bottom:1px solid var(--g100);}
+.cs label{font-size:10px;color:var(--g500);text-transform:uppercase;letter-spacing:.6px;display:block;margin-bottom:1px;}
+.cs value{font-size:14px;font-weight:700;color:var(--charcoal);}
+.cs.good value{color:var(--green);}
+.cs.bad value{color:var(--red);}
+
+.tw{overflow-x:auto;padding:0 18px 18px;}
+table{width:100%;border-collapse:collapse;font-size:12px;}
+th{background:var(--g50);color:var(--g700);font-weight:700;text-align:left;padding:8px 9px;border-bottom:2px solid var(--g200);font-size:10px;text-transform:uppercase;letter-spacing:.5px;white-space:nowrap;}
+td{padding:7px 9px;border-bottom:1px solid var(--g100);color:var(--g700);vertical-align:middle;}
+tr:last-child td{border-bottom:none;}
+tr:hover td{background:var(--g50);}
+.td-name{font-weight:600;color:var(--charcoal);}
+.td-r{text-align:right;}
+.td-c{text-align:center;}
+
+.bdg{display:inline-block;padding:2px 8px;border-radius:20px;font-size:10px;font-weight:700;}
+.bdg-green{background:var(--gbg);color:#059669;}
+.bdg-yellow{background:var(--ybg);color:#D97706;}
+.bdg-red{background:var(--rbg);color:#DC2626;}
+.bdg-gray{background:var(--g100);color:var(--g500);}
+.bdg-gold{background:#FEF3C7;color:#92400E;}
+.bdg-blue{background:var(--bbg);color:#1D4ED8;}
+.bdg-ember{background:#FEE7DC;color:#A03A10;}
+.bdg-dark{background:var(--charcoal);color:var(--gold-light);}
+
+.alert{border-radius:8px;padding:11px 14px;margin-bottom:10px;font-size:12px;border-left:3px solid;}
+.alert-green{background:var(--gbg);border-color:var(--green);color:#065F46;}
+.alert-yellow{background:var(--ybg);border-color:var(--yellow);color:#92400E;}
+.alert-red{background:var(--rbg);border-color:var(--red);color:#991B1B;}
+.alert-blue{background:var(--bbg);border-color:var(--blue);color:#1E40AF;}
+.alert-ember{background:#FEE7DC;border-color:var(--ember);color:#7A2010;}
+.alert strong{font-weight:700;}
+
+.rn{display:inline-flex;width:20px;height:20px;border-radius:50%;background:var(--charcoal);color:#fff;font-size:10px;font-weight:700;align-items:center;justify-content:center;}
+.rn.g{background:var(--gold);color:var(--charcoal);}
+.rn.s{background:#94A3B8;}
+.rn.b{background:#CD7F32;}
+.rn.e{background:var(--ember);color:#fff;}
+
+.two-col{display:grid;grid-template-columns:1fr 1fr;gap:20px;}
+.box-card{background:var(--white);border-radius:11px;border:1px solid var(--g200);padding:18px;}
+.box-card h4{font-size:13px;font-weight:700;color:var(--charcoal);margin-bottom:12px;padding-bottom:10px;border-bottom:1px solid var(--g100);}
+
+.divider{height:1px;background:var(--g200);margin:32px 0;}
+footer{background:var(--charcoal);color:rgba(255,255,255,.4);text-align:center;padding:18px;font-size:11px;margin-top:40px;}
+
+@media print{
+  body{background:#fff;}
+  .camp-card,.kpi-card,.box-card{box-shadow:none;}
+  .cover,.camp-head{-webkit-print-color-adjust:exact;print-color-adjust:exact;}
+}
+
+
+
+.tax-section{margin:0 0 32px;}
+.tax-eyebrow{font-size:11px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:var(--gold,#B8860B);margin-bottom:8px;}
+.tax-title{font-size:22px;font-weight:900;color:var(--black,#0A0A0A);margin:0 0 6px;}
+.tax-sub{font-size:13px;color:var(--g600,#525252);margin:0 0 18px;line-height:1.5;}
+.tax-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;}
+.tax-card{background:var(--white,#FFFFFF);border:1px solid var(--border,#E5E5E5);border-radius:18px;padding:18px;box-shadow:0 14px 40px rgba(0,0,0,.06);}
+.tax-card.tax-total{border-color:rgba(184,134,11,.35);box-shadow:0 16px 50px rgba(184,134,11,.12);}
+.tax-label{font-size:11px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--g500,#737373);margin-bottom:10px;}
+.tax-value{font-size:26px;font-weight:900;color:var(--black,#0A0A0A);letter-spacing:-.03em;}
+.tax-card.tax-total .tax-value{color:var(--gold-dark,#8B6508);}
+.tax-note{margin-top:12px;border-radius:14px;background:rgba(184,134,11,.08);border:1px solid rgba(184,134,11,.18);padding:12px 14px;color:var(--g700,#404040);font-size:12px;line-height:1.55;}
+@media(max-width:800px){.tax-grid{grid-template-columns:1fr}.tax-value{font-size:24px}}
+</style>
+</head>
+<body>
+
+<!-- ═══════════════ CAPA ═══════════════ -->
+<div class="cover">
+  <div class="badge">Relatório de Performance · Clube Carvão</div>
+  <h1>Clube Carvão — <span>01 de Junho 2026</span></h1>
+  <p>Análise do período 02/05/2026 – 31/05/2026 · 17 campanhas · WPP + Forms Nativos</p>
+  <div class="cover-meta">
+    <div class="cover-meta-item"><label>Investimento Total</label><value>R$ 5.603,13</value></div>
+    <div class="cover-meta-item"><label>Campanhas (Total/Ativas)</label><value>17 / 7</value></div>
+    <div class="cover-meta-item"><label>Forms Gerados</label><value>109</value></div>
+    <div class="cover-meta-item"><label>CPF Médio</label><value>R$ 33,86</value></div>
+    <div class="cover-meta-item"><label>WPP Iniciados</label><value>121</value></div>
+    <div class="cover-meta-item"><label>CPW Médio</label><value>R$ 15,81</value></div>
+    <div class="cover-meta-item"><label>Período</label><value>02/05 – 31/05</value></div>
+  </div>
+</div>
+
+<div class="container">
+
+
+
+<section class="section tax-section" data-luminus-meta-tax="12.15">
+  <div class="tax-eyebrow">Tributacao Meta Ads Brasil</div>
+  <h2 class="tax-title">Investimento com e sem imposto</h2>
+  <p class="tax-sub">Camada operacional para leitura financeira do trafego pago. O gasto principal segue como valor de midia sem imposto; abaixo fica o impacto estimado da taxa informada.</p>
+  <div class="tax-grid">
+    <div class="tax-card">
+      <div class="tax-label">Gasto sem imposto</div>
+      <div class="tax-value">R$ 5.603,13</div>
+    </div>
+    <div class="tax-card">
+      <div class="tax-label">Imposto estimado 12,15%</div>
+      <div class="tax-value">R$ 680,78</div>
+    </div>
+    <div class="tax-card tax-total">
+      <div class="tax-label">Gasto com imposto</div>
+      <div class="tax-value">R$ 6.283,91</div>
+    </div>
+  </div>
+  <div class="tax-note">Calculo aplicado: gasto com imposto = gasto de midia x 1,1215. Composicao usada: PIS/COFINS 9,25% + ISS 2,9%. Conferir sempre com a cobranca/fatura oficial da conta de anuncios.</div>
+</section>
+<!-- ═══════════════ SEÇÃO 1: RESUMO EXECUTIVO ═══════════════ -->
+<div class="section">
+  <div class="section-header">
+    <div class="section-icon">📊</div>
+    <div><div class="section-title">Resumo Executivo</div><div class="section-sub">Métricas consolidadas do mês de maio 2026</div></div>
+  </div>
+
+  <div class="kpi-grid">
+    <div class="kpi-card t-ember">
+      <div class="kpi-label">Investimento Total</div>
+      <div class="kpi-value">R$ 5.603,13</div>
+      <div class="kpi-note">WPP R$1.912,70 · Forms R$3.690,43</div>
+    </div>
+    <div class="kpi-card t-blue">
+      <div class="kpi-label">Impressões Totais</div>
+      <div class="kpi-value">197.567</div>
+      <div class="kpi-note">CPM médio R$ 28,36</div>
+    </div>
+    <div class="kpi-card">
+      <div class="kpi-label">Cliques no Link</div>
+      <div class="kpi-value">2.040</div>
+      <div class="kpi-note">CTR médio 1,03%</div>
+    </div>
+    <div class="kpi-card t-green">
+      <div class="kpi-label">Forms Gerados</div>
+      <div class="kpi-value">109</div>
+      <div class="kpi-note">CPF médio R$ 33,86</div>
+    </div>
+    <div class="kpi-card t-gold">
+      <div class="kpi-label">WPP Iniciados</div>
+      <div class="kpi-value">121</div>
+      <div class="kpi-note">CPW médio R$ 15,81 · RMKT + Região</div>
+    </div>
+  </div>
+
+  <div class="two-col" style="margin-bottom:16px;">
+    <div style="background:var(--white);border-radius:11px;border:1px solid var(--g200);padding:18px;">
+      <div style="font-size:11px;font-weight:700;color:var(--g500);text-transform:uppercase;letter-spacing:.8px;margin-bottom:12px;">Funil WPP</div>
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;">
+        <div style="background:var(--g50);border-radius:8px;padding:12px;">
+          <div style="font-size:10px;color:var(--g500);text-transform:uppercase;letter-spacing:.6px;margin-bottom:4px;">RMKT · Depoimentos</div>
+          <div style="font-size:22px;font-weight:700;color:var(--charcoal);">103</div>
+          <div style="font-size:11px;color:var(--g500);">CPW R$ 14,43 · R$1.486,52</div>
+        </div>
+        <div style="background:var(--g50);border-radius:8px;padding:12px;">
+          <div style="font-size:10px;color:var(--g500);text-transform:uppercase;letter-spacing:.6px;margin-bottom:4px;">Região · Depoimentos</div>
+          <div style="font-size:22px;font-weight:700;color:var(--charcoal);">18</div>
+          <div style="font-size:11px;color:var(--g500);">CPW R$ 23,68 · R$426,18</div>
+        </div>
+      </div>
+    </div>
+    <div style="background:var(--white);border-radius:11px;border:1px solid var(--g200);padding:18px;">
+      <div style="font-size:11px;font-weight:700;color:var(--g500);text-transform:uppercase;letter-spacing:.8px;margin-bottom:12px;">Funil Forms</div>
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;">
+        <div style="background:var(--g50);border-radius:8px;padding:12px;">
+          <div style="font-size:10px;color:var(--g500);text-transform:uppercase;letter-spacing:.6px;margin-bottom:4px;">FORMS NAT CBO Ativas</div>
+          <div style="font-size:22px;font-weight:700;color:var(--green);">59</div>
+          <div style="font-size:11px;color:var(--g500);">CPF médio R$ 25,72 · R$1.518,10</div>
+        </div>
+        <div style="background:var(--g50);border-radius:8px;padding:12px;">
+          <div style="font-size:10px;color:var(--g500);text-transform:uppercase;letter-spacing:.6px;margin-bottom:4px;">Campanhas Encerradas</div>
+          <div style="font-size:22px;font-weight:700;color:var(--charcoal);">50</div>
+          <div style="font-size:11px;color:var(--g500);">CPF médio R$ 44,24 · R$2.172,33</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="alert alert-ember">
+    <strong>Visão geral:</strong> O mês de maio gerou 109 forms e 121 conversas WPP com investimento total de R$ 5.603,13. A campanha WPP RMKT é a estrela isolada do mês com CPW de R$ 14,43 — a mais eficiente de toda a conta. As novas campanhas FORMS NAT CBO TESTE (ativas) estão performando melhor que as anteriores, com CPF em torno de R$ 18–29.
+  </div>
+  <div class="alert alert-yellow">
+    <strong>Atenção — campanhas com CPF alto:</strong> [NOIVOS] [Salmão] gerou apenas 2 forms por R$ 163,44 (CPF R$ 81,72) e [FORMS] [RMKT] [DEPOIMENTOS] gerou 14 forms a R$ 51,94 cada. Ambas encerradas, mas pesaram no CPF médio do mês.
+  </div>
+  <div class="alert alert-red">
+    <strong>Budget desperdiçado:</strong> [FORMS] [REGIÃO-ABERTO] [DEPOIMENTOS] gastou R$ 90,55 sem gerar nenhum form. As campanhas TESTE 01, 03 e 04 SEM INTERESSE também somam R$ 138,50 sem resultado — total de R$ 228,05 em campanhas de zero conversão.
+  </div>
+</div>
+
+<!-- ═══════════════ SEÇÃO 2: VISÃO GERAL DAS CAMPANHAS ═══════════════ -->
+<div class="section">
+  <div class="section-header">
+    <div class="section-icon">🎯</div>
+    <div><div class="section-title">Visão Geral das Campanhas</div><div class="section-sub">Todas as 17 campanhas do período 02/05 – 31/05/2026</div></div>
+  </div>
+
+  <div class="tw" style="padding:0 0 18px;">
+    <table>
+      <thead>
+        <tr>
+          <th>Campanha</th>
+          <th>Status</th>
+          <th>Tipo</th>
+          <th class="td-r">Gasto</th>
+          <th class="td-r">Impressões</th>
+          <th class="td-r">Cliques</th>
+          <th class="td-r">CTR</th>
+          <th class="td-r">CPM</th>
+          <th class="td-r">Conv.</th>
+          <th class="td-r">CPF/CPW</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr style="background:#ECFDF5;">
+          <td class="td-name">[WPP] [RMKT] [DEPOIMENTOS] ⭐</td>
+          <td><span class="bdg bdg-green">Ativa</span></td>
+          <td><span class="bdg bdg-ember">WPP</span></td>
+          <td class="td-r">R$ 1.486,52</td>
+          <td class="td-r">53.290</td>
+          <td class="td-r">316</td>
+          <td class="td-r">0,59%</td>
+          <td class="td-r">R$ 27,89</td>
+          <td class="td-r"><strong>103 WPP</strong></td>
+          <td class="td-r"><span class="bdg bdg-green">R$ 14,43</span></td>
+        </tr>
+        <tr>
+          <td class="td-name">🔵[FORMS NAT] [CBO] [TESTE]</td>
+          <td><span class="bdg bdg-green">Ativa</span></td>
+          <td><span class="bdg bdg-blue">Forms</span></td>
+          <td class="td-r">R$ 950,13</td>
+          <td class="td-r">38.617</td>
+          <td class="td-r">467</td>
+          <td class="td-r">1,21%</td>
+          <td class="td-r">R$ 24,60</td>
+          <td class="td-r"><strong>32 forms</strong></td>
+          <td class="td-r"><span class="bdg bdg-yellow">R$ 29,69</span></td>
+        </tr>
+        <tr>
+          <td class="td-name">🔵[FORMS NAT] [CBO] [VALIDADOS]</td>
+          <td><span class="bdg bdg-gray">Inativa</span></td>
+          <td><span class="bdg bdg-blue">Forms</span></td>
+          <td class="td-r">R$ 821,95</td>
+          <td class="td-r">19.042</td>
+          <td class="td-r">347</td>
+          <td class="td-r">1,82%</td>
+          <td class="td-r">R$ 43,17</td>
+          <td class="td-r"><strong>23 forms</strong></td>
+          <td class="td-r"><span class="bdg bdg-yellow">R$ 35,74</span></td>
+        </tr>
+        <tr>
+          <td class="td-name">[FORMS] [RMKT] [DEPOIMENTOS]</td>
+          <td><span class="bdg bdg-gray">Inativa</span></td>
+          <td><span class="bdg bdg-blue">Forms</span></td>
+          <td class="td-r">R$ 727,16</td>
+          <td class="td-r">30.629</td>
+          <td class="td-r">224</td>
+          <td class="td-r">0,73%</td>
+          <td class="td-r">R$ 23,74</td>
+          <td class="td-r"><strong>14 forms</strong></td>
+          <td class="td-r"><span class="bdg bdg-red">R$ 51,94</span></td>
+        </tr>
+        <tr style="background:#ECFDF5;">
+          <td class="td-name">[WPP] [REGIÃO] [DEPOIMENTOS]</td>
+          <td><span class="bdg bdg-green">Ativa</span></td>
+          <td><span class="bdg bdg-ember">WPP</span></td>
+          <td class="td-r">R$ 426,18</td>
+          <td class="td-r">10.074</td>
+          <td class="td-r">76</td>
+          <td class="td-r">0,75%</td>
+          <td class="td-r">R$ 42,30</td>
+          <td class="td-r"><strong>18 WPP</strong></td>
+          <td class="td-r"><span class="bdg bdg-green">R$ 23,68</span></td>
+        </tr>
+        <tr>
+          <td class="td-name">[ENG] FORM INSTATANEO [SP E INTERIOR] [SEGUIDORES]</td>
+          <td><span class="bdg bdg-gray">Inativa</span></td>
+          <td><span class="bdg bdg-blue">Forms</span></td>
+          <td class="td-r">R$ 163,44</td>
+          <td class="td-r">8.821</td>
+          <td class="td-r">92</td>
+          <td class="td-r">1,04%</td>
+          <td class="td-r">R$ 18,53</td>
+          <td class="td-r"><strong>2 forms</strong></td>
+          <td class="td-r"><span class="bdg bdg-red">R$ 81,72</span></td>
+        </tr>
+        <tr>
+          <td class="td-name">🔵[FORMS NAT] [CBO] [TESTE] — 02</td>
+          <td><span class="bdg bdg-green">Ativa</span></td>
+          <td><span class="bdg bdg-blue">Forms</span></td>
+          <td class="td-r">R$ 141,18</td>
+          <td class="td-r">5.469</td>
+          <td class="td-r">69</td>
+          <td class="td-r">1,26%</td>
+          <td class="td-r">R$ 25,81</td>
+          <td class="td-r"><strong>7 forms</strong></td>
+          <td class="td-r"><span class="bdg bdg-green">R$ 20,17</span></td>
+        </tr>
+        <tr>
+          <td class="td-name">🔵[FORMS NAT] [CBO] [TESTE] — 04</td>
+          <td><span class="bdg bdg-green">Ativa</span></td>
+          <td><span class="bdg bdg-blue">Forms</span></td>
+          <td class="td-r">R$ 141,16</td>
+          <td class="td-r">5.128</td>
+          <td class="td-r">78</td>
+          <td class="td-r">1,52%</td>
+          <td class="td-r">R$ 27,53</td>
+          <td class="td-r"><strong>8 forms</strong></td>
+          <td class="td-r"><span class="bdg bdg-green">R$ 17,65</span></td>
+        </tr>
+        <tr>
+          <td class="td-name">🔵[FORMS NAT] [CBO] [TESTE] — 03</td>
+          <td><span class="bdg bdg-green">Ativa</span></td>
+          <td><span class="bdg bdg-blue">Forms</span></td>
+          <td class="td-r">R$ 141,05</td>
+          <td class="td-r">8.027</td>
+          <td class="td-r">128</td>
+          <td class="td-r">1,59%</td>
+          <td class="td-r">R$ 17,57</td>
+          <td class="td-r"><strong>6 forms</strong></td>
+          <td class="td-r"><span class="bdg bdg-green">R$ 23,51</span></td>
+        </tr>
+        <tr>
+          <td class="td-name">🔵[FORMS NAT] [CBO] [TESTE] — 02 — SEM INTERESSE</td>
+          <td><span class="bdg bdg-green">Ativa</span></td>
+          <td><span class="bdg bdg-blue">Forms</span></td>
+          <td class="td-r">R$ 134,74</td>
+          <td class="td-r">3.314</td>
+          <td class="td-r">51</td>
+          <td class="td-r">1,54%</td>
+          <td class="td-r">R$ 40,66</td>
+          <td class="td-r"><strong>6 forms</strong></td>
+          <td class="td-r"><span class="bdg bdg-green">R$ 22,46</span></td>
+        </tr>
+        <tr>
+          <td class="td-name">[ENG] FORM INSTATANEO [SP E INTERIOR] [SEGUIDORES] [Vídeo Salmão]</td>
+          <td><span class="bdg bdg-gray">Inativa</span></td>
+          <td><span class="bdg bdg-blue">Forms</span></td>
+          <td class="td-r">R$ 101,51</td>
+          <td class="td-r">5.385</td>
+          <td class="td-r">92</td>
+          <td class="td-r">1,71%</td>
+          <td class="td-r">R$ 18,85</td>
+          <td class="td-r"><strong>6 forms</strong></td>
+          <td class="td-r"><span class="bdg bdg-green">R$ 16,92</span></td>
+        </tr>
+        <tr>
+          <td class="td-name">[ENG] FORM INSTA [SP E INTERIOR] [SEGUIDORES] [É assim...]</td>
+          <td><span class="bdg bdg-gray">Inativa</span></td>
+          <td><span class="bdg bdg-blue">Forms</span></td>
+          <td class="td-r">R$ 99,78</td>
+          <td class="td-r">2.683</td>
+          <td class="td-r">33</td>
+          <td class="td-r">1,23%</td>
+          <td class="td-r">R$ 37,19</td>
+          <td class="td-r"><strong>4 forms</strong></td>
+          <td class="td-r"><span class="bdg bdg-yellow">R$ 24,95</span></td>
+        </tr>
+        <tr>
+          <td class="td-name">[FORMS] [REGIÃO-ABERTO] [DEPOIMENTOS]</td>
+          <td><span class="bdg bdg-gray">Inativa</span></td>
+          <td><span class="bdg bdg-blue">Forms</span></td>
+          <td class="td-r">R$ 90,55</td>
+          <td class="td-r">2.433</td>
+          <td class="td-r">27</td>
+          <td class="td-r">1,11%</td>
+          <td class="td-r">R$ 37,22</td>
+          <td class="td-r"><strong>0 forms</strong></td>
+          <td class="td-r"><span class="bdg bdg-red">—</span></td>
+        </tr>
+        <tr>
+          <td class="td-name">🔵[FORMS NAT] [CBO] [TESTE] — 01 — SEM INTERESSE</td>
+          <td><span class="bdg bdg-gray">Inativa</span></td>
+          <td><span class="bdg bdg-blue">Forms</span></td>
+          <td class="td-r">R$ 40,28</td>
+          <td class="td-r">876</td>
+          <td class="td-r">9</td>
+          <td class="td-r">1,03%</td>
+          <td class="td-r">R$ 45,98</td>
+          <td class="td-r"><strong>1 form</strong></td>
+          <td class="td-r"><span class="bdg bdg-yellow">R$ 40,28</span></td>
+        </tr>
+        <tr>
+          <td class="td-name">🔵[FORMS NAT] [CBO] [TESTE] — 01</td>
+          <td><span class="bdg bdg-gray">Inativa</span></td>
+          <td><span class="bdg bdg-blue">Forms</span></td>
+          <td class="td-r">R$ 49,08</td>
+          <td class="td-r">1.416</td>
+          <td class="td-r">5</td>
+          <td class="td-r">0,35%</td>
+          <td class="td-r">R$ 34,66</td>
+          <td class="td-r"><strong>0 forms</strong></td>
+          <td class="td-r"><span class="bdg bdg-red">—</span></td>
+        </tr>
+        <tr>
+          <td class="td-name">🔵[FORMS NAT] [CBO] [TESTE] — 03 — SEM INTERESSE</td>
+          <td><span class="bdg bdg-gray">Inativa</span></td>
+          <td><span class="bdg bdg-blue">Forms</span></td>
+          <td class="td-r">R$ 40,97</td>
+          <td class="td-r">1.508</td>
+          <td class="td-r">15</td>
+          <td class="td-r">0,99%</td>
+          <td class="td-r">R$ 27,17</td>
+          <td class="td-r"><strong>0 forms</strong></td>
+          <td class="td-r"><span class="bdg bdg-red">—</span></td>
+        </tr>
+        <tr>
+          <td class="td-name">🔵[FORMS NAT] [CBO] [TESTE] — 04 — SEM INTERESSE</td>
+          <td><span class="bdg bdg-gray">Inativa</span></td>
+          <td><span class="bdg bdg-blue">Forms</span></td>
+          <td class="td-r">R$ 47,45</td>
+          <td class="td-r">855</td>
+          <td class="td-r">11</td>
+          <td class="td-r">1,29%</td>
+          <td class="td-r">R$ 55,50</td>
+          <td class="td-r"><strong>0 forms</strong></td>
+          <td class="td-r"><span class="bdg bdg-red">—</span></td>
+        </tr>
+        <tr style="background:var(--g50);font-weight:700;">
+          <td colspan="3"><strong>TOTAL</strong></td>
+          <td class="td-r">R$ 5.603,13</td>
+          <td class="td-r">197.567</td>
+          <td class="td-r">2.040</td>
+          <td class="td-r">1,03%</td>
+          <td class="td-r">R$ 28,36</td>
+          <td class="td-r">109 forms + 121 WPP</td>
+          <td class="td-r">—</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+  <div style="display:flex;gap:12px;flex-wrap:wrap;margin-top:-6px;">
+    <span class="bdg bdg-green">Verde = CPF/CPW ≤ R$30</span>
+    <span class="bdg bdg-yellow">Amarelo = R$30–55</span>
+    <span class="bdg bdg-red">Vermelho = CPF > R$55 ou zero conv.</span>
+  </div>
+</div>
+
+<!-- ═══════════════ SEÇÃO 2.5: PÚBLICOS NOS CONJUNTOS ATIVOS ═══════════════ -->
+<div class="section">
+  <div class="section-header">
+    <div class="section-icon">👥</div>
+    <div><div class="section-title">Públicos nos Conjuntos Ativos</div><div class="section-sub">3 conjuntos em veiculação ativa no período — segmentações que estão rodando agora</div></div>
+  </div>
+
+  <!-- MIX ENVOLVIMENTOS -->
+  <div class="camp-card" style="margin-bottom:16px;">
+    <div class="camp-head">
+      <div>
+        <div class="camp-name">MIX ENVOLVIMENTOS</div>
+        <div class="camp-file">tipo: remarketing de engajamento · alcance estimado: 30.807 pessoas</div>
+      </div>
+      <div style="display:flex;align-items:center;gap:10px;">
+        <span class="bdg bdg-green">● ATIVO</span>
+        <span class="camp-spend">R$ 2.213,68</span>
+      </div>
+    </div>
+    <div class="camp-stats" style="grid-template-columns:repeat(6,1fr);">
+      <div class="cs good"><label>Leads</label><value>117</value></div>
+      <div class="cs good"><label>CPL</label><value>R$ 18,92</value></div>
+      <div class="cs"><label>Impressões</label><value>83.919</value></div>
+      <div class="cs"><label>CPM</label><value>R$ 26,38</value></div>
+      <div class="cs"><label>CTR</label><value>0,64%</value></div>
+      <div class="cs"><label>CPC</label><value>R$ 4,10</value></div>
+    </div>
+    <div style="padding:10px 18px 14px;display:flex;gap:8px;flex-wrap:wrap;">
+      <span class="bdg bdg-ember">Seguidores da Página</span>
+      <span class="bdg bdg-ember">Envolvimentos com Posts</span>
+      <span class="bdg bdg-ember">Visualizadores de Vídeo</span>
+      <span class="bdg bdg-ember">Visitantes do Perfil</span>
+      <span class="bdg bdg-gray">Público de remarketing</span>
+    </div>
+  </div>
+
+  <!-- SP E INTERIOR SEM INTERESSE -->
+  <div class="camp-card" style="margin-bottom:16px;">
+    <div class="camp-head">
+      <div>
+        <div class="camp-name">SP E INTERIOR SEM INTERESSE</div>
+        <div class="camp-file">tipo: público amplo · alcance estimado: 35.046 pessoas</div>
+      </div>
+      <div style="display:flex;align-items:center;gap:10px;">
+        <span class="bdg bdg-green">● ATIVO</span>
+        <span class="camp-spend">R$ 1.588,51</span>
+      </div>
+    </div>
+    <div class="camp-stats" style="grid-template-columns:repeat(6,1fr);">
+      <div class="cs"><label>Leads</label><value>56</value></div>
+      <div class="cs"><label>CPL</label><value>R$ 28,37</value></div>
+      <div class="cs"><label>Impressões</label><value>51.721</value></div>
+      <div class="cs"><label>CPM</label><value>R$ 30,71</value></div>
+      <div class="cs"><label>CTR</label><value>1,16%</value></div>
+      <div class="cs"><label>CPC</label><value>R$ 2,65</value></div>
+    </div>
+    <div style="padding:10px 18px 14px;display:flex;gap:8px;flex-wrap:wrap;">
+      <span class="bdg bdg-blue">São Paulo Capital + Interior</span>
+      <span class="bdg bdg-blue">Sem filtro de interesse</span>
+      <span class="bdg bdg-gray">Público frio amplo</span>
+    </div>
+  </div>
+
+  <!-- [INTERIOR] [22-40] [NOIVOS] -->
+  <div class="camp-card" style="margin-bottom:16px;">
+    <div class="camp-head">
+      <div>
+        <div class="camp-name">[INTERIOR] [22-40] [HOMENS E MULHERES] [NOIVOS]</div>
+        <div class="camp-file">tipo: interesse + demográfico · alcance estimado: 24.605 pessoas</div>
+      </div>
+      <div style="display:flex;align-items:center;gap:10px;">
+        <span class="bdg bdg-green">● ATIVO</span>
+        <span class="camp-spend">R$ 812,81</span>
+      </div>
+    </div>
+    <div class="camp-stats" style="grid-template-columns:repeat(6,1fr);">
+      <div class="cs"><label>Leads</label><value>25</value></div>
+      <div class="cs bad"><label>CPL</label><value>R$ 32,51</value></div>
+      <div class="cs"><label>Impressões</label><value>35.916</value></div>
+      <div class="cs good"><label>CPM</label><value>R$ 22,63</value></div>
+      <div class="cs"><label>CTR</label><value>1,23%</value></div>
+      <div class="cs good"><label>CPC</label><value>R$ 1,84</value></div>
+    </div>
+    <div style="padding:10px 18px 14px;display:flex;gap:8px;flex-wrap:wrap;">
+      <span class="bdg bdg-gold">Interior de SP</span>
+      <span class="bdg bdg-gold">22–40 anos</span>
+      <span class="bdg bdg-gold">Homens e Mulheres</span>
+      <span class="bdg bdg-gold">Interesse: Noivos / Casamento</span>
+      <span class="bdg bdg-gray">Público por interesse</span>
+    </div>
+  </div>
+
+  <div class="alert alert-blue" style="margin-top:4px;">
+    <strong>Conjuntos inativos no período:</strong> [SÃO PAULO E INTERIOR] [+22] [SEGUIDORES], [INTERIOR] [22-40] [HOMENS E MULHERES] [NOIVOS] (versão anterior), [SÃO PAULO E INTERIOR] [22 A 55] [SEGUIDORES], [SP E INTERIOR] [SEM INTERESSE] — total de 4 conjuntos pausados/encerrados.
+  </div>
+</div>
+
+<!-- ═══════════════ SEÇÃO 3: CAMPANHAS EM DESTAQUE ═══════════════ -->
+<div class="section">
+  <div class="section-header">
+    <div class="section-icon">📋</div>
+    <div><div class="section-title">Campanhas em Destaque</div><div class="section-sub">As campanhas mais relevantes do período com detalhe por anúncio</div></div>
+  </div>
+
+  <!-- C1: WPP RMKT -->
+  <div class="camp-card">
+    <div class="camp-head">
+      <div>
+        <div class="camp-name">[WPP] [RMKT] [DEPOIMENTOS] ⭐ Melhor campanha do mês</div>
+        <div class="camp-file">objetivo: mensagens WhatsApp · público: remarketing · orçamento R$50/dia · status: ATIVA</div>
+      </div>
+      <div class="camp-spend">R$ 1.486,52</div>
+    </div>
+    <div class="camp-stats">
+      <div class="cs"><label>Impressões</label><value>53.290</value></div>
+      <div class="cs"><label>Alcance</label><value>17.351</value></div>
+      <div class="cs"><label>Freq.</label><value>3,07</value></div>
+      <div class="cs"><label>CPM</label><value>R$ 27,89</value></div>
+      <div class="cs good"><label>WPP Iniciados</label><value>103</value></div>
+      <div class="cs good"><label>CPW</label><value>R$ 14,43</value></div>
+    </div>
+    <div class="tw">
+      <table>
+        <thead><tr>
+          <th>#</th><th>Anúncio</th><th class="td-r">Gasto</th><th class="td-r">Impressões</th><th class="td-r">CPM</th><th class="td-r">Cliques</th><th class="td-r">CTR</th><th class="td-r">Conv. WPP</th><th class="td-r">CPW</th><th>Qualidade</th>
+        </tr></thead>
+        <tbody>
+          <tr style="background:#ECFDF5;">
+            <td class="td-c"><span class="rn g">1</span></td>
+            <td class="td-name">FEEDBACK ⭐</td>
+            <td class="td-r">R$ 1.486,52</td>
+            <td class="td-r">53.290</td>
+            <td class="td-r">R$ 27,89</td>
+            <td class="td-r">316</td>
+            <td class="td-r">0,59%</td>
+            <td class="td-c"><strong>103</strong></td>
+            <td class="td-r"><span class="bdg bdg-green">R$ 14,43</span></td>
+            <td style="font-size:11px;">Na média · Eng. acima · Conv. abaixo</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+    <div style="padding:0 18px 14px;">
+      <div class="alert alert-green"><strong>Campanha mais eficiente da conta:</strong> O anúncio FEEDBACK de depoimentos entregou 103 conversas WhatsApp com CPW de R$ 14,43 — o menor custo por resultado de todas as 17 campanhas do mês. Frequência de 3,07 indica que a audiência de remarketing ainda está absorvendo bem o conteúdo sem fadiga excessiva.</div>
+      <div class="alert alert-yellow"><strong>Atenção na frequência:</strong> Com frequência 3,07 em audiência de remarketing (17.351 pessoas), o sinal de desgaste pode surgir nas próximas semanas. Monitorar CPW semana a semana. Se subir acima de R$20, considerar renovar o criativo ou ampliar a audiência de RMKT.</div>
+    </div>
+  </div>
+
+  <!-- C2: FORMS NAT CBO TESTE -->
+  <div class="camp-card">
+    <div class="camp-head">
+      <div>
+        <div class="camp-name">🔵[FORMS NAT] [CBO] [TESTE] — Estrutura principal de forms</div>
+        <div class="camp-file">objetivo: leads (form nativo) · CBO · orçamento R$70/dia · status: ATIVA — subdivisões 01/02/03/04 + SEM INTERESSE</div>
+      </div>
+      <div class="camp-spend">R$ 1.508,25</div>
+    </div>
+    <div class="camp-stats">
+      <div class="cs"><label>Total Gasto</label><value>R$ 1.508,25</value></div>
+      <div class="cs"><label>Impressões</label><value>61.455</value></div>
+      <div class="cs"><label>Cliques</label><value>726</value></div>
+      <div class="cs"><label>CTR médio</label><value>1,32%</value></div>
+      <div class="cs good"><label>Forms Totais</label><value>65</value></div>
+      <div class="cs good"><label>CPF Médio</label><value>R$ 23,20</value></div>
+    </div>
+    <div class="tw">
+      <table>
+        <thead><tr>
+          <th>#</th><th>Campanha / Variante</th><th>Status</th><th class="td-r">Gasto</th><th class="td-r">Impressões</th><th class="td-r">CTR</th><th class="td-r">CPM</th><th class="td-r">Forms</th><th class="td-r">CPF</th>
+        </tr></thead>
+        <tbody>
+          <tr style="background:#ECFDF5;">
+            <td class="td-c"><span class="rn g">1</span></td>
+            <td class="td-name">🔵 CBO [TESTE] principal ⭐</td>
+            <td><span class="bdg bdg-green">Ativa</span></td>
+            <td class="td-r">R$ 950,13</td>
+            <td class="td-r">38.617</td>
+            <td class="td-r">1,21%</td>
+            <td class="td-r">R$ 24,60</td>
+            <td class="td-c"><strong>32</strong></td>
+            <td class="td-r"><span class="bdg bdg-yellow">R$ 29,69</span></td>
+          </tr>
+          <tr>
+            <td class="td-c"><span class="rn s">2</span></td>
+            <td class="td-name">🔵 CBO [TESTE] — 04</td>
+            <td><span class="bdg bdg-green">Ativa</span></td>
+            <td class="td-r">R$ 141,16</td>
+            <td class="td-r">5.128</td>
+            <td class="td-r">1,52%</td>
+            <td class="td-r">R$ 27,53</td>
+            <td class="td-c"><strong>8</strong></td>
+            <td class="td-r"><span class="bdg bdg-green">R$ 17,65</span></td>
+          </tr>
+          <tr>
+            <td class="td-c"><span class="rn b">3</span></td>
+            <td class="td-name">🔵 CBO [TESTE] — 02</td>
+            <td><span class="bdg bdg-green">Ativa</span></td>
+            <td class="td-r">R$ 141,18</td>
+            <td class="td-r">5.469</td>
+            <td class="td-r">1,26%</td>
+            <td class="td-r">R$ 25,81</td>
+            <td class="td-c"><strong>7</strong></td>
+            <td class="td-r"><span class="bdg bdg-green">R$ 20,17</span></td>
+          </tr>
+          <tr>
+            <td class="td-c"><span class="rn">4</span></td>
+            <td class="td-name">🔵 CBO [TESTE] — 03</td>
+            <td><span class="bdg bdg-green">Ativa</span></td>
+            <td class="td-r">R$ 141,05</td>
+            <td class="td-r">8.027</td>
+            <td class="td-r">1,59%</td>
+            <td class="td-r">R$ 17,57</td>
+            <td class="td-c"><strong>6</strong></td>
+            <td class="td-r"><span class="bdg bdg-green">R$ 23,51</span></td>
+          </tr>
+          <tr>
+            <td class="td-c"><span class="rn">5</span></td>
+            <td class="td-name">🔵 CBO [TESTE] — 02 — SEM INTERESSE</td>
+            <td><span class="bdg bdg-green">Ativa</span></td>
+            <td class="td-r">R$ 134,74</td>
+            <td class="td-r">3.314</td>
+            <td class="td-r">1,54%</td>
+            <td class="td-r">R$ 40,66</td>
+            <td class="td-c"><strong>6</strong></td>
+            <td class="td-r"><span class="bdg bdg-green">R$ 22,46</span></td>
+          </tr>
+          <tr>
+            <td class="td-c"><span class="rn e">✗</span></td>
+            <td class="td-name">🔵 CBO [TESTE] — 01 (encerrada)</td>
+            <td><span class="bdg bdg-gray">Inativa</span></td>
+            <td class="td-r">R$ 49,08</td>
+            <td class="td-r">1.416</td>
+            <td class="td-r">0,35%</td>
+            <td class="td-r">R$ 34,66</td>
+            <td class="td-c">0</td>
+            <td class="td-r"><span class="bdg bdg-red">—</span></td>
+          </tr>
+          <tr style="background:var(--g50);font-weight:700;">
+            <td colspan="3"><strong>SUBTOTAL ativo</strong></td>
+            <td class="td-r">R$ 1.508,26</td>
+            <td class="td-r">60.555</td>
+            <td class="td-r">1,34%</td>
+            <td class="td-r">R$ 24,91</td>
+            <td class="td-c"><strong>59</strong></td>
+            <td class="td-r">R$ 25,56</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+    <div style="padding:0 18px 14px;">
+      <div class="alert alert-green"><strong>Estrutura CBO funcionando bem:</strong> As 5 variantes ativas juntas entregam CPF médio de R$ 25,56 — muito abaixo da média geral do mês. A variante 04 lidera com CPF de R$ 17,65 e CTR de 1,52%. A variante SEM INTERESSE (02) também surpreende com CPF R$ 22,46, mostrando que o público sem interesse declarado em casamentos também converte.</div>
+      <div class="alert alert-blue"><strong>CBO 03 tem o melhor CPM:</strong> R$ 17,57 — entrega barata. Com CTR de 1,59%, é a variante mais eficiente em custo por impressão. Vale aumentar o orçamento desta variante para testar escala.</div>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════════════ SEÇÃO 4: RANKING DE ANÚNCIOS ═══════════════ -->
+<div class="section">
+  <div class="section-header">
+    <div class="section-icon">🏆</div>
+    <div><div class="section-title">Ranking de Anúncios</div><div class="section-sub">Top 10 criativos por conversões no período</div></div>
+  </div>
+
+  <div class="tw" style="padding:0 0 18px;">
+    <table>
+      <thead>
+        <tr>
+          <th>#</th>
+          <th>Anúncio</th>
+          <th>Campanha</th>
+          <th>Status</th>
+          <th class="td-r">Gasto</th>
+          <th class="td-r">Impressões</th>
+          <th class="td-r">CPM</th>
+          <th class="td-r">CTR</th>
+          <th class="td-r">Conv.</th>
+          <th class="td-r">CPF/CPW</th>
+          <th>Qualidade</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr style="background:#ECFDF5;">
+          <td class="td-c"><span class="rn g">1</span></td>
+          <td class="td-name">FEEDBACK ⭐ (WPP)</td>
+          <td style="font-size:11px;">[WPP] [RMKT]</td>
+          <td><span class="bdg bdg-green">Ativo</span></td>
+          <td class="td-r">R$ 1.486,52</td>
+          <td class="td-r">53.290</td>
+          <td class="td-r">R$ 27,89</td>
+          <td class="td-r">0,59%</td>
+          <td class="td-c"><strong>103 WPP</strong></td>
+          <td class="td-r"><span class="bdg bdg-green">R$ 14,43</span></td>
+          <td style="font-size:11px;">Na média · Eng. ⬆</td>
+        </tr>
+        <tr style="background:#ECFDF5;">
+          <td class="td-c"><span class="rn g">2</span></td>
+          <td class="td-name">Um show de gastronomia! ⭐⭐</td>
+          <td style="font-size:11px;">CBO [TESTE]</td>
+          <td><span class="bdg bdg-green">Ativo</span></td>
+          <td class="td-r">R$ 700,25</td>
+          <td class="td-r">30.179</td>
+          <td class="td-r">R$ 23,20</td>
+          <td class="td-r">1,27%</td>
+          <td class="td-c"><strong>28 forms</strong></td>
+          <td class="td-r"><span class="bdg bdg-yellow">R$ 25,01</span></td>
+          <td style="font-size:11px;">Na média · Eng. ⬆</td>
+        </tr>
+        <tr>
+          <td class="td-c"><span class="rn s">3</span></td>
+          <td class="td-name">COMPILADO</td>
+          <td style="font-size:11px;">[FORMS] [RMKT]</td>
+          <td><span class="bdg bdg-gray">Inativo</span></td>
+          <td class="td-r">R$ 638,18</td>
+          <td class="td-r">27.402</td>
+          <td class="td-r">R$ 23,29</td>
+          <td class="td-r">0,71%</td>
+          <td class="td-c"><strong>13 forms</strong></td>
+          <td class="td-r"><span class="bdg bdg-red">R$ 49,09</span></td>
+          <td style="font-size:11px;">Na média · Eng. ⬆ · Conv. ⬇</td>
+        </tr>
+        <tr>
+          <td class="td-c"><span class="rn b">4</span></td>
+          <td class="td-name">Guto - Ilha gastronomica</td>
+          <td style="font-size:11px;">CBO [VALIDADOS]</td>
+          <td><span class="bdg bdg-gray">Inativo</span></td>
+          <td class="td-r">R$ 430,74</td>
+          <td class="td-r">9.305</td>
+          <td class="td-r">R$ 46,29</td>
+          <td class="td-r">1,86%</td>
+          <td class="td-c"><strong>10 forms</strong></td>
+          <td class="td-r"><span class="bdg bdg-red">R$ 43,07</span></td>
+          <td style="font-size:11px;">Abaixo média · Eng. ⬆ · Na média</td>
+        </tr>
+        <tr style="background:#ECFDF5;">
+          <td class="td-c"><span class="rn e">5</span></td>
+          <td class="td-name">FEEDBACK (WPP Região)</td>
+          <td style="font-size:11px;">[WPP] [REGIÃO]</td>
+          <td><span class="bdg bdg-green">Ativo</span></td>
+          <td class="td-r">R$ 426,18</td>
+          <td class="td-r">10.074</td>
+          <td class="td-r">R$ 42,30</td>
+          <td class="td-r">0,75%</td>
+          <td class="td-c"><strong>18 WPP</strong></td>
+          <td class="td-r"><span class="bdg bdg-green">R$ 23,68</span></td>
+          <td style="font-size:11px;">Na média · Eng. ⬆ · Conv. ⬇</td>
+        </tr>
+        <tr>
+          <td class="td-c"><span class="rn">6</span></td>
+          <td class="td-name">Guto - Ilha gastronomica (RMKT)</td>
+          <td style="font-size:11px;">[FORMS] [RMKT]</td>
+          <td><span class="bdg bdg-gray">Inativo</span></td>
+          <td class="td-r">R$ 252,18</td>
+          <td class="td-r">5.503</td>
+          <td class="td-r">R$ 45,83</td>
+          <td class="td-r">2,07%</td>
+          <td class="td-c"><strong>6 forms</strong></td>
+          <td class="td-r"><span class="bdg bdg-red">R$ 42,03</span></td>
+          <td style="font-size:11px;">Na média · Eng. ⬆</td>
+        </tr>
+        <tr>
+          <td class="td-c"><span class="rn">7</span></td>
+          <td class="td-name">Guto - Nos bastidores de cada casamento...</td>
+          <td style="font-size:11px;">CBO [VALIDADOS]</td>
+          <td><span class="bdg bdg-gray">Inativo</span></td>
+          <td class="td-r">R$ 135,30</td>
+          <td class="td-r">7.072</td>
+          <td class="td-r">R$ 19,13</td>
+          <td class="td-r">0,72%</td>
+          <td class="td-c"><strong>1 form</strong></td>
+          <td class="td-r"><span class="bdg bdg-red">R$ 135,30</span></td>
+          <td style="font-size:11px;">Na média</td>
+        </tr>
+        <tr style="background:#ECFDF5;">
+          <td class="td-c"><span class="rn e">8</span></td>
+          <td class="td-name">É assim que o seu casamento acontece aqui.</td>
+          <td style="font-size:11px;">CBO [TESTE] 02</td>
+          <td><span class="bdg bdg-green">Ativo</span></td>
+          <td class="td-r">R$ 141,18</td>
+          <td class="td-r">5.469</td>
+          <td class="td-r">R$ 25,81</td>
+          <td class="td-r">1,26%</td>
+          <td class="td-c"><strong>7 forms</strong></td>
+          <td class="td-r"><span class="bdg bdg-green">R$ 20,17</span></td>
+          <td style="font-size:11px;">Abaixo · Eng. ⬆ · Na média</td>
+        </tr>
+        <tr style="background:#ECFDF5;">
+          <td class="td-c"><span class="rn e">9</span></td>
+          <td class="td-name">Muito além do churrasco...</td>
+          <td style="font-size:11px;">CBO [TESTE] 04</td>
+          <td><span class="bdg bdg-green">Ativo</span></td>
+          <td class="td-r">R$ 141,16</td>
+          <td class="td-r">5.128</td>
+          <td class="td-r">R$ 27,53</td>
+          <td class="td-r">1,52%</td>
+          <td class="td-c"><strong>8 forms</strong></td>
+          <td class="td-r"><span class="bdg bdg-green">R$ 17,65</span></td>
+          <td style="font-size:11px;">Na média · Eng. ⬆</td>
+        </tr>
+        <tr style="background:#ECFDF5;">
+          <td class="td-c"><span class="rn e">10</span></td>
+          <td class="td-name">Guto - Biro Biro</td>
+          <td style="font-size:11px;">CBO [VALIDADOS]</td>
+          <td><span class="bdg bdg-gray">Inativo</span></td>
+          <td class="td-r">R$ 67,00</td>
+          <td class="td-r">3.651</td>
+          <td class="td-r">R$ 18,35</td>
+          <td class="td-r">1,45%</td>
+          <td class="td-c"><strong>5 forms</strong></td>
+          <td class="td-r"><span class="bdg bdg-green">R$ 13,40</span></td>
+          <td style="font-size:11px;">Na média · Eng. ⬆ · Na média</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="alert alert-ember" style="margin-top:4px;">
+    <strong>Destaque — Guto Biro Biro:</strong> Com CPF de R$ 13,40, é o criativo de melhor custo por form da conta — melhor que qualquer variante CBO ativa. Estava na campanha VALIDADOS (encerrada). Vale testar este criativo nas campanhas ativas atuais.
+  </div>
+</div>
+
+<!-- ═══════════════ SEÇÃO 5: ANÁLISE E RECOMENDAÇÕES ═══════════════ -->
+<div class="section">
+  <div class="section-header">
+    <div class="section-icon">💡</div>
+    <div><div class="section-title">Análise e Recomendações</div><div class="section-sub">Diagnóstico do mês e próximos passos</div></div>
+  </div>
+
+  <div class="two-col">
+    <div>
+      <div class="alert alert-green" style="margin-bottom:8px;">
+        <strong>O que funcionou em maio:</strong> A campanha WPP RMKT com depoimentos é a joinha da conta — CPW R$ 14,43 com 103 conversas. A estrutura CBO TESTE evoluiu bem: as variantes 02, 03 e 04 (noivos interior) convergem para CPF entre R$ 17–25, o melhor que a conta já registrou em forms. O criativo "Um show de gastronomia!" entregou 28 forms a R$ 25,01 — volume sólido.
+      </div>
+      <div class="alert alert-yellow" style="margin-bottom:8px;">
+        <strong>Atenção — CPM crescendo:</strong> As campanhas mais antigas ([VALIDADOS], [FORMS RMKT]) têm CPM acima de R$ 43–46, enquanto as novas CBO TESTE rodam a R$ 17–28. Isso confirma a decisão de migrar para a nova estrutura.
+      </div>
+      <div class="alert alert-red" style="margin-bottom:8px;">
+        <strong>R$ 228,05 desperdiçados:</strong> [FORMS REGIÃO-ABERTO], TESTE 01 e as variantes SEM INTERESSE 03/04 gastaram sem gerar resultado. Total de 4 campanhas com zero conversão ativas por tempo demais antes de serem pausadas.
+      </div>
+      <div class="alert alert-blue">
+        <strong>Oportunidade — Guto Biro Biro:</strong> CPF R$ 13,40, CPM R$ 18,35, CTR 1,45% — o mais eficiente criativo de todo o período. Estava rodando apenas na campanha VALIDADOS (encerrada). Reativar este criativo dentro da estrutura CBO TESTE pode baixar o CPF médio das campanhas ativas.
+      </div>
+    </div>
+    <div>
+      <div class="box-card" style="margin-bottom:20px;">
+        <h4>Comparativo CPF por estrutura</h4>
+        <div style="font-size:12px;color:var(--g700);line-height:1.9;">
+          <div style="display:flex;justify-content:space-between;padding:4px 0;border-bottom:1px solid var(--g100);">
+            <span>🥇 Guto - Biro Biro (VALIDADOS)</span><span style="font-weight:700;color:var(--green);">R$ 13,40</span>
+          </div>
+          <div style="display:flex;justify-content:space-between;padding:4px 0;border-bottom:1px solid var(--g100);">
+            <span>🥈 CBO TESTE — 04</span><span style="font-weight:700;color:var(--green);">R$ 17,65</span>
+          </div>
+          <div style="display:flex;justify-content:space-between;padding:4px 0;border-bottom:1px solid var(--g100);">
+            <span>🥉 CBO TESTE — 02 SEM INTERESSE</span><span style="font-weight:700;color:var(--green);">R$ 22,46</span>
+          </div>
+          <div style="display:flex;justify-content:space-between;padding:4px 0;border-bottom:1px solid var(--g100);">
+            <span>CBO TESTE — 02</span><span style="font-weight:700;color:var(--green);">R$ 20,17</span>
+          </div>
+          <div style="display:flex;justify-content:space-between;padding:4px 0;border-bottom:1px solid var(--g100);">
+            <span>CBO TESTE — 03</span><span style="font-weight:700;color:var(--green);">R$ 23,51</span>
+          </div>
+          <div style="display:flex;justify-content:space-between;padding:4px 0;border-bottom:1px solid var(--g100);">
+            <span>"Um show de gastronomia!" (TESTE)</span><span style="font-weight:700;color:var(--yellow);">R$ 25,01</span>
+          </div>
+          <div style="display:flex;justify-content:space-between;padding:4px 0;border-bottom:1px solid var(--g100);">
+            <span>CBO TESTE principal</span><span style="font-weight:700;color:var(--yellow);">R$ 29,69</span>
+          </div>
+          <div style="display:flex;justify-content:space-between;padding:4px 0;border-bottom:1px solid var(--g100);">
+            <span>[FORMS] [RMKT] [DEPOIMENTOS]</span><span style="font-weight:700;color:var(--red);">R$ 51,94</span>
+          </div>
+          <div style="display:flex;justify-content:space-between;padding:4px 0;">
+            <span>[ENG] FORM INSTATANEO [NOIVOS] [Salmão]</span><span style="font-weight:700;color:var(--red);">R$ 81,72</span>
+          </div>
+        </div>
+      </div>
+      <div class="box-card">
+        <h4>Próximos Passos Sugeridos</h4>
+        <div style="font-size:12px;color:var(--g700);line-height:2;">
+          <div>🟢 Manter <strong>WPP RMKT FEEDBACK</strong> — monitorar frequência semanalmente</div>
+          <div>🟢 Escalar <strong>CBO TESTE — 03</strong> — CPM mais barato (R$ 17,57)</div>
+          <div>🟢 Testar <strong>Biro Biro</strong> nas variantes CBO TESTE ativas</div>
+          <div>🟡 Revisar orçamento do <strong>CBO TESTE principal</strong> — CPF subindo (R$ 29,69)</div>
+          <div>🔴 Encerrar <strong>variantes SEM INTERESSE 03 e 04</strong> — zero conversão</div>
+          <div>📊 Criar novo criativo WPP para <strong>Região</strong> — frequência pode saturar</div>
+          <div>🔥 Testar <strong>"Um show de gastronomia!"</strong> como criativo WPP também</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+</div><!-- /container -->
+
+<footer>
+  Clube Carvão · Relatório gerado em 01/06/2026 · Período 02/05/2026 – 31/05/2026 · Fonte: Meta Ads Manager
+</footer>
+
+</body>
+</html>

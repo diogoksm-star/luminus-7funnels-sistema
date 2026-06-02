@@ -1,0 +1,1186 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<title>Relatório HighClass — Maio 2026</title>
+<style>
+:root {
+  --navy:#0D1B2A; --navy2:#1a3a5c; --gold:#C9A84C; --gold-light:#E8D5A3;
+  --white:#fff; --g50:#F8F9FA; --g100:#F0F2F5; --g200:#E2E8F0;
+  --g500:#64748B; --g700:#334155; --g900:#0F172A;
+  --green:#10B981; --gbg:#ECFDF5;
+  --yellow:#F59E0B; --ybg:#FFFBEB;
+  --red:#EF4444; --rbg:#FEF2F2;
+  --blue:#3B82F6; --bbg:#EFF6FF;
+}
+*{margin:0;padding:0;box-sizing:border-box;}
+body{font-family:'Segoe UI',Arial,sans-serif;background:var(--g50);color:var(--g900);font-size:13px;line-height:1.6;}
+
+/* COVER */
+.cover{background:linear-gradient(135deg,var(--navy) 0%,var(--navy2) 100%);color:var(--white);padding:56px 50px 40px;position:relative;overflow:hidden;}
+.cover::before{content:'';position:absolute;top:-80px;right:-80px;width:350px;height:350px;border-radius:50%;background:rgba(201,168,76,.07);}
+.cover::after{content:'';position:absolute;bottom:-60px;left:-40px;width:200px;height:200px;border-radius:50%;background:rgba(201,168,76,.05);}
+.badge{display:inline-block;background:var(--gold);color:var(--navy);font-weight:700;font-size:10px;letter-spacing:1.5px;text-transform:uppercase;padding:4px 12px;border-radius:4px;margin-bottom:18px;}
+.cover h1{font-size:34px;font-weight:700;line-height:1.2;margin-bottom:6px;}
+.cover h1 span{color:var(--gold);}
+.cover p{color:rgba(255,255,255,.65);font-size:14px;margin-bottom:36px;}
+.cover-meta{display:flex;gap:36px;border-top:1px solid rgba(255,255,255,.12);padding-top:24px;flex-wrap:wrap;}
+.cover-meta-item label{display:block;font-size:10px;color:rgba(255,255,255,.45);text-transform:uppercase;letter-spacing:1px;margin-bottom:3px;}
+.cover-meta-item value{display:block;font-size:17px;font-weight:700;color:var(--gold-light);}
+
+/* LAYOUT */
+.container{max-width:1080px;margin:0 auto;padding:36px 28px;}
+
+/* SECTION */
+.section{margin-bottom:44px;}
+.section-header{display:flex;align-items:center;gap:10px;margin-bottom:18px;padding-bottom:12px;border-bottom:2px solid var(--g200);}
+.section-icon{width:30px;height:30px;background:var(--navy);border-radius:7px;display:flex;align-items:center;justify-content:center;font-size:14px;flex-shrink:0;}
+.section-title{font-size:17px;font-weight:700;color:var(--navy);}
+.section-sub{font-size:12px;color:var(--g500);margin-top:1px;}
+
+/* KPI GRID */
+.kpi-grid{display:grid;grid-template-columns:repeat(5,1fr);gap:14px;margin-bottom:30px;}
+.kpi-card{background:var(--white);border-radius:11px;padding:18px;box-shadow:0 1px 3px rgba(0,0,0,.06);border:1px solid var(--g200);border-top:3px solid var(--g200);}
+.kpi-card.t-gold{border-top-color:var(--gold);}
+.kpi-card.t-green{border-top-color:var(--green);}
+.kpi-card.t-blue{border-top-color:var(--blue);}
+.kpi-card.t-red{border-top-color:var(--red);}
+.kpi-label{font-size:10px;font-weight:700;color:var(--g500);text-transform:uppercase;letter-spacing:.8px;margin-bottom:8px;}
+.kpi-value{font-size:21px;font-weight:700;color:var(--navy);margin-bottom:3px;}
+.kpi-note{font-size:11px;color:var(--g500);}
+
+/* CAMPAIGN CARD */
+.camp-card{background:var(--white);border-radius:11px;border:1px solid var(--g200);box-shadow:0 1px 3px rgba(0,0,0,.05);margin-bottom:22px;overflow:hidden;}
+.camp-head{background:var(--navy);color:var(--white);padding:13px 18px;display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;}
+.camp-name{font-size:13px;font-weight:700;}
+.camp-file{font-size:10px;color:rgba(255,255,255,.45);font-family:monospace;margin-top:2px;}
+.camp-spend{font-size:15px;font-weight:700;color:var(--gold-light);white-space:nowrap;}
+.camp-stats{display:grid;grid-template-columns:repeat(6,1fr);padding:14px 18px;gap:12px;border-bottom:1px solid var(--g100);}
+.cs label{font-size:10px;color:var(--g500);text-transform:uppercase;letter-spacing:.6px;display:block;margin-bottom:1px;}
+.cs value{font-size:14px;font-weight:700;color:var(--navy);}
+.cs.good value{color:var(--green);}
+.cs.bad value{color:var(--red);}
+
+/* TABLE */
+.tw{overflow-x:auto;padding:0 18px 18px;}
+table{width:100%;border-collapse:collapse;font-size:12px;}
+th{background:var(--g50);color:var(--g700);font-weight:700;text-align:left;padding:8px 9px;border-bottom:2px solid var(--g200);font-size:10px;text-transform:uppercase;letter-spacing:.5px;white-space:nowrap;}
+td{padding:7px 9px;border-bottom:1px solid var(--g100);color:var(--g700);vertical-align:middle;}
+tr:last-child td{border-bottom:none;}
+tr:hover td{background:var(--g50);}
+.td-name{font-weight:600;color:var(--navy);}
+.td-r{text-align:right;}
+.td-c{text-align:center;}
+
+/* BADGES */
+.bdg{display:inline-block;padding:2px 8px;border-radius:20px;font-size:10px;font-weight:700;}
+.bdg-green{background:var(--gbg);color:#059669;}
+.bdg-yellow{background:var(--ybg);color:#D97706;}
+.bdg-red{background:var(--rbg);color:#DC2626;}
+.bdg-gray{background:var(--g100);color:var(--g500);}
+.bdg-gold{background:#FEF3C7;color:#92400E;}
+.bdg-blue{background:var(--bbg);color:#1D4ED8;}
+.bdg-navy{background:var(--navy);color:var(--gold-light);}
+
+/* ALERT */
+.alert{border-radius:8px;padding:11px 14px;margin-bottom:10px;font-size:12px;border-left:3px solid;}
+.alert-green{background:var(--gbg);border-color:var(--green);color:#065F46;}
+.alert-yellow{background:var(--ybg);border-color:var(--yellow);color:#92400E;}
+.alert-red{background:var(--rbg);border-color:var(--red);color:#991B1B;}
+.alert-blue{background:var(--bbg);border-color:var(--blue);color:#1E40AF;}
+.alert strong{font-weight:700;}
+
+/* RANK */
+.rn{display:inline-flex;width:20px;height:20px;border-radius:50%;background:var(--navy);color:#fff;font-size:10px;font-weight:700;align-items:center;justify-content:center;}
+.rn.g{background:var(--gold);color:var(--navy);}
+.rn.s{background:#94A3B8;}
+.rn.b{background:#CD7F32;}
+
+/* 2-COL */
+.two-col{display:grid;grid-template-columns:1fr 1fr;gap:20px;}
+.box-card{background:var(--white);border-radius:11px;border:1px solid var(--g200);padding:18px;}
+.box-card h4{font-size:13px;font-weight:700;color:var(--navy);margin-bottom:12px;padding-bottom:10px;border-bottom:1px solid var(--g100);}
+
+/* DIVIDER */
+.divider{height:1px;background:var(--g200);margin:32px 0;}
+
+/* FOOTER */
+footer{background:var(--navy);color:rgba(255,255,255,.4);text-align:center;padding:18px;font-size:11px;margin-top:40px;}
+
+@media print{
+  body{background:#fff;}
+  .camp-card,.kpi-card,.box-card{box-shadow:none;}
+  .cover,.camp-head{-webkit-print-color-adjust:exact;print-color-adjust:exact;}
+}
+
+
+
+.tax-section{margin:0 0 32px;}
+.tax-eyebrow{font-size:11px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:var(--gold,#B8860B);margin-bottom:8px;}
+.tax-title{font-size:22px;font-weight:900;color:var(--black,#0A0A0A);margin:0 0 6px;}
+.tax-sub{font-size:13px;color:var(--g600,#525252);margin:0 0 18px;line-height:1.5;}
+.tax-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;}
+.tax-card{background:var(--white,#FFFFFF);border:1px solid var(--border,#E5E5E5);border-radius:18px;padding:18px;box-shadow:0 14px 40px rgba(0,0,0,.06);}
+.tax-card.tax-total{border-color:rgba(184,134,11,.35);box-shadow:0 16px 50px rgba(184,134,11,.12);}
+.tax-label{font-size:11px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--g500,#737373);margin-bottom:10px;}
+.tax-value{font-size:26px;font-weight:900;color:var(--black,#0A0A0A);letter-spacing:-.03em;}
+.tax-card.tax-total .tax-value{color:var(--gold-dark,#8B6508);}
+.tax-note{margin-top:12px;border-radius:14px;background:rgba(184,134,11,.08);border:1px solid rgba(184,134,11,.18);padding:12px 14px;color:var(--g700,#404040);font-size:12px;line-height:1.55;}
+@media(max-width:800px){.tax-grid{grid-template-columns:1fr}.tax-value{font-size:24px}}
+</style>
+</head>
+<body>
+
+<!-- ═══════════════ CAPA ═══════════════ -->
+<div class="cover">
+  <div class="badge">Relatório de Performance</div>
+  <h1>HighClass — <span>Maio 2026</span></h1>
+  <p>Análise completa de campanhas, criativos, formulários e qualificados via Respondi · 01/05 – 26/05/2026</p>
+  <div class="cover-meta">
+    <div class="cover-meta-item"><label>Investimento Total</label><value>R$ 1.384,53</value></div>
+    <div class="cover-meta-item"><label>Campanhas Ativas</label><value>9</value></div>
+    <div class="cover-meta-item"><label>Formulários (Pago)</label><value>55</value></div>
+    <div class="cover-meta-item"><label>Qualificados Respondi</label><value>23</value></div>
+    <div class="cover-meta-item"><label>CPQ Médio</label><value>R$ 60,20</value></div>
+    <div class="cover-meta-item"><label>Período</label><value>01/05 – 26/05</value></div>
+  </div>
+</div>
+
+<div class="container">
+
+
+
+<section class="section tax-section" data-luminus-meta-tax="12.15">
+  <div class="tax-eyebrow">Tributacao Meta Ads Brasil</div>
+  <h2 class="tax-title">Investimento com e sem imposto</h2>
+  <p class="tax-sub">Camada operacional para leitura financeira do trafego pago. O gasto principal segue como valor de midia sem imposto; abaixo fica o impacto estimado da taxa informada.</p>
+  <div class="tax-grid">
+    <div class="tax-card">
+      <div class="tax-label">Gasto sem imposto</div>
+      <div class="tax-value">R$ 1.384,53</div>
+    </div>
+    <div class="tax-card">
+      <div class="tax-label">Imposto estimado 12,15%</div>
+      <div class="tax-value">R$ 168,22</div>
+    </div>
+    <div class="tax-card tax-total">
+      <div class="tax-label">Gasto com imposto</div>
+      <div class="tax-value">R$ 1.552,75</div>
+    </div>
+  </div>
+  <div class="tax-note">Calculo aplicado: gasto com imposto = gasto de midia x 1,1215. Composicao usada: PIS/COFINS 9,25% + ISS 2,9%. Conferir sempre com a cobranca/fatura oficial da conta de anuncios.</div>
+</section>
+<!-- ═══════════════ SEÇÃO 1: KPIs GERAIS ═══════════════ -->
+<div class="section">
+  <div class="section-header">
+    <div class="section-icon">📊</div>
+    <div><div class="section-title">Resumo Executivo</div><div class="section-sub">Métricas consolidadas de todas as campanhas (excluindo Impulsionamento)</div></div>
+  </div>
+
+  <div class="kpi-grid">
+    <div class="kpi-card t-gold">
+      <div class="kpi-label">Investimento Total</div>
+      <div class="kpi-value">R$ 1.384,53</div>
+      <div class="kpi-note">9 campanhas ativas</div>
+    </div>
+    <div class="kpi-card t-blue">
+      <div class="kpi-label">Impressões</div>
+      <div class="kpi-value">29.340</div>
+      <div class="kpi-note">CPM médio R$ 47,19</div>
+    </div>
+    <div class="kpi-card">
+      <div class="kpi-label">Cliques no Link</div>
+      <div class="kpi-value">418</div>
+      <div class="kpi-note">CTR médio 1,42%</div>
+    </div>
+    <div class="kpi-card t-green">
+      <div class="kpi-label">Forms Pagos</div>
+      <div class="kpi-value">55</div>
+      <div class="kpi-note">CPL R$ 25,17 · +13 orgânicos</div>
+    </div>
+    <div class="kpi-card t-red">
+      <div class="kpi-label">Qualificados (Respondi)</div>
+      <div class="kpi-value">23</div>
+      <div class="kpi-note">CPQ R$ 60,20 · Taxa 41,8%</div>
+    </div>
+  </div>
+
+  <div class="alert alert-blue">
+    <strong>Como ler este relatório:</strong> "Qualificados" = conversões do pixel Respondi (<code>RespondiConversion</code>) registradas no Gerenciador de Anúncios. Esses eventos disparam quando o lead passa pelo crivo de qualificação no formulário Respondi. As campanhas de WPP e MSGS usam conversão por mensagem iniciada — não Respondi — e por isso são tratadas separadamente.
+  </div>
+  <div class="alert alert-yellow">
+    <strong>Impulsionamento excluído:</strong> A campanha "IMPULSIONAMENTO - DEPOIMENTO" (R$ 22,32) foi removida da análise por ter objetivo de alcance de perfil e não gerar leads mensuráveis.
+  </div>
+</div>
+
+<!-- ═══════════════ SEÇÃO 2: VISÃO GERAL DAS CAMPANHAS ═══════════════ -->
+<div class="section">
+  <div class="section-header">
+    <div class="section-icon">🎯</div>
+    <div><div class="section-title">Visão Geral das Campanhas</div><div class="section-sub">Todas as campanhas com seus arquivos de criativos vinculados</div></div>
+  </div>
+
+  <div class="tw" style="padding:0 0 18px;">
+    <table>
+      <thead>
+        <tr>
+          <th>Campanha</th>
+          <th>Arquivo Criativos</th>
+          <th class="td-r">Gasto</th>
+          <th class="td-r">Impressões</th>
+          <th class="td-r">Cliques</th>
+          <th class="td-r">CTR</th>
+          <th class="td-r">Conv.</th>
+          <th>Tipo Conv.</th>
+          <th class="td-r">CPQ</th>
+          <th class="td-r">Forms</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td class="td-name">[HCLASS] [LEADS]</td>
+          <td><span class="bdg bdg-navy">Anúncios (7)</span></td>
+          <td class="td-r">R$ 178,90</td>
+          <td class="td-r">997</td>
+          <td class="td-r">25</td>
+          <td class="td-r">2,51%</td>
+          <td class="td-r"><strong>1</strong></td>
+          <td><span class="bdg bdg-gold">Respondi</span></td>
+          <td class="td-r"><span class="bdg bdg-yellow">R$ 178,90</span></td>
+          <td class="td-r">2</td>
+        </tr>
+        <tr>
+          <td class="td-name">[LEADS] 12/05 [APLICAÇÃO]</td>
+          <td><span class="bdg bdg-navy">Anúncios (6)</span></td>
+          <td class="td-r">R$ 175,54</td>
+          <td class="td-r">1.843</td>
+          <td class="td-r">43</td>
+          <td class="td-r">2,33%</td>
+          <td class="td-r"><strong>4</strong></td>
+          <td><span class="bdg bdg-gold">Respondi</span></td>
+          <td class="td-r"><span class="bdg bdg-yellow">R$ 43,89</span></td>
+          <td class="td-r">14</td>
+        </tr>
+        <tr>
+          <td class="td-name">[LEADS] [WPP] [APLICAÇÃO]</td>
+          <td><span class="bdg bdg-navy">Anúncios (5)</span></td>
+          <td class="td-r">R$ 80,28</td>
+          <td class="td-r">851</td>
+          <td class="td-r">7</td>
+          <td class="td-r">0,82%</td>
+          <td class="td-r"><strong>6</strong></td>
+          <td><span class="bdg bdg-blue">Msg WPP</span></td>
+          <td class="td-r"><span class="bdg bdg-green">R$ 13,38</span></td>
+          <td class="td-r">—</td>
+        </tr>
+        <tr>
+          <td class="td-name">[LEADS] 12/05 [APLICAÇÃO] — ABERTO</td>
+          <td><span class="bdg bdg-navy">Anúncios (4)</span></td>
+          <td class="td-r">R$ 397,04</td>
+          <td class="td-r">4.164</td>
+          <td class="td-r">92</td>
+          <td class="td-r">2,21%</td>
+          <td class="td-r"><strong>6</strong></td>
+          <td><span class="bdg bdg-gold">Respondi</span></td>
+          <td class="td-r"><span class="bdg bdg-red">R$ 66,17</span></td>
+          <td class="td-r">17</td>
+        </tr>
+        <tr>
+          <td class="td-name">[LEADS] 12/05 [APLICAÇÃO] — MIX ENVOLVIMENTO</td>
+          <td><span class="bdg bdg-navy">g.csv</span></td>
+          <td class="td-r">R$ 71,21</td>
+          <td class="td-r">407</td>
+          <td class="td-r">3</td>
+          <td class="td-r">0,74%</td>
+          <td class="td-r">—</td>
+          <td><span class="bdg bdg-gray">Sem conv.</span></td>
+          <td class="td-r">—</td>
+          <td class="td-r">0</td>
+        </tr>
+        <tr>
+          <td class="td-name">[LEADS] 12/05 [APLICAÇÃO] — 1% MIX ENVOLVIMENTO</td>
+          <td><span class="bdg bdg-navy">Anúncios (3)</span></td>
+          <td class="td-r">R$ 105,26</td>
+          <td class="td-r">1.051</td>
+          <td class="td-r">20</td>
+          <td class="td-r">1,90%</td>
+          <td class="td-r"><strong>6</strong></td>
+          <td><span class="bdg bdg-gold">Respondi</span></td>
+          <td class="td-r"><span class="bdg bdg-green">R$ 17,54</span></td>
+          <td class="td-r">10</td>
+        </tr>
+        <tr>
+          <td class="td-name">[MSGS] [ISCAS] [AULA]</td>
+          <td><span class="bdg bdg-navy">Anúncios (2)</span></td>
+          <td class="td-r">R$ 106,76</td>
+          <td class="td-r">16.585</td>
+          <td class="td-r">158</td>
+          <td class="td-r">0,95%</td>
+          <td class="td-r"><strong>17</strong></td>
+          <td><span class="bdg bdg-blue">Msg Conv</span></td>
+          <td class="td-r"><span class="bdg bdg-green">R$ 6,28</span></td>
+          <td class="td-r">—</td>
+        </tr>
+        <tr>
+          <td class="td-name">[MSGS] [ISCAS] [AULA] — LINK</td>
+          <td><span class="bdg bdg-navy">Anúncios (1)</span></td>
+          <td class="td-r">R$ 105,64</td>
+          <td class="td-r">1.589</td>
+          <td class="td-r">36</td>
+          <td class="td-r">2,27%</td>
+          <td class="td-r">—</td>
+          <td><span class="bdg bdg-gray">Sem conv.</span></td>
+          <td class="td-r">—</td>
+          <td class="td-r">—</td>
+        </tr>
+        <tr>
+          <td class="td-name">[LEADS] 22/05 [APLICAÇÃO]</td>
+          <td><span class="bdg bdg-navy">Anúncios (sem #)</span></td>
+          <td class="td-r">R$ 163,90</td>
+          <td class="td-r">1.853</td>
+          <td class="td-r">34</td>
+          <td class="td-r">1,83%</td>
+          <td class="td-r"><strong>6</strong></td>
+          <td><span class="bdg bdg-gold">Respondi</span></td>
+          <td class="td-r"><span class="bdg bdg-yellow">R$ 27,32</span></td>
+          <td class="td-r">12</td>
+        </tr>
+        <tr style="background:var(--g50);font-weight:700;">
+          <td colspan="2"><strong>TOTAL</strong></td>
+          <td class="td-r">R$ 1.384,53</td>
+          <td class="td-r">29.340</td>
+          <td class="td-r">418</td>
+          <td class="td-r">1,42%</td>
+          <td class="td-r">23 Resp + 23 Msg</td>
+          <td></td>
+          <td class="td-r">R$ 60,20</td>
+          <td class="td-r">55</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+  <div style="display:flex;gap:12px;flex-wrap:wrap;">
+    <span class="bdg bdg-green">Verde = CPQ ≤ R$30</span>
+    <span class="bdg bdg-yellow">Amarelo = CPQ R$30–65</span>
+    <span class="bdg bdg-red">Vermelho = CPQ > R$65</span>
+    <span class="bdg bdg-gray">Cinza = sem conversão Respondi</span>
+  </div>
+</div>
+
+<!-- ═══════════════ SEÇÃO 3: CAMPANHAS DETALHADAS ═══════════════ -->
+<div class="section">
+  <div class="section-header">
+    <div class="section-icon">📋</div>
+    <div><div class="section-title">Campanhas + Criativos Detalhados</div><div class="section-sub">Cada campanha com seu conjunto de criativos, gastos e conversões</div></div>
+  </div>
+
+  <!-- C1: HCLASS LEADS -->
+  <div class="camp-card">
+    <div class="camp-head">
+      <div>
+        <div class="camp-name">[HCLASS] [LEADS]</div>
+        <div class="camp-file">arquivo criativos → HC---01-Anúncios (7).csv · público: segmentado HCLASS</div>
+      </div>
+      <div class="camp-spend">R$ 178,90</div>
+    </div>
+    <div class="camp-stats">
+      <div class="cs"><label>Impressões</label><value>997</value></div>
+      <div class="cs"><label>Cliques</label><value>25</value></div>
+      <div class="cs"><label>CTR</label><value>2,51%</value></div>
+      <div class="cs"><label>CPM</label><value>R$ 179,44</value></div>
+      <div class="cs good"><label>Qualificados</label><value>1</value></div>
+      <div class="cs bad"><label>CPQ</label><value>R$ 178,90</value></div>
+    </div>
+    <div class="tw">
+      <table>
+        <thead><tr>
+          <th>#</th><th>Criativo</th><th class="td-r">Gasto</th><th class="td-r">Impressões</th><th class="td-r">Cliques</th><th class="td-r">CTR</th><th class="td-r">Conv.</th><th class="td-r">CPQ</th><th class="td-r">Forms (UTM)</th>
+        </tr></thead>
+        <tbody>
+          <tr><td class="td-c"><span class="rn">1</span></td><td class="td-name">ADS - ACL-1</td><td class="td-r">R$ 30,27</td><td class="td-r">116</td><td class="td-r">2</td><td class="td-r">1,72%</td><td class="td-c">—</td><td class="td-c">—</td><td class="td-c">0</td></tr>
+          <tr><td class="td-c"><span class="rn">2</span></td><td class="td-name">ADS - ACL-2</td><td class="td-r">R$ 17,71</td><td class="td-r">146</td><td class="td-r">4</td><td class="td-r">2,74%</td><td class="td-c">—</td><td class="td-c">—</td><td class="td-c">1</td></tr>
+          <tr><td class="td-c"><span class="rn">3</span></td><td class="td-name">ADS - ACL-3</td><td class="td-r">R$ 23,96</td><td class="td-r">154</td><td class="td-r">3</td><td class="td-r">1,95%</td><td class="td-c">—</td><td class="td-c">—</td><td class="td-c">0</td></tr>
+          <tr><td class="td-c"><span class="rn">4</span></td><td class="td-name">ADS - ACL-4</td><td class="td-r">R$ 29,17</td><td class="td-r">149</td><td class="td-r">3</td><td class="td-r">2,01%</td><td class="td-c">—</td><td class="td-c">—</td><td class="td-c">0</td></tr>
+          <tr><td class="td-c"><span class="rn">5</span></td><td class="td-name">ADS - ACL-5</td><td class="td-r">R$ 0,00</td><td class="td-r">0</td><td class="td-r">0</td><td class="td-r">—</td><td class="td-c">—</td><td class="td-c">—</td><td class="td-c">0</td></tr>
+          <tr style="background:#ECFDF5;"><td class="td-c"><span class="rn g">6</span></td><td class="td-name">ADS - ACL-6 ⭐</td><td class="td-r">R$ 27,79</td><td class="td-r">145</td><td class="td-r">5</td><td class="td-r">3,45%</td><td class="td-c"><strong>1</strong></td><td class="td-r"><span class="bdg bdg-yellow">R$ 27,79</span></td><td class="td-c">1</td></tr>
+          <tr><td class="td-c"><span class="rn">7</span></td><td class="td-name">ADS - ACL-7</td><td class="td-r">R$ 26,72</td><td class="td-r">127</td><td class="td-r">5</td><td class="td-r">3,94%</td><td class="td-c">—</td><td class="td-c">—</td><td class="td-c">0</td></tr>
+          <tr><td class="td-c"><span class="rn">8</span></td><td class="td-name">ADS - ACL-8</td><td class="td-r">R$ 23,28</td><td class="td-r">160</td><td class="td-r">3</td><td class="td-r">1,88%</td><td class="td-c">—</td><td class="td-c">—</td><td class="td-c">0</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div style="padding:0 18px 14px;"><div class="alert alert-yellow"><strong>Observação:</strong> Apenas ADS - ACL-6 gerou qualificado (Alexandre, engenheiro, renda R$15–30k, via Facebook Feed). Custo por qualificado elevado. ACL-7 e ACL-2 têm o melhor CTR — podem precisar de mais volume para converter.</div></div>
+  </div>
+
+  <!-- C2: LEADS 12/05 APLICAÇÃO -->
+  <div class="camp-card">
+    <div class="camp-head">
+      <div>
+        <div class="camp-name">[LEADS] 12/05 [APLICAÇÃO]</div>
+        <div class="camp-file">arquivo criativos → HC---01-Anúncios (6).csv · público: LAL 1% Site 180D</div>
+      </div>
+      <div class="camp-spend">R$ 175,54</div>
+    </div>
+    <div class="camp-stats">
+      <div class="cs"><label>Impressões</label><value>1.843</value></div>
+      <div class="cs"><label>Cliques</label><value>43</value></div>
+      <div class="cs"><label>CTR</label><value>2,33%</value></div>
+      <div class="cs"><label>CPM</label><value>R$ 95,25</value></div>
+      <div class="cs good"><label>Qualificados</label><value>4</value></div>
+      <div class="cs"><label>CPQ</label><value>R$ 43,89</value></div>
+    </div>
+    <div class="tw">
+      <table>
+        <thead><tr>
+          <th>#</th><th>Criativo</th><th class="td-r">Gasto</th><th class="td-r">Impressões</th><th class="td-r">Cliques</th><th class="td-r">Conv.</th><th class="td-r">CPQ</th><th class="td-r">Forms (UTM)</th>
+        </tr></thead>
+        <tbody>
+          <tr style="background:#ECFDF5;"><td class="td-c"><span class="rn g">1</span></td><td class="td-name">ad 41mil editado pagina ⭐</td><td class="td-r">R$ 173,98</td><td class="td-r">1.828</td><td class="td-r">42</td><td class="td-c"><strong>4</strong></td><td class="td-r"><span class="bdg bdg-yellow">R$ 43,50</span></td><td class="td-c">14</td></tr>
+          <tr><td class="td-c"><span class="rn">2</span></td><td class="td-name">EDITADO + CTA COM DEPT. JESSCA .09 CTA 06</td><td class="td-r">R$ 1,52</td><td class="td-r">14</td><td class="td-r">1</td><td class="td-c">—</td><td class="td-c">—</td><td class="td-c">0</td></tr>
+          <tr><td class="td-c"><span class="rn">3</span></td><td class="td-name">ok VDS 03 CTA 03</td><td class="td-r">R$ 0,00</td><td class="td-r">0</td><td class="td-r">0</td><td class="td-c">—</td><td class="td-c">—</td><td class="td-c">0</td></tr>
+          <tr><td class="td-c"><span class="rn">4</span></td><td class="td-name">ad 41mil editado pagina (v2)</td><td class="td-r">R$ 0,04</td><td class="td-r">1</td><td class="td-r">0</td><td class="td-c">—</td><td class="td-c">—</td><td class="td-c">0</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div style="padding:0 18px 14px;"><div class="alert alert-blue"><strong>Observação:</strong> "ad 41mil editado pagina" domina 100% do gasto real e das conversões nessa campanha. Público LAL 1% (Lookalike dos últimos 180 dias do site) gerou 14 formulários e 4 qualificados.</div></div>
+  </div>
+
+  <!-- C3: WPP -->
+  <div class="camp-card">
+    <div class="camp-head">
+      <div>
+        <div class="camp-name">[LEADS] [WPP] [APLICAÇÃO]</div>
+        <div class="camp-file">arquivo criativos → HC---01-Anúncios (5).csv · objetivo: mensagem WhatsApp</div>
+      </div>
+      <div class="camp-spend">R$ 80,28</div>
+    </div>
+    <div class="camp-stats">
+      <div class="cs"><label>Impressões</label><value>851</value></div>
+      <div class="cs"><label>Cliques</label><value>7</value></div>
+      <div class="cs"><label>CTR</label><value>0,82%</value></div>
+      <div class="cs"><label>CPM</label><value>R$ 94,34</value></div>
+      <div class="cs good"><label>Conv. WPP</label><value>6</value></div>
+      <div class="cs good"><label>CPQ</label><value>R$ 13,38</value></div>
+    </div>
+    <div class="tw">
+      <table>
+        <thead><tr>
+          <th>Criativo</th><th class="td-r">Gasto</th><th class="td-r">Impressões</th><th class="td-r">Cliques</th><th class="td-r">Conv. (Msg Iniciada)</th><th class="td-r">Custo/Conv.</th>
+        </tr></thead>
+        <tbody>
+          <tr style="background:#ECFDF5;"><td class="td-name">AD 41MIL EDITAD zzap</td><td class="td-r">R$ 80,28</td><td class="td-r">851</td><td class="td-r">7</td><td class="td-c"><strong>6</strong></td><td class="td-r"><span class="bdg bdg-green">R$ 13,38</span></td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div style="padding:0 18px 14px;"><div class="alert alert-blue"><strong>Atenção:</strong> Essa campanha converte por início de conversa no WhatsApp — não gera formulário Respondi. O CPQ de R$ 13,38 é o custo por conversa iniciada (não qualificação). Leads entram pelo WPP e precisam ser qualificados manualmente.</div></div>
+  </div>
+
+  <!-- C4: ABERTO -->
+  <div class="camp-card">
+    <div class="camp-head">
+      <div>
+        <div class="camp-name">[LEADS] 12/05 [APLICAÇÃO] — ABERTO</div>
+        <div class="camp-file">arquivo criativos → HC---01-Anúncios (4).csv · público: segmentação aberta</div>
+      </div>
+      <div class="camp-spend">R$ 397,04</div>
+    </div>
+    <div class="camp-stats">
+      <div class="cs"><label>Impressões</label><value>4.164</value></div>
+      <div class="cs"><label>Cliques</label><value>92</value></div>
+      <div class="cs"><label>CTR</label><value>2,21%</value></div>
+      <div class="cs"><label>CPM</label><value>R$ 95,35</value></div>
+      <div class="cs good"><label>Qualificados</label><value>6</value></div>
+      <div class="cs bad"><label>CPQ</label><value>R$ 66,17</value></div>
+    </div>
+    <div class="tw">
+      <table>
+        <thead><tr>
+          <th>#</th><th>Criativo</th><th class="td-r">Gasto</th><th class="td-r">Impressões</th><th class="td-r">Cliques</th><th class="td-r">Conv.</th><th class="td-r">CPQ</th><th class="td-r">Forms (UTM)</th>
+        </tr></thead>
+        <tbody>
+          <tr style="background:#ECFDF5;"><td class="td-c"><span class="rn g">1</span></td><td class="td-name">ad 41mil editado pagina ⭐</td><td class="td-r">R$ 303,21</td><td class="td-r">3.262</td><td class="td-r">67</td><td class="td-c"><strong>5</strong></td><td class="td-r"><span class="bdg bdg-red">R$ 60,64</span></td><td class="td-c">15</td></tr>
+          <tr><td class="td-c"><span class="rn s">2</span></td><td class="td-name">OK VDS 07 CTA 05 V2</td><td class="td-r">R$ 71,38</td><td class="td-r">723</td><td class="td-r">19</td><td class="td-c"><strong>1</strong></td><td class="td-r"><span class="bdg bdg-red">R$ 71,38</span></td><td class="td-c">2</td></tr>
+          <tr><td class="td-c"><span class="rn">3</span></td><td class="td-name">EDITADO + CTA COM DEPT. JESSCA .09 CTA 06</td><td class="td-r">R$ 11,66</td><td class="td-r">92</td><td class="td-r">3</td><td class="td-c">—</td><td class="td-c">—</td><td class="td-c">0</td></tr>
+          <tr><td class="td-c"><span class="rn">4</span></td><td class="td-name">ok VDS 03 CTA 03</td><td class="td-r">R$ 4,99</td><td class="td-r">52</td><td class="td-r">2</td><td class="td-c">—</td><td class="td-c">—</td><td class="td-c">0</td></tr>
+          <tr><td class="td-c"><span class="rn">5</span></td><td class="td-name">ok VDS 01 CTA01 V2</td><td class="td-r">R$ 3,27</td><td class="td-r">13</td><td class="td-r">0</td><td class="td-c">—</td><td class="td-c">—</td><td class="td-c">0</td></tr>
+          <tr><td class="td-c"><span class="rn">6</span></td><td class="td-name">ok VDS 02 CTA 02 V2</td><td class="td-r">R$ 2,50</td><td class="td-r">20</td><td class="td-r">1</td><td class="td-c">—</td><td class="td-c">—</td><td class="td-c">0</td></tr>
+          <tr><td class="td-c"><span class="rn">7</span></td><td class="td-name">EDITADO VDS 08 CTA06 V2</td><td class="td-r">R$ 0,03</td><td class="td-r">2</td><td class="td-r">0</td><td class="td-c">—</td><td class="td-c">—</td><td class="td-c">0</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div style="padding:0 18px 14px;"><div class="alert alert-red"><strong>Atenção:</strong> Maior gasto do período (R$ 397,04) com CPQ mais alto entre as campanhas de Leads (R$ 66,17). O "ad 41mil" concentra 76% do orçamento. Considerar redistribuição ou teste de novos criativos nessa audiência aberta.</div></div>
+  </div>
+
+  <!-- C5: MIX ENVOLVIMENTO -->
+  <div class="camp-card">
+    <div class="camp-head">
+      <div>
+        <div class="camp-name">[LEADS] 12/05 [APLICAÇÃO] — MIX ENVOLVIMENTO</div>
+        <div class="camp-file">arquivo criativos → g.csv · público: mix de envolvimento</div>
+      </div>
+      <div class="camp-spend">R$ 71,21</div>
+    </div>
+    <div class="camp-stats">
+      <div class="cs"><label>Impressões</label><value>407</value></div>
+      <div class="cs"><label>Cliques</label><value>3</value></div>
+      <div class="cs"><label>CTR</label><value>0,74%</value></div>
+      <div class="cs"><label>CPM</label><value>R$ 174,96</value></div>
+      <div class="cs bad"><label>Qualificados</label><value>0</value></div>
+      <div class="cs bad"><label>CPQ</label><value>—</value></div>
+    </div>
+    <div class="tw">
+      <table>
+        <thead><tr>
+          <th>Criativo</th><th class="td-r">Gasto</th><th class="td-r">Impressões</th><th class="td-r">Cliques</th><th class="td-r">Conv.</th><th class="td-r">Forms (UTM)</th>
+        </tr></thead>
+        <tbody>
+          <tr><td class="td-name">OK VDS 07 CTA 05 V2</td><td class="td-r">R$ 27,90</td><td class="td-r">162</td><td class="td-r">0</td><td class="td-c">—</td><td class="td-c">0</td></tr>
+          <tr><td class="td-name">ok VDS 01 CTA01 V2</td><td class="td-r">R$ 16,74</td><td class="td-r">132</td><td class="td-r">2</td><td class="td-c">—</td><td class="td-c">0</td></tr>
+          <tr><td class="td-name">ok VDS 03 CTA 03</td><td class="td-r">R$ 14,23</td><td class="td-r">63</td><td class="td-r">1</td><td class="td-c">—</td><td class="td-c">0</td></tr>
+          <tr><td class="td-name">ok VDS 02 CTA 02 V2</td><td class="td-r">R$ 4,33</td><td class="td-r">14</td><td class="td-r">0</td><td class="td-c">—</td><td class="td-c">0</td></tr>
+          <tr><td class="td-name">EDITADO VDS 08 CTA06 V2</td><td class="td-r">R$ 3,68</td><td class="td-r">13</td><td class="td-r">0</td><td class="td-c">—</td><td class="td-c">0</td></tr>
+          <tr><td class="td-name">EDITADO + CTA COM DEPT. JESSCA .09 CTA 06</td><td class="td-r">R$ 3,18</td><td class="td-r">15</td><td class="td-r">0</td><td class="td-c">—</td><td class="td-c">0</td></tr>
+          <tr><td class="td-name">ad 41mil editado pagina</td><td class="td-r">R$ 1,15</td><td class="td-r">8</td><td class="td-r">0</td><td class="td-c">—</td><td class="td-c">0</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div style="padding:0 18px 14px;"><div class="alert alert-red"><strong>Performance crítica:</strong> Nenhuma conversão Respondi e nenhum formulário rastreado. CPM de R$ 174,96 é o mais alto do período. Público de envolvimento não converteu para aplicação. Recomendado pausar ou reformular.</div></div>
+  </div>
+
+  <!-- C6: 1% MIX ENVOLVIMENTO -->
+  <div class="camp-card">
+    <div class="camp-head">
+      <div>
+        <div class="camp-name">[LEADS] 12/05 [APLICAÇÃO] — 1% MIX ENVOLVIMENTO</div>
+        <div class="camp-file">arquivo criativos → HC---01-Anúncios (3).csv · público: LAL 1% Mix Envolvimento</div>
+      </div>
+      <div class="camp-spend">R$ 105,26</div>
+    </div>
+    <div class="camp-stats">
+      <div class="cs"><label>Impressões</label><value>1.051</value></div>
+      <div class="cs"><label>Cliques</label><value>20</value></div>
+      <div class="cs"><label>CTR</label><value>1,90%</value></div>
+      <div class="cs"><label>CPM</label><value>R$ 100,15</value></div>
+      <div class="cs good"><label>Qualificados</label><value>6</value></div>
+      <div class="cs good"><label>CPQ</label><value>R$ 17,54 🏆</value></div>
+    </div>
+    <div class="tw">
+      <table>
+        <thead><tr>
+          <th>#</th><th>Criativo</th><th class="td-r">Gasto</th><th class="td-r">Impressões</th><th class="td-r">Cliques</th><th class="td-r">Conv.</th><th class="td-r">CPQ</th><th class="td-r">Forms (UTM)</th>
+        </tr></thead>
+        <tbody>
+          <tr style="background:#ECFDF5;"><td class="td-c"><span class="rn g">1</span></td><td class="td-name">ad 41mil editado pagina ⭐</td><td class="td-r">R$ 54,15</td><td class="td-r">722</td><td class="td-r">13</td><td class="td-c"><strong>4</strong></td><td class="td-r"><span class="bdg bdg-green">R$ 13,54</span></td><td class="td-c">8</td></tr>
+          <tr><td class="td-c"><span class="rn s">2</span></td><td class="td-name">EDITADO + CTA COM DEPT. JESSCA .09 CTA 06</td><td class="td-r">R$ 27,13</td><td class="td-r">163</td><td class="td-r">5</td><td class="td-c"><strong>1</strong></td><td class="td-r"><span class="bdg bdg-yellow">R$ 27,13</span></td><td class="td-c">1</td></tr>
+          <tr><td class="td-c"><span class="rn b">3</span></td><td class="td-name">OK VDS 07 CTA 05 V2</td><td class="td-r">R$ 22,05</td><td class="td-r">145</td><td class="td-r">2</td><td class="td-c"><strong>1</strong></td><td class="td-r"><span class="bdg bdg-yellow">R$ 22,05</span></td><td class="td-c">1</td></tr>
+          <tr><td class="td-c"><span class="rn">4</span></td><td class="td-name">ok VDS 01 CTA01 V2</td><td class="td-r">R$ 1,87</td><td class="td-r">32</td><td class="td-r">0</td><td class="td-c">—</td><td class="td-c">—</td><td class="td-c">0</td></tr>
+          <tr><td class="td-c"><span class="rn">5</span></td><td class="td-name">ok VDS 03 CTA 03</td><td class="td-r">R$ 0,06</td><td class="td-r">3</td><td class="td-r">0</td><td class="td-c">—</td><td class="td-c">—</td><td class="td-c">0</td></tr>
+          <tr><td class="td-c"><span class="rn">6</span></td><td class="td-name">ok VDS 02 CTA 02 V2</td><td class="td-r">R$ 0,00</td><td class="td-r">0</td><td class="td-r">0</td><td class="td-c">—</td><td class="td-c">—</td><td class="td-c">0</td></tr>
+          <tr><td class="td-c"><span class="rn">7</span></td><td class="td-name">EDITADO VDS 08 CTA06 V2</td><td class="td-r">R$ 0,00</td><td class="td-r">0</td><td class="td-r">0</td><td class="td-c">—</td><td class="td-c">—</td><td class="td-c">0</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div style="padding:0 18px 14px;"><div class="alert alert-green"><strong>🏆 Melhor CPQ do período (Respondi):</strong> R$ 17,54 por qualificado. Três criativos diferentes converteram. "ad 41mil" lidera com R$ 13,54/qual. Público LAL 1% de envolvimento + criativo certo = combinação mais eficiente. Escalar com prioridade.</div></div>
+  </div>
+
+  <!-- C7: MSGS AULA -->
+  <div class="camp-card">
+    <div class="camp-head">
+      <div>
+        <div class="camp-name">[MSGS] [ISCAS] [AULA]</div>
+        <div class="camp-file">arquivo criativos → HC---01-Anúncios (2).csv · objetivo: mensagem (topo de funil)</div>
+      </div>
+      <div class="camp-spend">R$ 106,76</div>
+    </div>
+    <div class="camp-stats">
+      <div class="cs"><label>Impressões</label><value>16.585</value></div>
+      <div class="cs"><label>Cliques</label><value>158</value></div>
+      <div class="cs"><label>CTR</label><value>0,95%</value></div>
+      <div class="cs"><label>CPM</label><value>R$ 6,44</value></div>
+      <div class="cs good"><label>Msg Iniciadas</label><value>17</value></div>
+      <div class="cs good"><label>Custo/Msg</label><value>R$ 6,28</value></div>
+    </div>
+    <div class="tw">
+      <table>
+        <thead><tr>
+          <th>Criativo</th><th class="td-r">Gasto</th><th class="td-r">Impressões</th><th class="td-r">Cliques</th><th class="td-r">Conv. (Msg Iniciada)</th><th class="td-r">Custo/Conv.</th>
+        </tr></thead>
+        <tbody>
+          <tr style="background:#ECFDF5;"><td class="td-name">AULA</td><td class="td-r">R$ 106,76</td><td class="td-r">16.585</td><td class="td-r">158</td><td class="td-c"><strong>17</strong></td><td class="td-r"><span class="bdg bdg-green">R$ 6,28</span></td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div style="padding:0 18px 14px;"><div class="alert alert-blue"><strong>Campanha de topo de funil:</strong> CPM mais barato do período (R$ 6,44). Objetivo é aquecer audiência com a "aula" antes de direcionar para aplicação. 17 conversas iniciadas a R$ 6,28 cada. Não gera formulário diretamente.</div></div>
+  </div>
+
+  <!-- C8: MSGS LINK -->
+  <div class="camp-card">
+    <div class="camp-head">
+      <div>
+        <div class="camp-name">[MSGS] [ISCAS] [AULA] — LINK</div>
+        <div class="camp-file">arquivo criativos → HC---01-Anúncios (1).csv · objetivo: tráfego via link</div>
+      </div>
+      <div class="camp-spend">R$ 105,64</div>
+    </div>
+    <div class="camp-stats">
+      <div class="cs"><label>Impressões</label><value>1.589</value></div>
+      <div class="cs"><label>Cliques</label><value>36</value></div>
+      <div class="cs"><label>CTR</label><value>2,27%</value></div>
+      <div class="cs"><label>CPM</label><value>R$ 66,48</value></div>
+      <div class="cs bad"><label>Conversões</label><value>0</value></div>
+      <div class="cs bad"><label>CPQ</label><value>—</value></div>
+    </div>
+    <div class="tw">
+      <table>
+        <thead><tr>
+          <th>Criativo</th><th class="td-r">Gasto</th><th class="td-r">Impressões</th><th class="td-r">Cliques</th><th class="td-r">Conv.</th><th class="td-r">Forms (UTM)</th>
+        </tr></thead>
+        <tbody>
+          <tr><td class="td-name">LINK</td><td class="td-r">R$ 19,82</td><td class="td-r">383</td><td class="td-r">9</td><td class="td-c">—</td><td class="td-c">—</td></tr>
+          <tr><td class="td-name">VIDEO LINK</td><td class="td-r">R$ 85,82</td><td class="td-r">1.206</td><td class="td-r">27</td><td class="td-c">—</td><td class="td-c">—</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div style="padding:0 18px 14px;"><div class="alert alert-yellow"><strong>Atenção:</strong> R$ 105,64 investidos sem nenhuma conversão rastreada e sem formulários com essa UTM. O VIDEO LINK consome 81% do orçamento. Revisar se o pixel está configurado corretamente ou se essa campanha realmente contribui para o funil.</div></div>
+  </div>
+
+  <!-- C9: LEADS 22/05 -->
+  <div class="camp-card">
+    <div class="camp-head">
+      <div>
+        <div class="camp-name">[LEADS] 22/05 [APLICAÇÃO]</div>
+        <div class="camp-file">arquivo criativos → HC---01-Anúncios (sem número).csv · público: LAL 1% Site 180D</div>
+      </div>
+      <div class="camp-spend">R$ 163,90</div>
+    </div>
+    <div class="camp-stats">
+      <div class="cs"><label>Impressões</label><value>1.853</value></div>
+      <div class="cs"><label>Cliques</label><value>34</value></div>
+      <div class="cs"><label>CTR</label><value>1,83%</value></div>
+      <div class="cs"><label>CPM</label><value>R$ 88,45</value></div>
+      <div class="cs good"><label>Qualificados</label><value>6</value></div>
+      <div class="cs"><label>CPQ</label><value>R$ 27,32</value></div>
+    </div>
+    <div class="tw">
+      <table>
+        <thead><tr>
+          <th>#</th><th>Criativo</th><th class="td-r">Gasto</th><th class="td-r">Impressões</th><th class="td-r">Cliques</th><th class="td-r">Conv.</th><th class="td-r">CPQ</th><th class="td-r">Forms (UTM)</th>
+        </tr></thead>
+        <tbody>
+          <tr style="background:#ECFDF5;"><td class="td-c"><span class="rn g">1</span></td><td class="td-name">HK3 CP1 CTA3 ⭐</td><td class="td-r">R$ 152,76</td><td class="td-r">1.795</td><td class="td-r">33</td><td class="td-c"><strong>5</strong></td><td class="td-r"><span class="bdg bdg-yellow">R$ 30,55</span></td><td class="td-c">11</td></tr>
+          <tr><td class="td-c"><span class="rn s">2</span></td><td class="td-name">HK1 CP1 CTA1</td><td class="td-r">R$ 4,29</td><td class="td-r">26</td><td class="td-r">1</td><td class="td-c"><strong>1</strong></td><td class="td-r"><span class="bdg bdg-green">R$ 4,29</span></td><td class="td-c">1</td></tr>
+          <tr><td class="td-c"><span class="rn">3</span></td><td class="td-name">HK2 CP3 CTA3</td><td class="td-r">R$ 6,85</td><td class="td-r">32</td><td class="td-r">0</td><td class="td-c">—</td><td class="td-c">—</td><td class="td-c">0</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div style="padding:0 18px 14px;"><div class="alert alert-green"><strong>2º melhor CPQ (Respondi):</strong> R$ 27,32. Nova campanha iniciada em 22/05 com criativos HK (novos). HK3 é o volume principal; HK1 surpreende com R$ 4,29/qualificado (1 conv, baixo volume). Escalar HK3 e testar mais verba em HK1.</div></div>
+  </div>
+</div>
+
+<!-- ═══════════════ SEÇÃO 4: RANKING DE CRIATIVOS ═══════════════ -->
+<div class="section">
+  <div class="section-header">
+    <div class="section-icon">🏆</div>
+    <div><div class="section-title">Ranking de Criativos por Qualificados (Respondi)</div><div class="section-sub">Criativos consolidados em todas as campanhas — apenas os que geraram conversão Respondi</div></div>
+  </div>
+
+  <div class="tw" style="padding:0 0 0;">
+    <table>
+      <thead><tr>
+        <th>#</th><th>Criativo</th><th>Campanhas onde aparece</th><th class="td-r">Gasto Total</th><th class="td-r">Conv. Respondi</th><th class="td-r">CPQ Médio</th><th class="td-r">Forms (UTM)</th><th>Avaliação</th>
+      </tr></thead>
+      <tbody>
+        <tr style="background:#ECFDF5;">
+          <td class="td-c"><span class="rn g">1</span></td>
+          <td class="td-name">ad 41mil editado pagina</td>
+          <td><span class="bdg bdg-navy" style="font-size:10px">12/05 LAL</span> <span class="bdg bdg-navy" style="font-size:10px">ABERTO</span> <span class="bdg bdg-navy" style="font-size:10px">1% MIX</span></td>
+          <td class="td-r">R$ 531,34</td>
+          <td class="td-c"><strong>13</strong></td>
+          <td class="td-r"><span class="bdg bdg-yellow">R$ 40,87</span></td>
+          <td class="td-c">37</td>
+          <td><span class="bdg bdg-gold">Criativo Principal</span></td>
+        </tr>
+        <tr>
+          <td class="td-c"><span class="rn s">2</span></td>
+          <td class="td-name">HK3 CP1 CTA3</td>
+          <td><span class="bdg bdg-navy" style="font-size:10px">22/05 LAL</span></td>
+          <td class="td-r">R$ 152,76</td>
+          <td class="td-c"><strong>5</strong></td>
+          <td class="td-r"><span class="bdg bdg-yellow">R$ 30,55</span></td>
+          <td class="td-c">11</td>
+          <td><span class="bdg bdg-green">Alta Eficiência</span></td>
+        </tr>
+        <tr>
+          <td class="td-c"><span class="rn b">3</span></td>
+          <td class="td-name">OK VDS 07 CTA 05 V2</td>
+          <td><span class="bdg bdg-navy" style="font-size:10px">ABERTO</span> <span class="bdg bdg-navy" style="font-size:10px">1% MIX</span></td>
+          <td class="td-r">R$ 93,43</td>
+          <td class="td-c"><strong>2</strong></td>
+          <td class="td-r"><span class="bdg bdg-red">R$ 46,72</span></td>
+          <td class="td-c">3</td>
+          <td><span class="bdg bdg-yellow">Suporte</span></td>
+        </tr>
+        <tr>
+          <td class="td-c"><span class="rn">4</span></td>
+          <td class="td-name">EDITADO + CTA COM DEPT. JESSCA .09 CTA 06</td>
+          <td><span class="bdg bdg-navy" style="font-size:10px">1% MIX</span></td>
+          <td class="td-r">R$ 27,13</td>
+          <td class="td-c"><strong>1</strong></td>
+          <td class="td-r"><span class="bdg bdg-yellow">R$ 27,13</span></td>
+          <td class="td-c">1</td>
+          <td><span class="bdg bdg-green">Eficiente (baixo vol.)</span></td>
+        </tr>
+        <tr>
+          <td class="td-c"><span class="rn">5</span></td>
+          <td class="td-name">ADS - ACL-6</td>
+          <td><span class="bdg bdg-navy" style="font-size:10px">HCLASS</span></td>
+          <td class="td-r">R$ 27,79</td>
+          <td class="td-c"><strong>1</strong></td>
+          <td class="td-r"><span class="bdg bdg-yellow">R$ 27,79</span></td>
+          <td class="td-c">1</td>
+          <td><span class="bdg bdg-green">Eficiente (baixo vol.)</span></td>
+        </tr>
+        <tr style="background:#EFF6FF;">
+          <td class="td-c"><span class="rn g" style="background:var(--green);">★</span></td>
+          <td class="td-name">HK1 CP1 CTA1</td>
+          <td><span class="bdg bdg-navy" style="font-size:10px">22/05 LAL</span></td>
+          <td class="td-r">R$ 4,29</td>
+          <td class="td-c"><strong>1</strong></td>
+          <td class="td-r"><span class="bdg bdg-green">R$ 4,29</span></td>
+          <td class="td-c">1</td>
+          <td><span class="bdg bdg-blue">CPQ mais barato 🎯</span></td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+  <div style="margin-top:14px;"><div class="alert alert-blue"><strong>Destaque estratégico — HK1 CP1 CTA1:</strong> Embora com apenas 1 conversão, o CPQ de R$ 4,29 é extraordinário. Com R$ 4,29 gastos para 1 qualificado enquanto outros criativos custam R$ 30–70, esse criativo merece teste de escala urgente.</div></div>
+</div>
+
+<!-- ═══════════════ SEÇÃO 5: RELATÓRIO DE FORMULÁRIOS ═══════════════ -->
+<div class="section">
+  <div class="section-header">
+    <div class="section-icon">📝</div>
+    <div><div class="section-title">Relatório de Formulários (Respondi)</div><div class="section-sub">Análise de 70 submissões · rastreadas por UTM e vinculadas a campanhas e criativos</div></div>
+  </div>
+
+  <!-- Sumário geral -->
+  <div class="kpi-grid" style="grid-template-columns:repeat(4,1fr);">
+    <div class="kpi-card t-gold">
+      <div class="kpi-label">Total Submissões</div>
+      <div class="kpi-value">70</div>
+      <div class="kpi-note">68 reais · 2 são testes</div>
+    </div>
+    <div class="kpi-card t-blue">
+      <div class="kpi-label">Via Anúncios Pagos</div>
+      <div class="kpi-value">55</div>
+      <div class="kpi-note">78,6% do total</div>
+    </div>
+    <div class="kpi-card">
+      <div class="kpi-label">Via Orgânico/Link Bio</div>
+      <div class="kpi-value">13</div>
+      <div class="kpi-note">10 link_in_bio + 3 sem UTM</div>
+    </div>
+    <div class="kpi-card t-green">
+      <div class="kpi-label">Qualificados (Respondi)</div>
+      <div class="kpi-value">23</div>
+      <div class="kpi-note">41,8% de taxa de qualificação</div>
+    </div>
+  </div>
+
+  <!-- Formulários por campanha -->
+  <div class="box-card" style="margin-bottom:20px;">
+    <h4>📊 Formulários por Campanha (via UTM)</h4>
+    <table>
+      <thead><tr>
+        <th>Campanha (utm_source)</th><th>Conjunto de Anúncios (utm_medium)</th><th class="td-r">Forms</th><th class="td-r">Qualificados</th><th class="td-r">Taxa Qualif.</th><th class="td-r">% do Total</th>
+      </tr></thead>
+      <tbody>
+        <tr>
+          <td class="td-name">[LEADS] 12/05 [APLICAÇÃO] — ABERTO</td>
+          <td>ABERTO</td>
+          <td class="td-r"><strong>17</strong></td>
+          <td class="td-r">6</td>
+          <td class="td-r"><span class="bdg bdg-yellow">35,3%</span></td>
+          <td class="td-r">30,9%</td>
+        </tr>
+        <tr>
+          <td class="td-name">[LEADS] 12/05 [APLICAÇÃO]</td>
+          <td>LAL 1% [SITE 180D]</td>
+          <td class="td-r"><strong>14</strong></td>
+          <td class="td-r">4</td>
+          <td class="td-r"><span class="bdg bdg-yellow">28,6%</span></td>
+          <td class="td-r">25,5%</td>
+        </tr>
+        <tr>
+          <td class="td-name">[LEADS] 22/05 [APLICAÇÃO]</td>
+          <td>LAL 1% [SITE 180D]</td>
+          <td class="td-r"><strong>12</strong></td>
+          <td class="td-r">6</td>
+          <td class="td-r"><span class="bdg bdg-green">50,0%</span></td>
+          <td class="td-r">21,8%</td>
+        </tr>
+        <tr>
+          <td class="td-name">[LEADS] 12/05 [APLICAÇÃO] — 1% MIX ENVOLVIMENTO</td>
+          <td>1% MIX ENVOLVIMENTO</td>
+          <td class="td-r"><strong>10</strong></td>
+          <td class="td-r">6</td>
+          <td class="td-r"><span class="bdg bdg-green">60,0%</span></td>
+          <td class="td-r">18,2%</td>
+        </tr>
+        <tr>
+          <td class="td-name">[HCLASS] [LEADS]</td>
+          <td>ABERTO</td>
+          <td class="td-r"><strong>2</strong></td>
+          <td class="td-r">1</td>
+          <td class="td-r"><span class="bdg bdg-yellow">50,0%</span></td>
+          <td class="td-r">3,6%</td>
+        </tr>
+        <tr style="background:var(--gbg);">
+          <td class="td-name">Orgânico (ig/social/link_in_bio)</td>
+          <td>link_in_bio</td>
+          <td class="td-r"><strong>10</strong></td>
+          <td class="td-r">—</td>
+          <td class="td-r">—</td>
+          <td class="td-r">—</td>
+        </tr>
+        <tr style="background:var(--g50);">
+          <td class="td-name">Sem UTM (direto)</td>
+          <td>—</td>
+          <td class="td-r"><strong>3</strong></td>
+          <td class="td-r">—</td>
+          <td class="td-r">—</td>
+          <td class="td-r">—</td>
+        </tr>
+      </tbody>
+    </table>
+    <div style="margin-top:12px;"><div class="alert alert-green"><strong>Melhor taxa de qualificação:</strong> 1% MIX ENVOLVIMENTO com 60% (6 de 10 forms qualificados). Seguida de [LEADS] 22/05 e [HCLASS] com 50%.</div></div>
+  </div>
+
+  <!-- Formulários por criativo -->
+  <div class="box-card" style="margin-bottom:20px;">
+    <h4>🎨 Formulários por Criativo (via utm_campaign)</h4>
+    <table>
+      <thead><tr>
+        <th>Criativo (utm_campaign / utm_content)</th><th>Campanhas</th><th class="td-r">Forms</th><th class="td-r">Conv. Respondi</th><th class="td-r">CPL (Form)</th><th class="td-r">CPQ</th>
+      </tr></thead>
+      <tbody>
+        <tr style="background:#ECFDF5;">
+          <td class="td-name">ad 41mil editado pagina</td>
+          <td><span class="bdg bdg-navy" style="font-size:10px">12/05 LAL</span> <span class="bdg bdg-navy" style="font-size:10px">ABERTO</span> <span class="bdg bdg-navy" style="font-size:10px">1% MIX</span></td>
+          <td class="td-r"><strong>37</strong></td>
+          <td class="td-c">13</td>
+          <td class="td-r">R$ 14,36</td>
+          <td class="td-r"><span class="bdg bdg-yellow">R$ 40,87</span></td>
+        </tr>
+        <tr>
+          <td class="td-name">HK3 CP1 CTA3</td>
+          <td><span class="bdg bdg-navy" style="font-size:10px">22/05 LAL</span></td>
+          <td class="td-r"><strong>11</strong></td>
+          <td class="td-c">5</td>
+          <td class="td-r">R$ 13,89</td>
+          <td class="td-r"><span class="bdg bdg-yellow">R$ 30,55</span></td>
+        </tr>
+        <tr>
+          <td class="td-name">OK VDS 07 CTA 05 V2</td>
+          <td><span class="bdg bdg-navy" style="font-size:10px">ABERTO</span> <span class="bdg bdg-navy" style="font-size:10px">1% MIX</span></td>
+          <td class="td-r"><strong>3</strong></td>
+          <td class="td-c">2</td>
+          <td class="td-r">R$ 31,14</td>
+          <td class="td-r"><span class="bdg bdg-red">R$ 46,72</span></td>
+        </tr>
+        <tr>
+          <td class="td-name">EDITADO + CTA COM DEPT. JESSCA .09 CTA 06</td>
+          <td><span class="bdg bdg-navy" style="font-size:10px">1% MIX</span></td>
+          <td class="td-r"><strong>1</strong></td>
+          <td class="td-c">1</td>
+          <td class="td-r">R$ 27,13</td>
+          <td class="td-r"><span class="bdg bdg-yellow">R$ 27,13</span></td>
+        </tr>
+        <tr>
+          <td class="td-name">ADS - ACL-6</td>
+          <td><span class="bdg bdg-navy" style="font-size:10px">HCLASS</span></td>
+          <td class="td-r"><strong>1</strong></td>
+          <td class="td-c">1</td>
+          <td class="td-r">R$ 27,79</td>
+          <td class="td-r"><span class="bdg bdg-yellow">R$ 27,79</span></td>
+        </tr>
+        <tr>
+          <td class="td-name">ADS - ACL-2</td>
+          <td><span class="bdg bdg-navy" style="font-size:10px">HCLASS</span></td>
+          <td class="td-r"><strong>1</strong></td>
+          <td class="td-c">0</td>
+          <td class="td-r">R$ 17,71</td>
+          <td class="td-r">—</td>
+        </tr>
+        <tr>
+          <td class="td-name">HK1 CP1 CTA1</td>
+          <td><span class="bdg bdg-navy" style="font-size:10px">22/05 LAL</span></td>
+          <td class="td-r"><strong>1</strong></td>
+          <td class="td-c">1</td>
+          <td class="td-r">R$ 4,29</td>
+          <td class="td-r"><span class="bdg bdg-green">R$ 4,29</span></td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <!-- Formulários por placement -->
+  <div class="two-col">
+    <div class="box-card">
+      <h4>📱 Formulários por Placement (utm_term → plataforma)</h4>
+      <table>
+        <thead><tr><th>Placement</th><th class="td-r">Forms</th><th class="td-r">%</th></tr></thead>
+        <tbody>
+          <tr><td class="td-name">Instagram Reels</td><td class="td-r">41</td><td class="td-r">74,5%</td></tr>
+          <tr><td class="td-name">Instagram Feed</td><td class="td-r">5</td><td class="td-r">9,1%</td></tr>
+          <tr><td class="td-name">Instagram Stories</td><td class="td-r">5</td><td class="td-r">9,1%</td></tr>
+          <tr><td class="td-name">Facebook Mobile Reels</td><td class="td-r">2</td><td class="td-r">3,6%</td></tr>
+          <tr><td class="td-name">Facebook Mobile Feed</td><td class="td-r">2</td><td class="td-r">3,6%</td></tr>
+          <tr><td class="td-name">Link Bio / Orgânico</td><td class="td-r">10</td><td class="td-r">—</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="box-card">
+      <h4>📅 Distribuição Temporal dos Formulários</h4>
+      <table>
+        <thead><tr><th>Período</th><th class="td-r">Forms</th><th>Campanhas ativas</th></tr></thead>
+        <tbody>
+          <tr><td>01–11/05</td><td class="td-r">0</td><td>Sem forms rastreados</td></tr>
+          <tr><td>08–09/05</td><td class="td-r">2</td><td>HCLASS (ACL-2, ACL-6)</td></tr>
+          <tr><td>12–16/05</td><td class="td-r">22</td><td>12/05 LAL + ABERTO (pico)</td></tr>
+          <tr><td>17–19/05</td><td class="td-r">9</td><td>12/05 LAL (decaindo)</td></tr>
+          <tr><td>20–22/05</td><td class="td-r">18</td><td>1% MIX + orgânico</td></tr>
+          <tr><td>23–26/05</td><td class="td-r">14</td><td>22/05 LAL (novos criativos HK)</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════════════ SEÇÃO 6: QUALIFICADOS RESPONDI ═══════════════ -->
+<div class="section">
+  <div class="section-header">
+    <div class="section-icon">✅</div>
+    <div><div class="section-title">Qualificados via Pixel Respondi</div><div class="section-sub">Conversões RespondiConversion disparadas no Gerenciador — representam leads que passaram pelo crivo de qualificação</div></div>
+  </div>
+
+  <div class="tw" style="padding:0 0 0;">
+    <table>
+      <thead><tr>
+        <th>Campanha</th><th>Criativo</th><th class="td-r">Gasto no Criativo</th><th class="td-r">Qualif.</th><th class="td-r">CPQ</th><th>Performance</th>
+      </tr></thead>
+      <tbody>
+        <tr style="background:#EFF6FF;">
+          <td class="td-name">[LEADS] 22/05 [APLICAÇÃO]</td>
+          <td>HK1 CP1 CTA1</td>
+          <td class="td-r">R$ 4,29</td>
+          <td class="td-c"><strong>1</strong></td>
+          <td class="td-r"><span class="bdg bdg-green">R$ 4,29</span></td>
+          <td><span class="bdg bdg-blue">🎯 Mais barato</span></td>
+        </tr>
+        <tr style="background:#ECFDF5;">
+          <td class="td-name">[LEADS] 12/05 — 1% MIX ENVOLVIMENTO</td>
+          <td>ad 41mil editado pagina</td>
+          <td class="td-r">R$ 54,15</td>
+          <td class="td-c"><strong>4</strong></td>
+          <td class="td-r"><span class="bdg bdg-green">R$ 13,54</span></td>
+          <td><span class="bdg bdg-green">Excelente</span></td>
+        </tr>
+        <tr>
+          <td class="td-name">[LEADS] 12/05 — 1% MIX ENVOLVIMENTO</td>
+          <td>OK VDS 07 CTA 05 V2</td>
+          <td class="td-r">R$ 22,05</td>
+          <td class="td-c"><strong>1</strong></td>
+          <td class="td-r"><span class="bdg bdg-green">R$ 22,05</span></td>
+          <td><span class="bdg bdg-green">Bom</span></td>
+        </tr>
+        <tr>
+          <td class="td-name">[LEADS] 12/05 — 1% MIX ENVOLVIMENTO</td>
+          <td>EDITADO + CTA COM DEPT. JESSCA .09 CTA 06</td>
+          <td class="td-r">R$ 27,13</td>
+          <td class="td-c"><strong>1</strong></td>
+          <td class="td-r"><span class="bdg bdg-yellow">R$ 27,13</span></td>
+          <td><span class="bdg bdg-green">Bom</span></td>
+        </tr>
+        <tr>
+          <td class="td-name">[HCLASS] [LEADS]</td>
+          <td>ADS - ACL-6</td>
+          <td class="td-r">R$ 27,79</td>
+          <td class="td-c"><strong>1</strong></td>
+          <td class="td-r"><span class="bdg bdg-yellow">R$ 27,79</span></td>
+          <td><span class="bdg bdg-yellow">Razoável</span></td>
+        </tr>
+        <tr>
+          <td class="td-name">[LEADS] 22/05 [APLICAÇÃO]</td>
+          <td>HK3 CP1 CTA3</td>
+          <td class="td-r">R$ 152,76</td>
+          <td class="td-c"><strong>5</strong></td>
+          <td class="td-r"><span class="bdg bdg-yellow">R$ 30,55</span></td>
+          <td><span class="bdg bdg-yellow">Razoável</span></td>
+        </tr>
+        <tr>
+          <td class="td-name">[LEADS] 12/05 [APLICAÇÃO]</td>
+          <td>ad 41mil editado pagina</td>
+          <td class="td-r">R$ 173,98</td>
+          <td class="td-c"><strong>4</strong></td>
+          <td class="td-r"><span class="bdg bdg-yellow">R$ 43,50</span></td>
+          <td><span class="bdg bdg-yellow">Razoável</span></td>
+        </tr>
+        <tr>
+          <td class="td-name">[LEADS] 12/05 — ABERTO</td>
+          <td>ad 41mil editado pagina</td>
+          <td class="td-r">R$ 303,21</td>
+          <td class="td-c"><strong>5</strong></td>
+          <td class="td-r"><span class="bdg bdg-red">R$ 60,64</span></td>
+          <td><span class="bdg bdg-red">Caro</span></td>
+        </tr>
+        <tr>
+          <td class="td-name">[LEADS] 12/05 — ABERTO</td>
+          <td>OK VDS 07 CTA 05 V2</td>
+          <td class="td-r">R$ 71,38</td>
+          <td class="td-c"><strong>1</strong></td>
+          <td class="td-r"><span class="bdg bdg-red">R$ 71,38</span></td>
+          <td><span class="bdg bdg-red">Caro</span></td>
+        </tr>
+        <tr>
+          <td class="td-name">[HCLASS] [LEADS]</td>
+          <td>ADS - ACL-1 a 5, 7, 8 (7 criativos)</td>
+          <td class="td-r">R$ 151,11</td>
+          <td class="td-c">0</td>
+          <td class="td-r">—</td>
+          <td><span class="bdg bdg-gray">Sem conv.</span></td>
+        </tr>
+        <tr style="background:var(--g50);font-weight:700;">
+          <td colspan="2"><strong>TOTAL QUALIFICADOS</strong></td>
+          <td class="td-r">R$ 836,74*</td>
+          <td class="td-c"><strong>23</strong></td>
+          <td class="td-r">R$ 36,38*</td>
+          <td></td>
+        </tr>
+      </tbody>
+    </table>
+    <p style="font-size:11px;color:var(--g500);margin-top:8px;">*Considera apenas criativos com conversão Respondi rastreada (gasto total nesses criativos = R$ 836,74 · CPQ subset = R$ 36,38). O CPQ total geral (incluindo todos os criativos sem conversão) é R$ 60,20.</p>
+  </div>
+</div>
+
+<!-- ═══════════════ SEÇÃO 7: CONCLUSÕES ═══════════════ -->
+<div class="section">
+  <div class="section-header">
+    <div class="section-icon">💡</div>
+    <div><div class="section-title">Conclusões e Recomendações</div><div class="section-sub">Principais aprendizados do período 01–26/05/2026</div></div>
+  </div>
+
+  <div class="two-col">
+    <div>
+      <div class="alert alert-green">
+        <strong>✅ O que está funcionando:</strong><br>
+        • <strong>1% MIX ENVOLVIMENTO</strong> = melhor CPQ Respondi (R$ 17,54). Público qualificado que já interagiu, com criativos variados funcionando bem.<br>
+        • <strong>HK3 CP1 CTA3</strong> (campanha 22/05) mostra que novos criativos já entram competitivos (R$ 30,55/qual).<br>
+        • <strong>MSGS AULA</strong> = menor CPM do período (R$ 6,44), ótima para escala de topo de funil.<br>
+        • <strong>WPP</strong> = 6 conversações a R$ 13,38 — canal complementar ao form.
+      </div>
+      <div class="alert alert-yellow">
+        <strong>⚠️ Atenção necessária:</strong><br>
+        • <strong>ABERTO</strong> = maior gasto (R$ 397,04) com CPQ mais alto (R$ 66,17). Público amplo dilui a qualidade.<br>
+        • <strong>"ad 41mil editado pagina"</strong> domina 67% dos forms mas tem CPQ médio de R$ 40,87 — funciona melhor no público 1% MIX do que no ABERTO.<br>
+        • <strong>MSGS LINK</strong> = R$ 105,64 sem conversão rastreada. Revisar pixel.
+      </div>
+    </div>
+    <div>
+      <div class="alert alert-red">
+        <strong>❌ Pausar / Reformular:</strong><br>
+        • <strong>MIX ENVOLVIMENTO</strong> (g.csv) = R$ 71,21 sem nenhuma conversão ou form. CPM mais alto (R$ 174,96). Pausar imediatamente.<br>
+        • <strong>ADS ACL-1, 3, 4, 5, 7, 8</strong> = R$ 151,11 sem nenhum qualificado. Revisar ou pausar — só ACL-6 e ACL-2 (parcialmente) funcionam.<br>
+        • <strong>ok VDS 01, 02, 03 e EDITADO VDS 08</strong> = gastaram R$ 28,78 no ABERTO e MIX sem resultado.
+      </div>
+      <div class="alert alert-blue">
+        <strong>🚀 Escalar com urgência:</strong><br>
+        • <strong>HK1 CP1 CTA1</strong>: R$ 4,29/qualificado com apenas R$ 4,29 gastos. Testar com R$ 50–100.<br>
+        • <strong>1% MIX ENVOLVIMENTO</strong> toda a estrutura: aumentar orçamento de R$ 40/dia.<br>
+        • <strong>HK3 + HK1</strong> na campanha 22/05: duplicar para outros públicos.<br>
+        • Replicar combinação <em>público LAL 1% + ad 41mil editado pagina</em> em novos conjuntos.
+      </div>
+    </div>
+  </div>
+
+  <!-- Tabela resumo final -->
+  <div class="box-card" style="margin-top:20px;">
+    <h4>📌 Scorecard Final — Campanhas Respondi</h4>
+    <table>
+      <thead><tr>
+        <th>Campanha</th><th class="td-r">Gasto</th><th class="td-r">Forms</th><th class="td-r">Qualif.</th><th class="td-r">Taxa Qualif.</th><th class="td-r">CPL</th><th class="td-r">CPQ</th><th>Prioridade</th>
+      </tr></thead>
+      <tbody>
+        <tr style="background:#ECFDF5;">
+          <td class="td-name">1% MIX ENVOLVIMENTO</td>
+          <td class="td-r">R$ 105,26</td>
+          <td class="td-r">10</td>
+          <td class="td-r">6</td>
+          <td class="td-r"><span class="bdg bdg-green">60,0%</span></td>
+          <td class="td-r">R$ 10,53</td>
+          <td class="td-r"><span class="bdg bdg-green">R$ 17,54</span></td>
+          <td><span class="bdg bdg-green">🚀 Escalar</span></td>
+        </tr>
+        <tr style="background:#EFF6FF;">
+          <td class="td-name">22/05 [APLICAÇÃO]</td>
+          <td class="td-r">R$ 163,90</td>
+          <td class="td-r">12</td>
+          <td class="td-r">6</td>
+          <td class="td-r"><span class="bdg bdg-green">50,0%</span></td>
+          <td class="td-r">R$ 13,66</td>
+          <td class="td-r"><span class="bdg bdg-yellow">R$ 27,32</span></td>
+          <td><span class="bdg bdg-blue">🚀 Escalar</span></td>
+        </tr>
+        <tr>
+          <td class="td-name">12/05 [APLICAÇÃO] (LAL 1%)</td>
+          <td class="td-r">R$ 175,54</td>
+          <td class="td-r">14</td>
+          <td class="td-r">4</td>
+          <td class="td-r"><span class="bdg bdg-yellow">28,6%</span></td>
+          <td class="td-r">R$ 12,54</td>
+          <td class="td-r"><span class="bdg bdg-yellow">R$ 43,89</span></td>
+          <td><span class="bdg bdg-yellow">⚙️ Otimizar</span></td>
+        </tr>
+        <tr>
+          <td class="td-name">[HCLASS] [LEADS]</td>
+          <td class="td-r">R$ 178,90</td>
+          <td class="td-r">2</td>
+          <td class="td-r">1</td>
+          <td class="td-r"><span class="bdg bdg-yellow">50,0%</span></td>
+          <td class="td-r">R$ 89,45</td>
+          <td class="td-r"><span class="bdg bdg-red">R$ 178,90</span></td>
+          <td><span class="bdg bdg-red">🔧 Reformular</span></td>
+        </tr>
+        <tr>
+          <td class="td-name">12/05 — ABERTO</td>
+          <td class="td-r">R$ 397,04</td>
+          <td class="td-r">17</td>
+          <td class="td-r">6</td>
+          <td class="td-r"><span class="bdg bdg-yellow">35,3%</span></td>
+          <td class="td-r">R$ 23,35</td>
+          <td class="td-r"><span class="bdg bdg-red">R$ 66,17</span></td>
+          <td><span class="bdg bdg-red">✂️ Reduzir verba</span></td>
+        </tr>
+        <tr>
+          <td class="td-name">12/05 — MIX ENVOLVIMENTO</td>
+          <td class="td-r">R$ 71,21</td>
+          <td class="td-r">0</td>
+          <td class="td-r">0</td>
+          <td class="td-r"><span class="bdg bdg-red">0%</span></td>
+          <td class="td-r">—</td>
+          <td class="td-r">—</td>
+          <td><span class="bdg bdg-red">⛔ Pausar</span></td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</div>
+
+</div><!-- /container -->
+
+<footer>
+  Relatório gerado em 26/05/2026 · Período: 01/05/2026 – 26/05/2026 · HighClass Investimentos<br>
+  Fontes: Meta Ads Manager (campanhas + criativos) · Respondi Forms (UTM) · Pixel RespondiConversion
+</footer>
+
+</body>
+</html>

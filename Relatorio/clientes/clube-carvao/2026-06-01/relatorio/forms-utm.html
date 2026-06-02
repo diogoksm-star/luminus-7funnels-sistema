@@ -1,0 +1,1721 @@
+﻿<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<title>Clube Carvão · Forms Nativos + UTMs + Leads</title>
+<style>
+:root {
+  --ember:#D4501A; --ember2:#A03A10; --ember-light:#F4A97A;
+  --charcoal:#1A1A18; --charcoal2:#2C2C25; --charcoal3:#3D3D35;
+  --white:#fff; --g50:#F8F8F6; --g100:#F0F0EC; --g200:#E2E2DA;
+  --g500:#6A6A60; --g700:#3A3A30; --g900:#1A1A12;
+  --green:#10B981; --gbg:#ECFDF5;
+  --yellow:#F59E0B; --ybg:#FFFBEB;
+  --red:#EF4444; --rbg:#FEF2F2;
+  --blue:#3B82F6; --bbg:#EFF6FF;
+  --gold:#C9A84C; --gold-light:#E8D5A3;
+  --purple:#8B5CF6; --pbg:#F5F3FF;
+}
+*{margin:0;padding:0;box-sizing:border-box;}
+body{font-family:'Segoe UI',Arial,sans-serif;background:var(--g50);color:var(--g900);font-size:13px;line-height:1.6;}
+
+.cover{background:linear-gradient(135deg,var(--charcoal) 0%,var(--charcoal2) 60%,var(--charcoal3) 100%);color:var(--white);padding:56px 50px 40px;position:relative;overflow:hidden;}
+.cover::before{content:'';position:absolute;top:-80px;right:-80px;width:350px;height:350px;border-radius:50%;background:rgba(212,80,26,.10);}
+.cover::after{content:'';position:absolute;bottom:-60px;left:-40px;width:200px;height:200px;border-radius:50%;background:rgba(201,168,76,.06);}
+.badge{display:inline-block;background:var(--ember);color:var(--white);font-weight:700;font-size:10px;letter-spacing:1.5px;text-transform:uppercase;padding:4px 12px;border-radius:4px;margin-bottom:18px;}
+.cover h1{font-size:34px;font-weight:700;line-height:1.2;margin-bottom:6px;}
+.cover h1 span{color:var(--ember-light);}
+.cover p{color:rgba(255,255,255,.65);font-size:14px;margin-bottom:36px;}
+.cover-meta{display:flex;gap:36px;border-top:1px solid rgba(255,255,255,.12);padding-top:24px;flex-wrap:wrap;}
+.cover-meta-item label{display:block;font-size:10px;color:rgba(255,255,255,.45);text-transform:uppercase;letter-spacing:1px;margin-bottom:3px;}
+.cover-meta-item value{display:block;font-size:17px;font-weight:700;color:var(--gold-light);}
+
+.container{max-width:1080px;margin:0 auto;padding:36px 28px;}
+
+.section{margin-bottom:44px;}
+.section-header{display:flex;align-items:center;gap:10px;margin-bottom:18px;padding-bottom:12px;border-bottom:2px solid var(--g200);}
+.section-icon{width:30px;height:30px;background:var(--charcoal);border-radius:7px;display:flex;align-items:center;justify-content:center;font-size:14px;flex-shrink:0;}
+.section-title{font-size:17px;font-weight:700;color:var(--charcoal);}
+.section-sub{font-size:12px;color:var(--g500);margin-top:1px;}
+
+.kpi-grid{display:grid;grid-template-columns:repeat(5,1fr);gap:14px;margin-bottom:24px;}
+.kpi-grid-4{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-bottom:24px;}
+.kpi-grid-3{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-bottom:24px;}
+.kpi-card{background:var(--white);border-radius:11px;padding:18px;box-shadow:0 1px 3px rgba(0,0,0,.06);border:1px solid var(--g200);border-top:3px solid var(--g200);}
+.kpi-card.t-ember{border-top-color:var(--ember);}
+.kpi-card.t-green{border-top-color:var(--green);}
+.kpi-card.t-blue{border-top-color:var(--blue);}
+.kpi-card.t-gold{border-top-color:var(--gold);}
+.kpi-card.t-red{border-top-color:var(--red);}
+.kpi-card.t-purple{border-top-color:var(--purple);}
+.kpi-label{font-size:10px;font-weight:700;color:var(--g500);text-transform:uppercase;letter-spacing:.8px;margin-bottom:8px;}
+.kpi-value{font-size:21px;font-weight:700;color:var(--charcoal);margin-bottom:3px;}
+.kpi-note{font-size:11px;color:var(--g500);}
+
+.tw{overflow-x:auto;}
+table{width:100%;border-collapse:collapse;font-size:12px;}
+th{background:var(--g50);color:var(--g700);font-weight:700;text-align:left;padding:8px 9px;border-bottom:2px solid var(--g200);font-size:10px;text-transform:uppercase;letter-spacing:.5px;white-space:nowrap;}
+td{padding:7px 9px;border-bottom:1px solid var(--g100);color:var(--g700);vertical-align:middle;}
+tr:last-child td{border-bottom:none;}
+tr:hover td{background:var(--g50);}
+.td-name{font-weight:600;color:var(--charcoal);}
+.td-r{text-align:right;}
+.td-c{text-align:center;}
+
+.bdg{display:inline-block;padding:2px 8px;border-radius:20px;font-size:10px;font-weight:700;}
+.bdg-green{background:var(--gbg);color:#059669;}
+.bdg-yellow{background:var(--ybg);color:#D97706;}
+.bdg-red{background:var(--rbg);color:#DC2626;}
+.bdg-gray{background:var(--g100);color:var(--g500);}
+.bdg-gold{background:#FEF3C7;color:#92400E;}
+.bdg-blue{background:var(--bbg);color:#1D4ED8;}
+.bdg-ember{background:#FEE7DC;color:#A03A10;}
+.bdg-dark{background:var(--charcoal);color:var(--gold-light);}
+.bdg-purple{background:var(--pbg);color:#6D28D9;}
+
+.alert{border-radius:8px;padding:11px 14px;margin-bottom:10px;font-size:12px;border-left:3px solid;}
+.alert-green{background:var(--gbg);border-color:var(--green);color:#065F46;}
+.alert-yellow{background:var(--ybg);border-color:var(--yellow);color:#92400E;}
+.alert-red{background:var(--rbg);border-color:var(--red);color:#991B1B;}
+.alert-blue{background:var(--bbg);border-color:var(--blue);color:#1E40AF;}
+.alert-ember{background:#FEE7DC;border-color:var(--ember);color:#7A2010;}
+.alert-purple{background:var(--pbg);border-color:var(--purple);color:#5B21B6;}
+.alert strong{font-weight:700;}
+
+.two-col{display:grid;grid-template-columns:1fr 1fr;gap:20px;margin-bottom:20px;}
+.three-col{display:grid;grid-template-columns:1fr 1fr 1fr;gap:16px;margin-bottom:20px;}
+.box-card{background:var(--white);border-radius:11px;border:1px solid var(--g200);padding:18px;box-shadow:0 1px 3px rgba(0,0,0,.05);}
+.box-card h4{font-size:13px;font-weight:700;color:var(--charcoal);margin-bottom:12px;padding-bottom:10px;border-bottom:1px solid var(--g100);}
+
+.bar-wrap{margin-bottom:10px;}
+.bar-label{display:flex;justify-content:space-between;align-items:center;margin-bottom:3px;}
+.bar-label span:first-child{font-size:11px;color:var(--g700);max-width:75%;line-height:1.3;}
+.bar-label span:last-child{font-size:11px;font-weight:700;color:var(--charcoal);}
+.bar-track{height:7px;background:var(--g100);border-radius:4px;overflow:hidden;}
+.bar-fill{height:100%;border-radius:4px;}
+.bar-ember{background:var(--ember);}
+.bar-green{background:var(--green);}
+.bar-blue{background:var(--blue);}
+.bar-gold{background:var(--gold);}
+.bar-purple{background:var(--purple);}
+.bar-gray{background:#94A3B8;}
+
+.tag-row{display:flex;gap:6px;flex-wrap:wrap;margin-top:6px;}
+.tag{display:inline-block;padding:3px 9px;border-radius:5px;font-size:10px;font-weight:600;background:var(--g100);color:var(--g700);}
+
+.divider{height:1px;background:var(--g200);margin:32px 0;}
+
+.utm-note{background:var(--charcoal);color:rgba(255,255,255,.7);border-radius:8px;padding:12px 16px;font-size:11px;font-family:monospace;margin-bottom:12px;}
+.utm-note strong{color:var(--gold-light);}
+
+.info-row{display:flex;gap:8px;align-items:flex-start;margin-bottom:8px;}
+.info-dot{width:8px;height:8px;border-radius:50%;flex-shrink:0;margin-top:4px;}
+.info-dot.ember{background:var(--ember);}
+.info-dot.green{background:var(--green);}
+.info-dot.blue{background:var(--blue);}
+.info-dot.gold{background:var(--gold);}
+.info-dot.gray{background:#94A3B8;}
+
+footer{background:var(--charcoal);color:rgba(255,255,255,.4);text-align:center;padding:18px;font-size:11px;margin-top:40px;}
+
+/* ── Tabs ── */
+.tab-nav{background:var(--charcoal2);display:flex;gap:0;border-bottom:2px solid var(--ember);position:sticky;top:0;z-index:100;}
+.tab-btn{padding:12px 26px;font-size:13px;font-weight:700;color:rgba(255,255,255,.5);cursor:pointer;border:none;background:none;letter-spacing:.3px;transition:all .15s;border-bottom:3px solid transparent;margin-bottom:-2px;}
+.tab-btn:hover{color:rgba(255,255,255,.8);}
+.tab-btn.active{color:var(--ember-light);border-bottom-color:var(--ember);}
+.tab-pane{display:none;}
+.tab-pane.active{display:block;}
+
+/* ── Leads CRM ── */
+.crm-wrap{max-width:1200px;margin:0 auto;padding:28px 20px;}
+.crm-bar{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-bottom:16px;}
+.crm-bar input,.crm-bar select{padding:7px 11px;border:1px solid var(--g200);border-radius:7px;font-size:12px;background:var(--white);color:var(--g900);min-width:160px;}
+.crm-bar input{min-width:220px;}
+.crm-bar .spacer{flex:1;}
+.crm-bar button{padding:7px 14px;border-radius:7px;border:none;font-size:12px;font-weight:700;cursor:pointer;}
+.btn-export{background:var(--charcoal);color:var(--gold-light);}
+.btn-reset{background:var(--g100);color:var(--g700);}
+
+.crm-stats{display:flex;gap:10px;margin-bottom:16px;flex-wrap:wrap;}
+.cstat{background:var(--white);border:1px solid var(--g200);border-radius:9px;padding:10px 16px;text-align:center;min-width:100px;}
+.cstat .cv{font-size:20px;font-weight:700;color:var(--charcoal);}
+.cstat .cl{font-size:10px;font-weight:700;color:var(--g500);text-transform:uppercase;letter-spacing:.6px;margin-top:2px;}
+.cstat.hot .cv{color:#DC2626;}
+.cstat.qual .cv{color:var(--green);}
+.cstat.warm .cv{color:var(--yellow);}
+.cstat.cold .cv{color:var(--blue);}
+.cstat.dis .cv{color:var(--g500);}
+
+.leads-table-wrap{overflow-x:auto;border-radius:11px;border:1px solid var(--g200);background:var(--white);}
+.leads-table{width:100%;border-collapse:collapse;font-size:12px;}
+.leads-table th{background:var(--charcoal);color:rgba(255,255,255,.75);font-size:10px;font-weight:700;text-align:left;padding:9px 10px;letter-spacing:.5px;text-transform:uppercase;white-space:nowrap;cursor:pointer;user-select:none;}
+.leads-table th:hover{color:#fff;}
+.leads-table th .sort-arrow{opacity:.4;margin-left:3px;font-size:9px;}
+.leads-table th.sorted .sort-arrow{opacity:1;}
+.leads-table td{padding:7px 10px;border-bottom:1px solid var(--g100);vertical-align:middle;}
+.leads-table tr:last-child td{border-bottom:none;}
+.leads-table tr:hover td{background:var(--g50);}
+.leads-table tr.row-hot td{background:#FFF5F5;}
+.leads-table tr.row-qual td{background:#F0FDF4;}
+.leads-table tr.row-warm td{background:#FFFBEB;}
+.leads-table tr.row-dis td{opacity:.55;}
+
+.score-badge{display:inline-flex;align-items:center;justify-content:center;width:34px;height:22px;border-radius:5px;font-size:11px;font-weight:800;}
+.sc-ap{background:#ECFDF5;color:#059669;}
+.sc-a{background:#EFF6FF;color:#1D4ED8;}
+.sc-b{background:#FFFBEB;color:#D97706;}
+.sc-c{background:var(--g100);color:var(--g500);}
+
+.status-wrap{display:flex;gap:4px;}
+.st-btn{border:none;border-radius:5px;padding:3px 8px;font-size:10px;font-weight:700;cursor:pointer;opacity:.35;transition:opacity .12s;}
+.st-btn.active{opacity:1;}
+.st-hot{background:#FEE2E2;color:#DC2626;}
+.st-qual{background:var(--gbg);color:#059669;}
+.st-warm{background:var(--ybg);color:#D97706;}
+.st-cold{background:var(--bbg);color:#1D4ED8;}
+.st-dis{background:var(--g100);color:var(--g500);}
+
+.note-input{border:none;border-bottom:1px dashed var(--g200);background:transparent;font-size:11px;color:var(--g700);width:120px;padding:2px 0;outline:none;}
+.note-input:focus{border-bottom-color:var(--ember);}
+
+.phone-link{color:var(--green);font-weight:600;text-decoration:none;font-size:11px;}
+.phone-link:hover{text-decoration:underline;}
+.email-small{font-size:10px;color:var(--g500);}
+
+.pill-inv{display:inline-block;padding:2px 7px;border-radius:4px;font-size:10px;font-weight:700;}
+.pill-700{background:#FEF3C7;color:#92400E;}
+.pill-400{background:var(--bbg);color:#1D4ED8;}
+.pill-300{background:var(--g100);color:var(--g700);}
+
+.local-icon{font-size:11px;}
+
+.no-leads{text-align:center;padding:40px;color:var(--g500);font-size:13px;}
+
+.page-info{font-size:11px;color:var(--g500);margin-top:10px;text-align:right;}
+.pagination{display:flex;gap:6px;justify-content:flex-end;margin-top:10px;flex-wrap:wrap;}
+.pg-btn{padding:4px 10px;border:1px solid var(--g200);border-radius:5px;background:var(--white);font-size:11px;cursor:pointer;color:var(--g700);}
+.pg-btn.active{background:var(--charcoal);color:var(--white);border-color:var(--charcoal);}
+.pg-btn:hover:not(.active){background:var(--g50);}
+
+/* ── Sync indicator ── */
+.sync-bar{display:flex;align-items:center;gap:8px;padding:6px 12px;background:var(--charcoal3);border-radius:7px;font-size:11px;font-weight:700;}
+#sync-status{padding:3px 10px;border-radius:5px;font-size:11px;font-weight:700;transition:all .2s;}
+.sync-loading{background:var(--ybg);color:#D97706;}
+.sync-syncing{background:var(--bbg);color:#1D4ED8;}
+.sync-synced{background:var(--gbg);color:#059669;}
+.sync-error{background:var(--rbg);color:#DC2626;}
+.sync-local{background:var(--g100);color:var(--g500);}
+.db-btn{padding:5px 12px;border-radius:6px;border:none;font-size:11px;font-weight:700;cursor:pointer;background:rgba(255,255,255,.1);color:rgba(255,255,255,.7);}
+.db-btn:hover{background:rgba(255,255,255,.18);color:#fff;}
+
+/* ── Detail row (accordion) ── */
+.detail-row{background:var(--g50);}
+.detail-row td{padding:0!important;border-bottom:2px solid var(--ember)!important;}
+.detail-inner{padding:18px 20px 20px;display:grid;grid-template-columns:1fr 1fr 1fr;gap:16px;}
+.detail-section{background:var(--white);border-radius:9px;border:1px solid var(--g200);padding:14px;}
+.detail-section.full{grid-column:1/-1;}
+.detail-section.two{grid-column:span 2;}
+.detail-label{font-size:10px;font-weight:700;color:var(--g500);text-transform:uppercase;letter-spacing:.7px;margin-bottom:6px;}
+.detail-value{font-size:13px;color:var(--charcoal);font-weight:600;line-height:1.4;}
+.detail-value.small{font-size:11px;font-weight:400;color:var(--g700);}
+.detail-actions{grid-column:1/-1;background:var(--white);border-radius:9px;border:1px solid var(--g200);padding:14px;display:flex;align-items:flex-start;gap:16px;flex-wrap:wrap;}
+.status-wrap-lg{display:flex;gap:6px;flex-wrap:wrap;}
+.st-btn-lg{border:none;border-radius:7px;padding:6px 14px;font-size:12px;font-weight:700;cursor:pointer;opacity:.4;transition:all .12s;border:2px solid transparent;}
+.st-btn-lg.active{opacity:1;border-color:currentColor;}
+.st-btn-lg.st-hot{background:#FEE2E2;color:#DC2626;}
+.st-btn-lg.st-qual{background:var(--gbg);color:#059669;}
+.st-btn-lg.st-warm{background:var(--ybg);color:#D97706;}
+.st-btn-lg.st-cold{background:var(--bbg);color:#1D4ED8;}
+.st-btn-lg.st-dis{background:var(--g100);color:var(--g500);}
+.note-textarea{flex:1;min-width:240px;border:1px solid var(--g200);border-radius:7px;padding:8px 10px;font-size:12px;font-family:inherit;color:var(--g900);resize:vertical;min-height:60px;outline:none;}
+.note-textarea:focus{border-color:var(--ember);}
+.detail-wa{display:inline-flex;align-items:center;gap:6px;background:#22C55E;color:#fff;font-weight:700;font-size:12px;padding:7px 14px;border-radius:7px;text-decoration:none;}
+.detail-wa:hover{background:#16A34A;}
+.expand-icon{font-size:9px;opacity:.5;margin-left:4px;transition:transform .15s;display:inline-block;}
+.row-expanded .expand-icon{transform:rotate(180deg);opacity:1;}
+.main-row{cursor:pointer;}
+.main-row:hover td{background:var(--g100)!important;}
+
+/* ── Setup banner ── */
+.setup-banner{background:linear-gradient(135deg,var(--charcoal),var(--charcoal2));border-radius:11px;padding:18px 20px;margin-bottom:16px;display:flex;align-items:center;gap:16px;flex-wrap:wrap;}
+.setup-banner.hidden{display:none;}
+.setup-fields{display:flex;gap:8px;flex:1;flex-wrap:wrap;}
+.setup-fields input{flex:1;min-width:220px;padding:8px 12px;border:1px solid rgba(255,255,255,.15);border-radius:7px;background:rgba(255,255,255,.08);color:#fff;font-size:12px;font-family:monospace;}
+.setup-fields input::placeholder{color:rgba(255,255,255,.35);}
+.setup-fields input:focus{outline:none;border-color:var(--ember);}
+.btn-connect{padding:8px 18px;background:var(--ember);color:#fff;border:none;border-radius:7px;font-size:12px;font-weight:700;cursor:pointer;white-space:nowrap;}
+.btn-connect:hover{background:var(--ember2);}
+.setup-note{font-size:11px;color:rgba(255,255,255,.5);margin-top:6px;width:100%;}
+
+@media print{
+  body{background:#fff;}
+  .box-card,.kpi-card{box-shadow:none;}
+  .cover{-webkit-print-color-adjust:exact;print-color-adjust:exact;}
+}
+</style>
+</head>
+<body>
+
+<!-- ═══════════════ CAPA ═══════════════ -->
+<div class="cover">
+  <div class="badge">Forms Nativos · UTMs · Clube Carvão</div>
+  <h1>Clube Carvão — <span>Forms Nativos</span></h1>
+  <p>Análise de leads via Forms Nativos do Meta · 14/04/2026 – 01/06/2026 · Foco em UTMs e qualidade de lead</p>
+  <div class="cover-meta">
+    <div class="cover-meta-item"><label>Total de Leads (Forms Nat)</label><value>140</value></div>
+    <div class="cover-meta-item"><label>Campanhas Ativas</label><value>VALIDADOS + TESTE x6</value></div>
+    <div class="cover-meta-item"><label>Criativos Únicos</label><value>8</value></div>
+    <div class="cover-meta-item"><label>Plataforma Principal</label><value>Instagram (88.6%)</value></div>
+    <div class="cover-meta-item"><label>Período</label><value>14/04 – 01/06/26</value></div>
+  </div>
+</div>
+
+<!-- ═══════════════ TAB NAV ═══════════════ -->
+<div class="tab-nav">
+  <button class="tab-btn active" onclick="switchTab('analise',this)">📊 Análise UTMs</button>
+  <button class="tab-btn" onclick="switchTab('leads',this)">👤 Qualificação de Leads</button>
+</div>
+
+<!-- ═══════════════ TAB 1: ANÁLISE ═══════════════ -->
+<div id="tab-analise" class="tab-pane active">
+<div class="container">
+
+<!-- ═══════════════ SEÇÃO 1: VISÃO GERAL ═══════════════ -->
+<div class="section">
+  <div class="section-header">
+    <div class="section-icon">📊</div>
+    <div><div class="section-title">Visão Geral — Forms Nativos</div><div class="section-sub">140 leads qualificados do período 14/04 – 01/06/2026</div></div>
+  </div>
+
+  <div class="kpi-grid">
+    <div class="kpi-card t-ember">
+      <div class="kpi-label">Total Leads Forms Nat</div>
+      <div class="kpi-value">140</div>
+      <div class="kpi-note">Abr: 51 · Mai: 83 · Jun: 6</div>
+    </div>
+    <div class="kpi-card t-green">
+      <div class="kpi-label">Campanha Validados</div>
+      <div class="kpi-value">74</div>
+      <div class="kpi-note">52.9% do total · 3 adsets</div>
+    </div>
+    <div class="kpi-card t-blue">
+      <div class="kpi-label">Campanhas Teste</div>
+      <div class="kpi-value">66</div>
+      <div class="kpi-note">6 variações · TESTE 01–04 + SEM INT</div>
+    </div>
+    <div class="kpi-card t-gold">
+      <div class="kpi-label">Instagram</div>
+      <div class="kpi-value">124</div>
+      <div class="kpi-note">88.6% · Facebook: 16 (11.4%)</div>
+    </div>
+    <div class="kpi-card">
+      <div class="kpi-label">Criativos Únicos</div>
+      <div class="kpi-value">8</div>
+      <div class="kpi-note">Top: Ilha Gastronômica (40 leads)</div>
+    </div>
+  </div>
+
+  <div class="two-col">
+    <div class="box-card">
+      <h4>Evolução Mensal</h4>
+      <div class="bar-wrap">
+        <div class="bar-label"><span>Abril 2026</span><span>51 leads</span></div>
+        <div class="bar-track"><div class="bar-fill bar-blue" style="width:61.4%"></div></div>
+      </div>
+      <div class="bar-wrap">
+        <div class="bar-label"><span>Maio 2026</span><span>83 leads</span></div>
+        <div class="bar-track"><div class="bar-fill bar-ember" style="width:100%"></div></div>
+      </div>
+      <div class="bar-wrap">
+        <div class="bar-label"><span>Junho 2026 (1 dia)</span><span>6 leads</span></div>
+        <div class="bar-track"><div class="bar-fill bar-gold" style="width:7.2%"></div></div>
+      </div>
+      <div style="margin-top:10px;padding:10px;background:var(--gbg);border-radius:7px;">
+        <div style="font-size:11px;color:#065F46;"><strong>+62.7% crescimento</strong> de abril para maio — campanhas TESTE ganharam ritmo na segunda quinzena de maio.</div>
+      </div>
+    </div>
+    <div class="box-card">
+      <h4>Distribuição por Campanha</h4>
+      <div class="bar-wrap">
+        <div class="bar-label"><span>[CBO] [VALIDADOS]</span><span>74 (52.9%)</span></div>
+        <div class="bar-track"><div class="bar-fill bar-ember" style="width:100%"></div></div>
+      </div>
+      <div class="bar-wrap">
+        <div class="bar-label"><span>[CBO] [TESTE] (original)</span><span>33 (23.6%)</span></div>
+        <div class="bar-track"><div class="bar-fill bar-blue" style="width:44.6%"></div></div>
+      </div>
+      <div class="bar-wrap">
+        <div class="bar-label"><span>[CBO] [TESTE] — 04</span><span>10 (7.1%)</span></div>
+        <div class="bar-track"><div class="bar-fill bar-green" style="width:13.5%"></div></div>
+      </div>
+      <div class="bar-wrap">
+        <div class="bar-label"><span>[CBO] [TESTE] — 02</span><span>8 (5.7%)</span></div>
+        <div class="bar-track"><div class="bar-fill bar-gold" style="width:10.8%"></div></div>
+      </div>
+      <div class="bar-wrap">
+        <div class="bar-label"><span>[CBO] [TESTE] — 02 SEM INT</span><span>8 (5.7%)</span></div>
+        <div class="bar-track"><div class="bar-fill bar-gold" style="width:10.8%"></div></div>
+      </div>
+      <div class="bar-wrap">
+        <div class="bar-label"><span>[CBO] [TESTE] — 03</span><span>6 (4.3%)</span></div>
+        <div class="bar-track"><div class="bar-fill bar-gray" style="width:8.1%"></div></div>
+      </div>
+      <div class="bar-wrap">
+        <div class="bar-label"><span>[CBO] [TESTE] — 01 SEM INT</span><span>1 (0.7%)</span></div>
+        <div class="bar-track"><div class="bar-fill bar-gray" style="width:1.4%"></div></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="alert alert-ember">
+    <strong>Nota sobre UTMs:</strong> As colunas UTM manuais (Campanha / Público / Criativo) no export do formulário registram o mesmo valor para todos os 195 leads — indicando que o parâmetro dinâmico não foi configurado por anúncio. O rastreamento real de origem está nos metadados nativos do Meta: <code>campaign_name</code>, <code>adset_name</code> e <code>ad_name</code>, analisados neste relatório.
+  </div>
+</div>
+
+<!-- ═══════════════ SEÇÃO 2: ANÁLISE UTM — CAMPANHAS ═══════════════ -->
+<div class="section">
+  <div class="section-header">
+    <div class="section-icon">🎯</div>
+    <div><div class="section-title">UTM Source — Campanhas (campaign_name)</div><div class="section-sub">Desempenho por campanha nos metadados nativos do formulário</div></div>
+  </div>
+
+  <div class="utm-note">
+    <strong>UTM Campo:</strong> campaign_name (nativo Meta) &nbsp;|&nbsp; <strong>Equivalente UTM:</strong> utm_campaign
+  </div>
+
+  <div class="tw">
+    <table>
+      <thead>
+        <tr>
+          <th>Campanha (campaign_name)</th>
+          <th>Status</th>
+          <th class="td-r">Leads</th>
+          <th class="td-r">% Total</th>
+          <th>Criativos</th>
+          <th>Adsets</th>
+          <th>Nota</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr style="background:#ECFDF5;">
+          <td class="td-name">[FORMS NAT] [CBO] [VALIDADOS]</td>
+          <td><span class="bdg bdg-gray">Encerrada</span></td>
+          <td class="td-r"><strong>74</strong></td>
+          <td class="td-r">52.9%</td>
+          <td>Ilha Gastronômica · Biro Biro · Karen · Melhor Vídeo</td>
+          <td>SEGUIDORES · SEM INT · NOIVOS</td>
+          <td><span class="bdg bdg-green">Melhor volume</span></td>
+        </tr>
+        <tr>
+          <td class="td-name">[FORMS NAT] [CBO] [TESTE]</td>
+          <td><span class="bdg bdg-green">Ativa</span></td>
+          <td class="td-r"><strong>33</strong></td>
+          <td class="td-r">23.6%</td>
+          <td>Um show de gastronomia! · É assim que o seu casamento...</td>
+          <td>SP E INTERIOR SEM INT · NOIVOS</td>
+          <td><span class="bdg bdg-blue">Rodando</span></td>
+        </tr>
+        <tr>
+          <td class="td-name">[FORMS NAT] [CBO] [TESTE] — 04</td>
+          <td><span class="bdg bdg-green">Ativa</span></td>
+          <td class="td-r"><strong>10</strong></td>
+          <td class="td-r">7.1%</td>
+          <td>Muito além do churrasco...</td>
+          <td>NOIVOS</td>
+          <td><span class="bdg bdg-yellow">CPF R$ 17,65</span></td>
+        </tr>
+        <tr>
+          <td class="td-name">[FORMS NAT] [CBO] [TESTE] — 02</td>
+          <td><span class="bdg bdg-green">Ativa</span></td>
+          <td class="td-r"><strong>8</strong></td>
+          <td class="td-r">5.7%</td>
+          <td>É assim que o seu casamento acontece aqui.</td>
+          <td>SP E INTERIOR SEM INT</td>
+          <td><span class="bdg bdg-green">CPF R$ 20,17</span></td>
+        </tr>
+        <tr>
+          <td class="td-name">[FORMS NAT] [CBO] [TESTE] — 02 — SEM INTERESSE</td>
+          <td><span class="bdg bdg-green">Ativa</span></td>
+          <td class="td-r"><strong>8</strong></td>
+          <td class="td-r">5.7%</td>
+          <td>É assim que o seu casamento acontece aqui.</td>
+          <td>SP E INTERIOR SEM INT</td>
+          <td><span class="bdg bdg-green">CPF R$ 22,46</span></td>
+        </tr>
+        <tr>
+          <td class="td-name">[FORMS NAT] [CBO] [TESTE] — 03</td>
+          <td><span class="bdg bdg-green">Ativa</span></td>
+          <td class="td-r"><strong>6</strong></td>
+          <td class="td-r">4.3%</td>
+          <td>Um show de gastronomia!</td>
+          <td>NOIVOS</td>
+          <td><span class="bdg bdg-green">CPF R$ 23,51</span></td>
+        </tr>
+        <tr style="background:var(--rbg);">
+          <td class="td-name">[FORMS NAT] [CBO] [TESTE] — 01 — SEM INTERESSE</td>
+          <td><span class="bdg bdg-gray">Encerrada</span></td>
+          <td class="td-r"><strong>1</strong></td>
+          <td class="td-r">0.7%</td>
+          <td>Se o noivo quer churrasco...</td>
+          <td>SP E INTERIOR SEM INT</td>
+          <td><span class="bdg bdg-red">CPF R$ 40,28</span></td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="alert alert-blue" style="margin-top:14px;">
+    <strong>Insight de campanha:</strong> A campanha VALIDADOS gerou 74 leads (53% do total) com 3 adsets distintos — audiência de Seguidores respondeu com o maior volume relativo (34 leads). As campanhas TESTE têm CPF consistentemente mais baixo (R$17–23), sugerindo que o criativo "É assim que o seu casamento acontece aqui." e "Muito além do churrasco..." são fortes candidatos para escalar.
+  </div>
+</div>
+
+<!-- ═══════════════ SEÇÃO 3: UTM — ADSETS ═══════════════ -->
+<div class="section">
+  <div class="section-header">
+    <div class="section-icon">👥</div>
+    <div><div class="section-title">UTM Audience — Conjuntos de Anúncios (adset_name)</div><div class="section-sub">Performance por público — equivalente ao utm_content</div></div>
+  </div>
+
+  <div class="utm-note">
+    <strong>UTM Campo:</strong> adset_name (nativo Meta) &nbsp;|&nbsp; <strong>Equivalente UTM:</strong> utm_content / utm_term
+  </div>
+
+  <div class="two-col">
+    <div class="box-card">
+      <h4>Volume por Adset</h4>
+      <div class="bar-wrap">
+        <div class="bar-label"><span>SP E INTERIOR SEM INTERESSE</span><span>41 (29.3%)</span></div>
+        <div class="bar-track"><div class="bar-fill bar-ember" style="width:100%"></div></div>
+      </div>
+      <div class="bar-wrap">
+        <div class="bar-label"><span>[INTERIOR] [22-40] [HM] [NOIVOS]</span><span>35 (25.0%)</span></div>
+        <div class="bar-track"><div class="bar-fill bar-blue" style="width:85.4%"></div></div>
+      </div>
+      <div class="bar-wrap">
+        <div class="bar-label"><span>[SP E INTERIOR] [22-55] [SEGUIDORES]</span><span>34 (24.3%)</span></div>
+        <div class="bar-track"><div class="bar-fill bar-green" style="width:82.9%"></div></div>
+      </div>
+      <div class="bar-wrap">
+        <div class="bar-label"><span>[SP E INTERIOR] [SEM INTERESSE]</span><span>30 (21.4%)</span></div>
+        <div class="bar-track"><div class="bar-fill bar-gold" style="width:73.2%"></div></div>
+      </div>
+      <div style="margin-top:12px;padding:10px;background:var(--g50);border-radius:7px;font-size:11px;color:var(--g700);">
+        <strong>SEM INTERESSE combinado:</strong> 41 + 30 = <strong>71 leads (50.7%)</strong> — audiência sem interesse declarado gera metade dos leads.
+      </div>
+    </div>
+    <div class="box-card">
+      <h4>Perfil de Adset</h4>
+      <div style="margin-bottom:14px;">
+        <div style="font-size:11px;font-weight:700;color:var(--charcoal);margin-bottom:6px;">SP E INTERIOR SEM INTERESSE (41)</div>
+        <div class="tag-row">
+          <span class="tag">Sem interesse definido</span>
+          <span class="tag">SP + Interior</span>
+          <span class="tag">Top criativo: Um show de gastronomia! (29)</span>
+        </div>
+      </div>
+      <div style="margin-bottom:14px;">
+        <div style="font-size:11px;font-weight:700;color:var(--charcoal);margin-bottom:6px;">[INTERIOR] [22-40] [NOIVOS] (35)</div>
+        <div class="tag-row">
+          <span class="tag">Público qualificado</span>
+          <span class="tag">22–40 anos</span>
+          <span class="tag">Noivos</span>
+          <span class="tag">5 criativos distintos</span>
+        </div>
+      </div>
+      <div style="margin-bottom:14px;">
+        <div style="font-size:11px;font-weight:700;color:var(--charcoal);margin-bottom:6px;">[SP E INTERIOR] [22-55] [SEGUIDORES] (34)</div>
+        <div class="tag-row">
+          <span class="tag">Base de seguidores</span>
+          <span class="tag">Top criativo: Ilha Gastronômica (22)</span>
+        </div>
+      </div>
+      <div>
+        <div style="font-size:11px;font-weight:700;color:var(--charcoal);margin-bottom:6px;">[SP E INTERIOR] [SEM INTERESSE] (30)</div>
+        <div class="tag-row">
+          <span class="tag">Sem interesse definido</span>
+          <span class="tag">Top criativos: Ilha (16) · Biro Biro (14)</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="tw">
+    <table>
+      <thead>
+        <tr>
+          <th>Adset (utm_content)</th>
+          <th class="td-r">Leads</th>
+          <th class="td-r">%</th>
+          <th>Top Criativo</th>
+          <th>Campanhas que usam</th>
+          <th>Qualificação estimada</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td class="td-name">SP E INTERIOR SEM INTERESSE</td>
+          <td class="td-r"><strong>41</strong></td>
+          <td class="td-r">29.3%</td>
+          <td>Um show de gastronomia! (29)</td>
+          <td>[FORMS NAT] [CBO] [TESTE]</td>
+          <td><span class="bdg bdg-yellow">Baixa intenção</span></td>
+        </tr>
+        <tr>
+          <td class="td-name">[INTERIOR] [22-40] [HM] [NOIVOS]</td>
+          <td class="td-r"><strong>35</strong></td>
+          <td class="td-r">25.0%</td>
+          <td>Um show de gastronomia! (6) · Ilha (2) · Biro Biro (8) · É assim (9) · Muito além (10)</td>
+          <td>[VALIDADOS] + [TESTE] 02/03/04</td>
+          <td><span class="bdg bdg-green">Alta intenção</span></td>
+        </tr>
+        <tr>
+          <td class="td-name">[SP E INTERIOR] [22-55] [SEGUIDORES]</td>
+          <td class="td-r"><strong>34</strong></td>
+          <td class="td-r">24.3%</td>
+          <td>Ilha Gastronômica (22)</td>
+          <td>[VALIDADOS]</td>
+          <td><span class="bdg bdg-blue">Média-alta</span></td>
+        </tr>
+        <tr>
+          <td class="td-name">[SP E INTERIOR] [SEM INTERESSE]</td>
+          <td class="td-r"><strong>30</strong></td>
+          <td class="td-r">21.4%</td>
+          <td>Ilha Gastronômica (16) · Biro Biro (14)</td>
+          <td>[VALIDADOS]</td>
+          <td><span class="bdg bdg-yellow">Baixa intenção</span></td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="alert alert-yellow" style="margin-top:14px;">
+    <strong>Atenção:</strong> 50.7% dos leads vêm de audiências "SEM INTERESSE" (sem interesse declarado no produto). Esses públicos geram volume, mas tendem a ter qualificação inferior. O adset <strong>[NOIVOS] [22-40]</strong> é o público mais quente — concentra 5 criativos diferentes e é ativado por 4 campanhas distintas.
+  </div>
+</div>
+
+<!-- ═══════════════ SEÇÃO 4: UTM — CRIATIVOS ═══════════════ -->
+<div class="section">
+  <div class="section-header">
+    <div class="section-icon">🎨</div>
+    <div><div class="section-title">UTM Creative — Anúncios (ad_name)</div><div class="section-sub">Performance por criativo — equivalente ao utm_creative / utm_medium</div></div>
+  </div>
+
+  <div class="utm-note">
+    <strong>UTM Campo:</strong> ad_name (nativo Meta) &nbsp;|&nbsp; <strong>Equivalente UTM:</strong> utm_creative / utm_medium
+  </div>
+
+  <div class="tw">
+    <table>
+      <thead>
+        <tr>
+          <th>#</th>
+          <th>Criativo (ad_name)</th>
+          <th class="td-r">Leads</th>
+          <th class="td-r">%</th>
+          <th>Adsets ativos</th>
+          <th>Campanha</th>
+          <th>Invest. R$300-400</th>
+          <th>Mairiporã</th>
+          <th>R$700+</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr style="background:#ECFDF5;">
+          <td class="td-c"><span style="display:inline-flex;width:20px;height:20px;border-radius:50%;background:var(--gold);color:var(--charcoal);font-size:10px;font-weight:700;align-items:center;justify-content:center;">1</span></td>
+          <td class="td-name">Guto - Ilha Gastronômica</td>
+          <td class="td-r"><strong>40</strong></td>
+          <td class="td-r">28.6%</td>
+          <td>SEGUIDORES (22) · SEM INT (16) · NOIVOS (2)</td>
+          <td>[VALIDADOS]</td>
+          <td class="td-r">35/40 (87.5%)</td>
+          <td class="td-r">13/40 (32.5%)</td>
+          <td class="td-r">3/40 (7.5%)</td>
+        </tr>
+        <tr>
+          <td class="td-c"><span style="display:inline-flex;width:20px;height:20px;border-radius:50%;background:#94A3B8;color:#fff;font-size:10px;font-weight:700;align-items:center;justify-content:center;">2</span></td>
+          <td class="td-name">Um show de gastronomia!</td>
+          <td class="td-r"><strong>35</strong></td>
+          <td class="td-r">25.0%</td>
+          <td>SP E INT SEM INT (29) · NOIVOS (6)</td>
+          <td>[TESTE] · [TESTE] — 03</td>
+          <td class="td-r">33/35 (94.3%)</td>
+          <td class="td-r">2/35 (5.7%)</td>
+          <td class="td-r">0/35 (0%)</td>
+        </tr>
+        <tr>
+          <td class="td-c"><span style="display:inline-flex;width:20px;height:20px;border-radius:50%;background:#CD7F32;color:#fff;font-size:10px;font-weight:700;align-items:center;justify-content:center;">3</span></td>
+          <td class="td-name">Guto - Biro Biro</td>
+          <td class="td-r"><strong>30</strong></td>
+          <td class="td-r">21.4%</td>
+          <td>SEM INT (14) · SEGUIDORES (8) · NOIVOS (8)</td>
+          <td>[VALIDADOS]</td>
+          <td class="td-r">24/30 (80.0%)</td>
+          <td class="td-r">5/30 (16.7%)</td>
+          <td class="td-r">3/30 (10.0%)</td>
+        </tr>
+        <tr>
+          <td class="td-c" style="color:var(--g500);font-weight:700;">4</td>
+          <td class="td-name">É assim que o seu casamento acontece aqui.</td>
+          <td class="td-r"><strong>20</strong></td>
+          <td class="td-r">14.3%</td>
+          <td>SP E INT SEM INT (11) · NOIVOS (9)</td>
+          <td>[TESTE] · [TESTE] — 02 · [TESTE] — 02 SEM INT</td>
+          <td class="td-r">19/20 (95.0%)</td>
+          <td class="td-r">4/20 (20.0%)</td>
+          <td class="td-r">0/20 (0%)</td>
+        </tr>
+        <tr>
+          <td class="td-c" style="color:var(--g500);font-weight:700;">5</td>
+          <td class="td-name">Muito além do churrasco, entregamos uma experiência...</td>
+          <td class="td-r"><strong>10</strong></td>
+          <td class="td-r">7.1%</td>
+          <td>NOIVOS (10)</td>
+          <td>[TESTE] — 04</td>
+          <td class="td-r">10/10 (100%)</td>
+          <td class="td-r">0/10 (0%)</td>
+          <td class="td-r">0/10 (0%)</td>
+        </tr>
+        <tr style="opacity:.75;">
+          <td class="td-c" style="color:var(--g500);font-weight:700;">6</td>
+          <td class="td-name">Criativo Karen - Churrasco é sofisticado</td>
+          <td class="td-r">2</td>
+          <td class="td-r">1.4%</td>
+          <td>SEGUIDORES (2)</td>
+          <td>[VALIDADOS]</td>
+          <td class="td-r">2/2</td>
+          <td class="td-r">2/2</td>
+          <td class="td-r">0</td>
+        </tr>
+        <tr style="opacity:.75;">
+          <td class="td-c" style="color:var(--g500);font-weight:700;">7</td>
+          <td class="td-name">É assim que eu faço churrasco - Melhor Vídeo</td>
+          <td class="td-r">2</td>
+          <td class="td-r">1.4%</td>
+          <td>SEGUIDORES (2)</td>
+          <td>[VALIDADOS]</td>
+          <td class="td-r">2/2</td>
+          <td class="td-r">0/2</td>
+          <td class="td-r">0</td>
+        </tr>
+        <tr style="opacity:.75;">
+          <td class="td-c" style="color:var(--g500);font-weight:700;">8</td>
+          <td class="td-name">Se o noivo quer churrasco... experiência de verdade.</td>
+          <td class="td-r">1</td>
+          <td class="td-r">0.7%</td>
+          <td>SP E INT SEM INT (1)</td>
+          <td>[TESTE] — 01 SEM INT</td>
+          <td class="td-r">1/1</td>
+          <td class="td-r">0/1</td>
+          <td class="td-r">0</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="three-col" style="margin-top:18px;">
+    <div class="box-card">
+      <h4>🥇 Top Criativo — Ilha Gastronômica</h4>
+      <div class="info-row"><div class="info-dot ember"></div><div style="font-size:11px;"><strong>40 leads</strong> — melhor volume absoluto</div></div>
+      <div class="info-row"><div class="info-dot green"></div><div style="font-size:11px;"><strong>32.5%</strong> quer casar em Mairiporã (no espaço Clube Carvão) — maior proporção entre criativos</div></div>
+      <div class="info-row"><div class="info-dot gold"></div><div style="font-size:11px;"><strong>7.5%</strong> com ticket R$700+ — o criativo de maior ticket médio</div></div>
+      <div class="info-row"><div class="info-dot blue"></div><div style="font-size:11px;">Funciona em 3 adsets diferentes — alta versatilidade</div></div>
+    </div>
+    <div class="box-card">
+      <h4>📈 Melhor CPF — Campanhas TESTE</h4>
+      <div class="info-row"><div class="info-dot ember"></div><div style="font-size:11px;">"É assim que o seu casamento..." — 20 leads, CPF R$20,17–22,46</div></div>
+      <div class="info-row"><div class="info-dot blue"></div><div style="font-size:11px;">"Muito além do churrasco..." — 10 leads, CPF R$17,65 (mais barato)</div></div>
+      <div class="info-row"><div class="info-dot green"></div><div style="font-size:11px;">"Um show de gastronomia!" — 35 leads, CPF ~R$23–29</div></div>
+      <div style="margin-top:8px;padding:8px;background:var(--gbg);border-radius:6px;font-size:11px;color:#065F46;"><strong>Recomendação:</strong> Escalar "Muito além do churrasco" no adset NOIVOS com budget maior.</div>
+    </div>
+    <div class="box-card">
+      <h4>⚠️ Criativos de Baixo Volume</h4>
+      <div class="info-row"><div class="info-dot gray"></div><div style="font-size:11px;"><strong>Karen:</strong> 2 leads — ativo apenas em SEGUIDORES. Sem evidência estatística.</div></div>
+      <div class="info-row"><div class="info-dot gray"></div><div style="font-size:11px;"><strong>Melhor Vídeo:</strong> 2 leads — descontinuado cedo.</div></div>
+      <div class="info-row"><div class="info-dot gray"></div><div style="font-size:11px;"><strong>Se o noivo quer churrasco:</strong> 1 lead, CPF R$40,28 — encerrado.</div></div>
+      <div style="margin-top:8px;padding:8px;background:var(--rbg);border-radius:6px;font-size:11px;color:#991B1B;">Esses 3 criativos representam apenas 3.5% do total — sem potencial de escala.</div>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════════════ SEÇÃO 5: UTM COLUNAS MANUAIS ═══════════════ -->
+<div class="section">
+  <div class="section-header">
+    <div class="section-icon">🔗</div>
+    <div><div class="section-title">UTM Colunas Manuais do Formulário</div><div class="section-sub">Campos Campanha / Público / Criativo exportados do formulário Meta</div></div>
+  </div>
+
+  <div class="alert alert-red">
+    <strong>Problema identificado — UTMs estáticos:</strong> As 3 colunas UTM manuais (Campanha, Público, Criativo) têm o mesmo valor para <strong>todos os 195 leads</strong>. O parâmetro de URL dinâmico não foi configurado corretamente no formulário, de modo que cada lead recebe o valor padrão/estático em vez do valor do anúncio que gerou a conversão.
+  </div>
+
+  <div class="box-card" style="margin-bottom:20px;">
+    <h4>Valores registrados (idênticos em todos os 195 leads)</h4>
+    <div style="margin-bottom:14px;">
+      <div style="font-size:10px;font-weight:700;color:var(--g500);text-transform:uppercase;letter-spacing:.8px;margin-bottom:4px;">utm_campaign / Campanha</div>
+      <div class="utm-note" style="margin-bottom:0;">[ENG] [FORM INSTATANEO] [INSTAGRAM] [INTERIOR] [HOMENS E MULHERES] [22-40] [NOIVOS]</div>
+    </div>
+    <div style="margin-bottom:14px;">
+      <div style="font-size:10px;font-weight:700;color:var(--g500);text-transform:uppercase;letter-spacing:.8px;margin-bottom:4px;">utm_content / Público</div>
+      <div class="utm-note" style="margin-bottom:0;">[INTERIOR] [22-40] [HOMENS E MULHERES] [NOIVOS]</div>
+    </div>
+    <div>
+      <div style="font-size:10px;font-weight:700;color:var(--g500);text-transform:uppercase;letter-spacing:.8px;margin-bottom:4px;">utm_creative / Criativo</div>
+      <div class="utm-note" style="margin-bottom:0;">Guto - É assim que entregamos o salmão feito no infiernillo, sobre uma cama de sal.</div>
+    </div>
+  </div>
+
+  <div class="two-col">
+    <div class="box-card">
+      <h4>Impacto do problema</h4>
+      <div class="info-row"><div class="info-dot ember"></div><div style="font-size:11px;">Impossível saber, pelo campo UTM manual, qual campanha/criativo gerou cada lead individualmente</div></div>
+      <div class="info-row"><div class="info-dot ember"></div><div style="font-size:11px;">O campo "Campanha" indica uma campanha antiga de engajamento ([ENG]) — não reflete as campanhas ativas FORMS NAT CBO</div></div>
+      <div class="info-row"><div class="info-dot ember"></div><div style="font-size:11px;">O campo "Criativo" referencia um anúncio específico (Salmão) que aparece em apenas 1 das 8 variações identificadas</div></div>
+      <div class="info-row"><div class="info-dot ember"></div><div style="font-size:11px;">Compromete análise de ROI por criativo via CRM/planilha</div></div>
+    </div>
+    <div class="box-card">
+      <h4>Solução recomendada</h4>
+      <div class="info-row"><div class="info-dot green"></div><div style="font-size:11px;"><strong>Usar parâmetros dinâmicos do Meta:</strong> <code>{{campaign.name}}</code>, <code>{{adset.name}}</code>, <code>{{ad.name}}</code> nos campos ocultos do formulário</div></div>
+      <div class="info-row"><div class="info-dot green"></div><div style="font-size:11px;">Configurar em: Gerenciador de Anúncios → Formulário → Campos Ocultos → Valor Dinâmico</div></div>
+      <div class="info-row"><div class="info-dot blue"></div><div style="font-size:11px;"><strong>Alternativa imediata:</strong> Os metadados nativos (campaign_name, adset_name, ad_name) já estão no export e funcionam corretamente — usar esses campos como rastreamento principal</div></div>
+      <div class="info-row"><div class="info-dot blue"></div><div style="font-size:11px;">Os 195 leads têm rastreamento completo via metadados nativos — nenhum lead está perdido, apenas o campo manual não diferencia</div></div>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════════════ SEÇÃO 6: QUALIDADE DE LEAD ═══════════════ -->
+<div class="section">
+  <div class="section-header">
+    <div class="section-icon">💎</div>
+    <div><div class="section-title">Qualidade dos Leads — Respostas do Formulário</div><div class="section-sub">140 leads Forms Nativos · Respostas às 5 perguntas qualificadoras</div></div>
+  </div>
+
+  <div class="kpi-grid-4">
+    <div class="kpi-card t-green">
+      <div class="kpi-label">Gastronomia = Pilar Central</div>
+      <div class="kpi-value">73</div>
+      <div class="kpi-note">52.1% — "dos pilares centrais do casamento"</div>
+    </div>
+    <div class="kpi-card t-blue">
+      <div class="kpi-label">Gastronomia = Principal Encantamento</div>
+      <div class="kpi-value">53</div>
+      <div class="kpi-note">37.9% — "principal elemento de encantamento"</div>
+    </div>
+    <div class="kpi-card t-ember">
+      <div class="kpi-label">Ticket R$300–400/pessoa</div>
+      <div class="kpi-value">126</div>
+      <div class="kpi-note">90% — faixa principal do público</div>
+    </div>
+    <div class="kpi-card t-gold">
+      <div class="kpi-label">Gastronomia Relevante</div>
+      <div class="kpi-value">126</div>
+      <div class="kpi-note">90% somando pilar central + principal</div>
+    </div>
+  </div>
+
+  <div class="two-col">
+    <div class="box-card">
+      <h4>Investimento por Convidado</h4>
+      <div class="bar-wrap">
+        <div class="bar-label"><span>R$ 300 – R$ 400 por pessoa</span><span>126 (90.0%)</span></div>
+        <div class="bar-track"><div class="bar-fill bar-ember" style="width:100%"></div></div>
+      </div>
+      <div class="bar-wrap">
+        <div class="bar-label"><span>R$ 400 – R$ 700 por pessoa</span><span>8 (5.7%)</span></div>
+        <div class="bar-track"><div class="bar-fill bar-gold" style="width:6.3%"></div></div>
+      </div>
+      <div class="bar-wrap">
+        <div class="bar-label"><span>A partir de R$ 700 por pessoa</span><span>6 (4.3%)</span></div>
+        <div class="bar-track"><div class="bar-fill bar-green" style="width:4.8%"></div></div>
+      </div>
+      <div style="margin-top:10px;padding:10px;background:var(--ybg);border-radius:7px;font-size:11px;color:#92400E;">
+        <strong>Atenção:</strong> 90% na faixa R$300–400. O ticket médio do Clube Carvão precisa ser validado com o time comercial para identificar se esse perfil fecha ou se há gap de expectativa de investimento.
+      </div>
+    </div>
+    <div class="box-card">
+      <h4>Número de Convidados</h4>
+      <div class="bar-wrap">
+        <div class="bar-label"><span>70 a 120 convidados</span><span>102 (72.9%)</span></div>
+        <div class="bar-track"><div class="bar-fill bar-blue" style="width:100%"></div></div>
+      </div>
+      <div class="bar-wrap">
+        <div class="bar-label"><span>120 a 200 convidados</span><span>30 (21.4%)</span></div>
+        <div class="bar-track"><div class="bar-fill bar-green" style="width:29.4%"></div></div>
+      </div>
+      <div class="bar-wrap">
+        <div class="bar-label"><span>Mais de 200 convidados</span><span>8 (5.7%)</span></div>
+        <div class="bar-track"><div class="bar-fill bar-gold" style="width:7.8%"></div></div>
+      </div>
+      <div style="margin-top:10px;padding:10px;background:var(--gbg);border-radius:7px;font-size:11px;color:#065F46;">
+        <strong>Perfil ideal:</strong> Casamentos de 70–200 convidados representam 94.3% dos leads — faixa operacional ideal para buffet premium.
+      </div>
+    </div>
+  </div>
+
+  <div class="two-col">
+    <div class="box-card">
+      <h4>Conhecimento do Clube Carvão</h4>
+      <div class="bar-wrap">
+        <div class="bar-label"><span>Não conheço</span><span>82 (58.6%)</span></div>
+        <div class="bar-track"><div class="bar-fill bar-gray" style="width:100%"></div></div>
+      </div>
+      <div class="bar-wrap">
+        <div class="bar-label"><span>Já ouvi falar, mas não sei muito</span><span>40 (28.6%)</span></div>
+        <div class="bar-track"><div class="bar-fill bar-blue" style="width:48.8%"></div></div>
+      </div>
+      <div class="bar-wrap">
+        <div class="bar-label"><span>Aberto a conhecer, se fizer sentido</span><span>13 (9.3%)</span></div>
+        <div class="bar-track"><div class="bar-fill bar-gold" style="width:15.9%"></div></div>
+      </div>
+      <div class="bar-wrap">
+        <div class="bar-label"><span>Conheço e valorizo</span><span>5 (3.6%)</span></div>
+        <div class="bar-track"><div class="bar-fill bar-green" style="width:6.1%"></div></div>
+      </div>
+      <div style="margin-top:10px;padding:10px;background:var(--ybg);border-radius:7px;font-size:11px;color:#92400E;">
+        <strong>58.6% desconhece</strong> o Clube Carvão — o trabalho de vendas precisa incluir apresentação da marca antes da proposta.
+      </div>
+    </div>
+    <div class="box-card">
+      <h4>Local do Casamento</h4>
+      <div class="bar-wrap">
+        <div class="bar-label"><span>Interior ou litoral de São Paulo</span><span>74 (52.9%)</span></div>
+        <div class="bar-track"><div class="bar-fill bar-blue" style="width:100%"></div></div>
+      </div>
+      <div class="bar-wrap">
+        <div class="bar-label"><span>Cidade de São Paulo — capital</span><span>35 (25.0%)</span></div>
+        <div class="bar-track"><div class="bar-fill bar-ember" style="width:47.3%"></div></div>
+      </div>
+      <div class="bar-wrap">
+        <div class="bar-label"><span>Mairiporã — Espaço Clube Carvão</span><span>26 (18.6%)</span></div>
+        <div class="bar-track"><div class="bar-fill bar-green" style="width:35.1%"></div></div>
+      </div>
+      <div class="bar-wrap">
+        <div class="bar-label"><span>Outro estado</span><span>5 (3.6%)</span></div>
+        <div class="bar-track"><div class="bar-fill bar-gray" style="width:6.8%"></div></div>
+      </div>
+      <div style="margin-top:10px;padding:10px;background:var(--gbg);border-radius:7px;font-size:11px;color:#065F46;">
+        <strong>18.6% (26 leads)</strong> já têm Mairiporã como destino — leads mais quentes para o espaço próprio.
+      </div>
+    </div>
+  </div>
+
+  <div class="box-card" style="margin-bottom:0;">
+    <h4>Prioridade da Experiência Gastronômica</h4>
+    <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:16px;">
+      <div style="text-align:center;padding:16px;background:var(--gbg);border-radius:9px;">
+        <div style="font-size:26px;font-weight:700;color:var(--green);">73</div>
+        <div style="font-size:10px;font-weight:700;color:#059669;text-transform:uppercase;letter-spacing:.6px;margin-bottom:4px;">Pilar Central</div>
+        <div style="font-size:11px;color:var(--g500);">52.1% — gastronomia é um dos pilares centrais do casamento</div>
+      </div>
+      <div style="text-align:center;padding:16px;background:var(--bbg);border-radius:9px;">
+        <div style="font-size:26px;font-weight:700;color:var(--blue);">53</div>
+        <div style="font-size:10px;font-weight:700;color:#1D4ED8;text-transform:uppercase;letter-spacing:.6px;margin-bottom:4px;">Principal Encantamento</div>
+        <div style="font-size:11px;color:var(--g500);">37.9% — principal elemento de encantamento dos convidados</div>
+      </div>
+      <div style="text-align:center;padding:16px;background:var(--ybg);border-radius:9px;">
+        <div style="font-size:26px;font-weight:700;color:var(--yellow);">14</div>
+        <div style="font-size:10px;font-weight:700;color:#D97706;text-transform:uppercase;letter-spacing:.6px;margin-bottom:4px;">Secundária</div>
+        <div style="font-size:11px;color:var(--g500);">10.0% — outros fornecedores como prioridade, mas quer qualidade</div>
+      </div>
+    </div>
+    <div class="alert alert-green" style="margin-top:14px;margin-bottom:0;">
+      <strong>Score de qualidade:</strong> 90% dos leads consideram gastronomia como pilar central ou principal elemento do casamento. Isso é alinhamento direto com o posicionamento do Clube Carvão — base sólida para conversão.
+    </div>
+  </div>
+</div>
+
+<!-- ═══════════════ SEÇÃO 7: CRUZAMENTOS ESTRATÉGICOS ═══════════════ -->
+<div class="section">
+  <div class="section-header">
+    <div class="section-icon">📐</div>
+    <div><div class="section-title">Cruzamentos Estratégicos</div><div class="section-sub">UTM × Qualidade — o que cada campanha e criativo está atraindo</div></div>
+  </div>
+
+  <div class="two-col">
+    <div class="box-card">
+      <h4>Campanha VALIDADOS — Perfil de Lead</h4>
+      <div style="font-size:11px;color:var(--g500);margin-bottom:10px;">74 leads · [SEGUIDORES] + [SEM INT] + [NOIVOS]</div>
+      <div class="bar-wrap">
+        <div class="bar-label"><span>Interior/Litoral SP</span><span>30 (40.5%)</span></div>
+        <div class="bar-track"><div class="bar-fill bar-blue" style="width:100%"></div></div>
+      </div>
+      <div class="bar-wrap">
+        <div class="bar-label"><span>SP Capital</span><span>23 (31.1%)</span></div>
+        <div class="bar-track"><div class="bar-fill bar-ember" style="width:76.7%"></div></div>
+      </div>
+      <div class="bar-wrap">
+        <div class="bar-label"><span>Mairiporã (Espaço CC)</span><span>20 (27.0%)</span></div>
+        <div class="bar-track"><div class="bar-fill bar-green" style="width:66.7%"></div></div>
+      </div>
+      <div class="bar-wrap">
+        <div class="bar-label"><span>Outro Estado</span><span>1 (1.4%)</span></div>
+        <div class="bar-track"><div class="bar-fill bar-gray" style="width:3.3%"></div></div>
+      </div>
+      <div style="margin-top:10px;padding:8px;background:var(--gbg);border-radius:6px;font-size:11px;color:#065F46;">
+        27% quer Mairiporã + 11 leads com ticket R$400+ — campanha gerou leads de maior ticket da conta.
+      </div>
+    </div>
+    <div class="box-card">
+      <h4>Campanhas TESTE — Perfil de Lead</h4>
+      <div style="font-size:11px;color:var(--g500);margin-bottom:10px;">66 leads · [SEM INT] + [NOIVOS]</div>
+      <div class="bar-wrap">
+        <div class="bar-label"><span>Interior/Litoral SP</span><span>44 (66.7%)</span></div>
+        <div class="bar-track"><div class="bar-fill bar-blue" style="width:100%"></div></div>
+      </div>
+      <div class="bar-wrap">
+        <div class="bar-label"><span>SP Capital</span><span>12 (18.2%)</span></div>
+        <div class="bar-track"><div class="bar-fill bar-ember" style="width:27.3%"></div></div>
+      </div>
+      <div class="bar-wrap">
+        <div class="bar-label"><span>Mairiporã (Espaço CC)</span><span>6 (9.1%)</span></div>
+        <div class="bar-track"><div class="bar-fill bar-green" style="width:13.6%"></div></div>
+      </div>
+      <div class="bar-wrap">
+        <div class="bar-label"><span>Outro Estado</span><span>4 (6.1%)</span></div>
+        <div class="bar-track"><div class="bar-fill bar-gray" style="width:9.1%"></div></div>
+      </div>
+      <div style="margin-top:10px;padding:8px;background:var(--ybg);border-radius:6px;font-size:11px;color:#92400E;">
+        Apenas 9.1% quer Mairiporã vs 27% da VALIDADOS — TESTE atrai mais lead de interior. Investigar se há fitting de local para atendimento.
+      </div>
+    </div>
+  </div>
+
+  <div class="box-card">
+    <h4>Criativo × Local — Qual criativo atrai mais leads para Mairiporã?</h4>
+    <div style="overflow-x:auto;">
+      <table style="width:100%;">
+        <thead>
+          <tr>
+            <th>Criativo</th>
+            <th class="td-r">Total</th>
+            <th class="td-r">Interior/Litoral SP</th>
+            <th class="td-r">SP Capital</th>
+            <th class="td-r">Mairiporã</th>
+            <th class="td-r">% Mairiporã</th>
+            <th class="td-r">Outro Estado</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr style="background:#ECFDF5;">
+            <td class="td-name">Guto - Ilha Gastronômica</td>
+            <td class="td-r">40</td>
+            <td class="td-r">14</td>
+            <td class="td-r">12</td>
+            <td class="td-r"><strong>13</strong></td>
+            <td class="td-r"><span class="bdg bdg-green">32.5%</span></td>
+            <td class="td-r">1</td>
+          </tr>
+          <tr>
+            <td class="td-name">Guto - Biro Biro</td>
+            <td class="td-r">30</td>
+            <td class="td-r">15</td>
+            <td class="td-r">10</td>
+            <td class="td-r"><strong>5</strong></td>
+            <td class="td-r"><span class="bdg bdg-yellow">16.7%</span></td>
+            <td class="td-r">0</td>
+          </tr>
+          <tr>
+            <td class="td-name">É assim que o seu casamento acontece aqui.</td>
+            <td class="td-r">20</td>
+            <td class="td-r">11</td>
+            <td class="td-r">2</td>
+            <td class="td-r"><strong>4</strong></td>
+            <td class="td-r"><span class="bdg bdg-yellow">20.0%</span></td>
+            <td class="td-r">3</td>
+          </tr>
+          <tr>
+            <td class="td-name">Um show de gastronomia!</td>
+            <td class="td-r">35</td>
+            <td class="td-r">22</td>
+            <td class="td-r">10</td>
+            <td class="td-r"><strong>2</strong></td>
+            <td class="td-r"><span class="bdg bdg-red">5.7%</span></td>
+            <td class="td-r">1</td>
+          </tr>
+          <tr>
+            <td class="td-name">Muito além do churrasco...</td>
+            <td class="td-r">10</td>
+            <td class="td-r">10</td>
+            <td class="td-r">0</td>
+            <td class="td-r"><strong>0</strong></td>
+            <td class="td-r"><span class="bdg bdg-red">0%</span></td>
+            <td class="td-r">0</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="alert alert-green" style="margin-top:12px;margin-bottom:0;">
+      <strong>Ilha Gastronômica é o único criativo com tração real em Mairiporã</strong> (32.5%). Para escalar leads de alto fitting com o espaço próprio, priorizar este criativo com targeting específico de Mairiporã/região.
+    </div>
+  </div>
+</div>
+
+<!-- ═══════════════ SEÇÃO 8: RECOMENDAÇÕES ═══════════════ -->
+<div class="section">
+  <div class="section-header">
+    <div class="section-icon">🚀</div>
+    <div><div class="section-title">Recomendações</div><div class="section-sub">Próximos passos baseados na análise de UTMs e qualidade de leads</div></div>
+  </div>
+
+  <div class="three-col">
+    <div class="box-card" style="border-top:3px solid var(--red);">
+      <h4>🔴 Urgente — Corrigir UTMs</h4>
+      <div class="info-row"><div class="info-dot ember"></div><div style="font-size:11px;">Configurar parâmetros dinâmicos <code>{{campaign.name}}</code>, <code>{{adset.name}}</code>, <code>{{ad.name}}</code> nos campos ocultos do formulário</div></div>
+      <div class="info-row"><div class="info-dot ember"></div><div style="font-size:11px;">Hoje todos os 195 leads aparecem com o mesmo UTM — impossível filtrar por campanha no CRM sem usar metadados</div></div>
+      <div class="info-row"><div class="info-dot ember"></div><div style="font-size:11px;">Implementar antes de qualquer nova campanha ativa</div></div>
+    </div>
+    <div class="box-card" style="border-top:3px solid var(--gold);">
+      <h4>🟡 Otimização — Criativos</h4>
+      <div class="info-row"><div class="info-dot gold"></div><div style="font-size:11px;"><strong>Escalar "Ilha Gastronômica"</strong> no adset NOIVOS — melhor combo de volume + Mairiporã</div></div>
+      <div class="info-row"><div class="info-dot gold"></div><div style="font-size:11px;"><strong>Testar "Muito além do churrasco"</strong> com budget maior — CPF R$17,65 é o mais barato da conta</div></div>
+      <div class="info-row"><div class="info-dot gold"></div><div style="font-size:11px;"><strong>Pausar "Se o noivo quer churrasco"</strong> (1 lead, CPF R$40,28) — sem retorno</div></div>
+    </div>
+    <div class="box-card" style="border-top:3px solid var(--green);">
+      <h4>🟢 Oportunidade — Ticket</h4>
+      <div class="info-row"><div class="info-dot green"></div><div style="font-size:11px;"><strong>14 leads com ticket R$400+</strong> (10%) — criar segmento de nutrição específica com proposta de valor premium</div></div>
+      <div class="info-row"><div class="info-dot green"></div><div style="font-size:11px;"><strong>26 leads querem Mairiporã</strong> — contato prioritário para fechar no espaço próprio</div></div>
+      <div class="info-row"><div class="info-dot green"></div><div style="font-size:11px;"><strong>90% valorizam gastronomia</strong> — script de vendas deve abrir com experiência, não com preço</div></div>
+    </div>
+  </div>
+
+  <div class="box-card">
+    <h4>Prioridade de Atendimento — Score de Lead por UTM</h4>
+    <div class="tw">
+      <table>
+        <thead>
+          <tr>
+            <th>Perfil UTM (campanha + adset + criativo)</th>
+            <th class="td-c">Score</th>
+            <th>Critério</th>
+            <th>Ação recomendada</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr style="background:#ECFDF5;">
+            <td class="td-name">VALIDADOS · NOIVOS · Ilha Gastronômica / Biro Biro · Mairiporã</td>
+            <td class="td-c"><span class="bdg bdg-green">A+</span></td>
+            <td>Quer Mairiporã + gastronomia central + noivos</td>
+            <td>Contato em até 2h · Proposta personalizada para espaço próprio</td>
+          </tr>
+          <tr>
+            <td class="td-name">VALIDADOS · NOIVOS / SEGUIDORES · Biro Biro · Interior/Capital · R$400+</td>
+            <td class="td-c"><span class="bdg bdg-green">A</span></td>
+            <td>Ticket alto + gastronomia central</td>
+            <td>Contato em 24h · Apresentar cases premium</td>
+          </tr>
+          <tr>
+            <td class="td-name">TESTE · NOIVOS · É assim / Muito além · Interior SP</td>
+            <td class="td-c"><span class="bdg bdg-blue">B</span></td>
+            <td>Noivos ativos + gastronomia relevante</td>
+            <td>Contato em 48h · Fluxo de nutrição padrão</td>
+          </tr>
+          <tr>
+            <td class="td-name">TESTE/VALIDADOS · SEM INTERESSE · Qualquer criativo · R$300–400</td>
+            <td class="td-c"><span class="bdg bdg-yellow">C</span></td>
+            <td>Sem interesse declarado + ticket base</td>
+            <td>Nurture automático 7 dias antes de abordagem direta</td>
+          </tr>
+          <tr>
+            <td class="td-name">Qualquer · SEM INTERESSE · "Um show de gastronomia!" · Interior SP</td>
+            <td class="td-c"><span class="bdg bdg-red">D</span></td>
+            <td>Sem interesse + criativo de menor conversão em Mairiporã</td>
+            <td>Fluxo de email longo · Baixa prioridade comercial</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</div>
+
+</div><!-- /container -->
+</div><!-- /tab-analise -->
+
+<!-- ═══════════════ TAB 2: LEADS CRM ═══════════════ -->
+<div id="tab-leads" class="tab-pane">
+<div class="crm-wrap">
+
+  <!-- Supabase setup banner -->
+  <div class="setup-banner" id="setup-banner">
+    <div style="color:var(--gold-light);font-size:13px;font-weight:700;white-space:nowrap;">🗄️ Conectar Supabase</div>
+    <div style="flex:1;">
+      <div class="setup-fields">
+        <input type="text" id="sb-url" placeholder="https://xxxx.supabase.co" autocomplete="off">
+        <input type="text" id="sb-key" placeholder="anon key (eyJ...)" autocomplete="off">
+        <button class="btn-connect" onclick="connectSupabase()">Conectar</button>
+      </div>
+      <div class="setup-note">Sem conta? <strong style="color:rgba(255,255,255,.7);">supabase.com → New Project → Settings → API</strong>. Execute o SQL abaixo para criar a tabela. Dados salvos por lead_id em tempo real.</div>
+    </div>
+    <button onclick="dismissSetup()" style="background:none;border:none;color:rgba(255,255,255,.4);cursor:pointer;font-size:18px;padding:0 4px;">×</button>
+  </div>
+
+  <div class="crm-stats" id="crm-stats"></div>
+
+  <div class="crm-bar">
+    <input type="text" id="srch" placeholder="Buscar nome, e-mail ou telefone..." oninput="renderLeads()">
+    <select id="fcamp" onchange="renderLeads()"><option value="">Todas as campanhas</option></select>
+    <select id="fadset" onchange="renderLeads()"><option value="">Todos os adsets</option></select>
+    <select id="flocal" onchange="renderLeads()"><option value="">Todos os locais</option></select>
+    <select id="finv" onchange="renderLeads()"><option value="">Todos os tickets</option></select>
+    <select id="fstatus" onchange="renderLeads()">
+      <option value="">Todos os status</option>
+      <option value="hot">🔥 Quente</option>
+      <option value="qual">✅ Qualificado</option>
+      <option value="warm">🔁 Nurture</option>
+      <option value="cold">❄️ Frio</option>
+      <option value="dis">❌ Desqualificado</option>
+      <option value="__novo__">— Sem status</option>
+    </select>
+    <div class="spacer"></div>
+    <div class="sync-bar">
+      <span style="color:rgba(255,255,255,.5);font-size:11px;">Banco:</span>
+      <span id="sync-status" class="sync-local">💾 Local</span>
+      <button class="db-btn" onclick="loadFromDB()" title="Sincronizar com Supabase">↻</button>
+    </div>
+    <button class="btn-reset" onclick="resetFilters()">Limpar filtros</button>
+    <button class="btn-export" onclick="exportCSV()">⬇ Exportar CSV</button>
+  </div>
+
+  <div class="leads-table-wrap">
+    <table class="leads-table">
+      <thead>
+        <tr>
+          <th onclick="sortBy('score')" id="th-score">Score <span class="sort-arrow">▼</span></th>
+          <th onclick="sortBy('status')">Status</th>
+          <th onclick="sortBy('nome')">Nome <span class="sort-arrow">↕</span></th>
+          <th>Contato</th>
+          <th onclick="sortBy('date')">Data <span class="sort-arrow">↕</span></th>
+          <th onclick="sortBy('campanha')">Campanha <span class="sort-arrow">↕</span></th>
+          <th onclick="sortBy('adset')">Adset <span class="sort-arrow">↕</span></th>
+          <th onclick="sortBy('investimento')">Ticket <span class="sort-arrow">↕</span></th>
+          <th onclick="sortBy('local')">Local <span class="sort-arrow">↕</span></th>
+          <th>Conv.</th>
+          <th>Gastro</th>
+          <th>Conhece CC</th>
+          <th>Notas</th>
+        </tr>
+      </thead>
+      <tbody id="leads-tbody"></tbody>
+    </table>
+    <div class="no-leads" id="no-leads" style="display:none;">Nenhum lead encontrado com esses filtros.</div>
+  </div>
+  <div class="page-info" id="page-info"></div>
+  <div class="pagination" id="pagination"></div>
+
+</div>
+</div><!-- /tab-leads -->
+
+<footer>
+  Clube Carvão · Forms Nativos + UTMs · 14/04/2026 – 01/06/2026 · 140 leads analisados · Gerado em 01/06/2026
+</footer>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js"></script>
+<script>
+// ── Tab switch ──────────────────────────────────────────────
+function switchTab(id, btn) {
+  document.querySelectorAll('.tab-pane').forEach(p => p.classList.remove('active'));
+  document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+  document.getElementById('tab-'+id).classList.add('active');
+  btn.classList.add('active');
+  if (id === 'leads') { renderLeads(); loadFromDB(); }
+}
+
+// ── Supabase ────────────────────────────────────────────────
+const SB_CONFIG_KEY = 'cc_sb_config';
+let sbClient = null;
+
+function getSavedConfig() {
+  try { return JSON.parse(localStorage.getItem(SB_CONFIG_KEY)) || {}; } catch(e) { return {}; }
+}
+
+function connectSupabase() {
+  const url = document.getElementById('sb-url').value.trim();
+  const key = document.getElementById('sb-key').value.trim();
+  if (!url || !key) { alert('Preencha a URL e a Anon Key do Supabase.'); return; }
+  localStorage.setItem(SB_CONFIG_KEY, JSON.stringify({url, key}));
+  initSupabase(url, key);
+  document.getElementById('setup-banner').classList.add('hidden');
+  loadFromDB();
+}
+
+function dismissSetup() {
+  document.getElementById('setup-banner').classList.add('hidden');
+  localStorage.setItem('cc_setup_dismissed', '1');
+}
+
+function initSupabase(url, key) {
+  try {
+    sbClient = window.supabase.createClient(url, key);
+    setSyncStatus('synced');
+  } catch(e) {
+    console.error('Supabase init error:', e);
+    setSyncStatus('error');
+  }
+}
+
+// Sync status indicator
+let syncTimer;
+function setSyncStatus(s) {
+  const el = document.getElementById('sync-status');
+  if (!el) return;
+  const map = { loading:'⟳ Carregando', syncing:'⟳ Salvando', synced:'✓ Salvo', error:'⚠ Offline', local:'💾 Local' };
+  el.textContent = map[s] || s;
+  el.className = 'sync-' + s;
+  clearTimeout(syncTimer);
+  if (s === 'synced') syncTimer = setTimeout(() => { if (el) el.textContent = '✓ Sincronizado'; }, 3000);
+}
+
+async function loadFromDB() {
+  if (!sbClient) { setSyncStatus('local'); return; }
+  setSyncStatus('loading');
+  try {
+    const { data, error } = await sbClient.from('leads_qualifications').select('id,status,note');
+    if (error) throw error;
+    (data || []).forEach(row => {
+      if (!state[row.id]) state[row.id] = {};
+      if (row.status !== undefined) state[row.id].status = row.status || '';
+      if (row.note   !== undefined) state[row.id].note   = row.note   || '';
+    });
+    saveLocal();
+    setSyncStatus('synced');
+    renderLeads();
+  } catch(e) {
+    console.error('loadFromDB error:', e);
+    setSyncStatus('error');
+  }
+}
+
+async function saveToDB(id) {
+  if (!sbClient) return;
+  setSyncStatus('syncing');
+  try {
+    const { error } = await sbClient.from('leads_qualifications').upsert({
+      id,
+      status: state[id]?.status || '',
+      note:   state[id]?.note   || '',
+      updated_at: new Date().toISOString()
+    }, { onConflict: 'id' });
+    if (error) throw error;
+    setSyncStatus('synced');
+  } catch(e) {
+    console.error('saveToDB error:', e);
+    setSyncStatus('error');
+  }
+}
+
+// ── Data ────────────────────────────────────────────────────
+const RAW_LEADS =[{"id": "1698547901320556", "date": "2026-05-09", "nome": "Nivaldo Baldo.  Use Whatsapp Escrito", "email": "nivaldo.baldo@gmail.com", "telefone": "+5519981112020", "phone_wa": "5519981112020", "platform": "fb", "campanha": "[FORMS] [RMKT] [DEPOIMENTOS]", "adset": "MIX ENVOLVIMENTOS", "criativo": "COMPILADO", "investimento": "R$700+", "convidados": "120–200", "conhece": "Não conhece", "local": "Mairiporã", "gastro": "Principal encantamento", "score": 90}, {"id": "1230845232249629", "date": "2026-05-11", "nome": "Patricia Rocchetti", "email": "patyrocch@hotmail.com", "telefone": "+5519981758694", "phone_wa": "5519981758694", "platform": "ig", "campanha": "[CBO] [VALIDADOS]", "adset": "SP+INT 22-55 SEGUIDORES", "criativo": "Guto - Ilha gastronomica", "investimento": "R$700+", "convidados": "70–120", "conhece": "Aberto a conhecer", "local": "Interior/Litoral SP", "gastro": "Principal encantamento", "score": 88}, {"id": "2369257543595394", "date": "2026-05-11", "nome": "Stefani", "email": "stefannipmelo@gmail.com", "telefone": "+5511981219709", "phone_wa": "5511981219709", "platform": "ig", "campanha": "[FORMS] [RMKT] [DEPOIMENTOS]", "adset": "MIX ENVOLVIMENTOS", "criativo": "COMPILADO", "investimento": "R$400–700", "convidados": "70–120", "conhece": "Aberto a conhecer", "local": "Mairiporã", "gastro": "Principal encantamento", "score": 88}, {"id": "954576314242999", "date": "2026-05-19", "nome": "Veronica Daniela Mascheroni", "email": "verodaniargentina@gmail.com", "telefone": "+5511980343654", "phone_wa": "5511980343654", "platform": "ig", "campanha": "[FORMS] [RMKT] [DEPOIMENTOS]", "adset": "MIX ENVOLVIMENTOS", "criativo": "COMPILADO", "investimento": "R$400–700", "convidados": "120–200", "conhece": "Conhece e valoriza", "local": "Mairiporã", "gastro": "Pilar central", "score": 86}, {"id": "1497646082006338", "date": "2026-04-20", "nome": "Verônica Longuinho", "email": "longuinho.veronica@icloud.com", "telefone": "+5511964841304", "phone_wa": "5511964841304", "platform": "ig", "campanha": "[CBO] [VALIDADOS]", "adset": "SP+INT 22-55 SEGUIDORES", "criativo": "Guto - Biro Biro", "investimento": "R$400–700", "convidados": "70–120", "conhece": "Ouviu falar", "local": "Mairiporã", "gastro": "Principal encantamento", "score": 85}, {"id": "965813999563950", "date": "2026-04-23", "nome": "ÉRika Moraes", "email": "efmoraes09@hotmail.com", "telefone": "+5511974027416", "phone_wa": "5511974027416", "platform": "ig", "campanha": "[ENG] [FORM INSTATANEO] [INSTAGRAM] [SÃO PAULO E INTERIOR] [HOMENS E MULHERES] [+22] [SEGUIDORES] [Vídeo Salmão]", "adset": "SP+INT [+22] SEGUIDORES", "criativo": "Salmão Guto Dolma", "investimento": "R$400–700", "convidados": "70–120", "conhece": "Conhece e valoriza", "local": "Mairiporã", "gastro": "Pilar central", "score": 85}, {"id": "946993924991101", "date": "2026-05-05", "nome": "Marcelo Spacca", "email": "marcelo.spacca2016@gmail.com", "telefone": "11945424779", "phone_wa": "11945424779", "platform": "ig", "campanha": "[ENG] [FORM INSTATANEO] [INSTAGRAM] [SÃO PAULO E INTERIOR] [HOMENS E MULHERES] [+22] [SEGUIDORES] [Vídeo Salmão]", "adset": "SP+INT [+22] SEGUIDORES", "criativo": "Guto - Biro Biro", "investimento": "R$400–700", "convidados": "70–120", "conhece": "Conhece e valoriza", "local": "Mairiporã", "gastro": "Pilar central", "score": 85}, {"id": "1476804387501888", "date": "2026-04-22", "nome": "Gabriel Monteiro Dias", "email": "gabrielmd000@outlook.com", "telefone": "+5519998965045", "phone_wa": "5519998965045", "platform": "fb", "campanha": "[CBO] [VALIDADOS]", "adset": "INT 22-40 HM NOIVOS", "criativo": "Guto - Biro Biro", "investimento": "R$700+", "convidados": "+200", "conhece": "Ouviu falar", "local": "Interior/Litoral SP", "gastro": "Pilar central", "score": 83}, {"id": "1515860286879880", "date": "2026-04-24", "nome": "Bruno Cavalcante Andrade", "email": "bruno720.cavalcante@gmail.com", "telefone": "+5514910056048", "phone_wa": "5514910056048", "platform": "fb", "campanha": "[CBO] [VALIDADOS]", "adset": "INT 22-40 HM NOIVOS", "criativo": "Guto - Biro Biro", "investimento": "R$700+", "convidados": "+200", "conhece": "Não conhece", "local": "SP Capital", "gastro": "Principal encantamento", "score": 82}, {"id": "1334328172092429", "date": "2026-05-05", "nome": "Lana", "email": "denny_letzel@hotmail.com", "telefone": "+5511956374781", "phone_wa": "5511956374781", "platform": "ig", "campanha": "[ENG] [FORM INSTA] [INSTAGRAM] [SÃO PAULO E INTERIOR] [HOMENS E MULHERES] [+22] [SEGUIDORES] [É assim que eu faço churrasco no seu casamento - Melhor Vídeo] - 05/01", "adset": "SP+INT [+22] SEGUIDORES", "criativo": "Guto - Ilha gastronomica", "investimento": "R$300–400", "convidados": "70–120", "conhece": "Aberto a conhecer", "local": "Mairiporã", "gastro": "Principal encantamento", "score": 82}, {"id": "1468301484413196", "date": "2026-05-17", "nome": "Kaula Hussein Ali", "email": "kaula_hussein@hotmail.com", "telefone": "+5511975813323", "phone_wa": "5511975813323", "platform": "ig", "campanha": "[FORMS] [RMKT] [DEPOIMENTOS]", "adset": "MIX ENVOLVIMENTOS", "criativo": "COMPILADO", "investimento": "R$300–400", "convidados": "70–120", "conhece": "Aberto a conhecer", "local": "Mairiporã", "gastro": "Principal encantamento", "score": 82}, {"id": "980119677853386", "date": "2026-04-18", "nome": "Suryna Yan Myers", "email": "sucraca@yahoo.com", "telefone": "+558599665239", "phone_wa": "558599665239", "platform": "fb", "campanha": "[CBO] [VALIDADOS]", "adset": "SP+INT 22-55 SEGUIDORES", "criativo": "Guto - Ilha gastronomica", "investimento": "R$700+", "convidados": "+200", "conhece": "Não conhece", "local": "Interior/Litoral SP", "gastro": "Pilar central", "score": 80}, {"id": "1477742244130436", "date": "2026-05-02", "nome": "Diego Gonzalez", "email": "di_2328@hotmail.com", "telefone": "+5511959160101", "phone_wa": "5511959160101", "platform": "ig", "campanha": "[ENG] [FORM INSTATANEO] [INSTAGRAM] [SÃO PAULO E INTERIOR] [HOMENS E MULHERES] [+22] [SEGUIDORES] [Vídeo Salmão]", "adset": "SP+INT [+22] SEGUIDORES", "criativo": "Guto - Biro Biro", "investimento": "R$700+", "convidados": "120–200", "conhece": "Não conhece", "local": "SP Capital", "gastro": "Principal encantamento", "score": 80}, {"id": "26881387774857225", "date": "2026-05-19", "nome": "Naima Tavares", "email": "naimatavares74@gmail.com", "telefone": "+5511947137828", "phone_wa": "5511947137828", "platform": "ig", "campanha": "[CBO] [VALIDADOS]", "adset": "SP+INT 22-55 SEGUIDORES", "criativo": "Guto - Ilha gastronomica", "investimento": "R$300–400", "convidados": "120–200", "conhece": "Ouviu falar", "local": "Mairiporã", "gastro": "Principal encantamento", "score": 80}, {"id": "4349107368710282", "date": "2026-04-21", "nome": "Pedro Caovila", "email": "pedrogeraldini.w1@gmail.com", "telefone": "+5511994483673", "phone_wa": "5511994483673", "platform": "ig", "campanha": "[CBO] [VALIDADOS]", "adset": "SP+INT [SEM INTERESSE]", "criativo": "Guto - Biro Biro", "investimento": "R$300–400", "convidados": "70–120", "conhece": "Ouviu falar", "local": "Mairiporã", "gastro": "Principal encantamento", "score": 79}, {"id": "994206666369714", "date": "2026-04-28", "nome": "Paula Balthazar", "email": "paulacbalthazar@yahoo.com.br", "telefone": "+5511992977894", "phone_wa": "5511992977894", "platform": "ig", "campanha": "[CBO] [VALIDADOS]", "adset": "SP+INT 22-55 SEGUIDORES", "criativo": "Guto - Biro Biro", "investimento": "R$300–400", "convidados": "70–120", "conhece": "Ouviu falar", "local": "Mairiporã", "gastro": "Principal encantamento", "score": 79}, {"id": "843941765419665", "date": "2026-05-09", "nome": "Monica Menezes", "email": "prevencaocantareira@gmail.com", "telefone": "+5511913469922", "phone_wa": "5511913469922", "platform": "fb", "campanha": "[CBO] [VALIDADOS]", "adset": "SP+INT [SEM INTERESSE]", "criativo": "Guto - Biro Biro", "investimento": "R$300–400", "convidados": "70–120", "conhece": "Conhece e valoriza", "local": "Mairiporã", "gastro": "Pilar central", "score": 79}, {"id": "1758011432036188", "date": "2026-05-22", "nome": "Luiz Moraes", "email": "luizmoraesmg@outlook.com", "telefone": "11971619602", "phone_wa": "11971619602", "platform": "ig", "campanha": "[CBO] [TESTE]", "adset": "SP E INTERIOR SEM INTERESSE", "criativo": "É assim que o seu casamento acontece aqui.", "investimento": "R$300–400", "convidados": "70–120", "conhece": "Conhece e valoriza", "local": "Mairiporã", "gastro": "Pilar central", "score": 79}, {"id": "2049583609267585", "date": "2026-05-25", "nome": "Eloiza Nascimento", "email": "seranonimoq@gmail.com", "telefone": "+5511913567225", "phone_wa": "5511913567225", "platform": "ig", "campanha": "[CBO] [TESTE]", "adset": "SP E INTERIOR SEM INTERESSE", "criativo": "Um show de gastronomia!", "investimento": "R$300–400", "convidados": "70–120", "conhece": "Ouviu falar", "local": "Mairiporã", "gastro": "Principal encantamento", "score": 79}, {"id": "1311673014466291", "date": "2026-05-29", "nome": "Disleide", "email": "disleidecury@gmail.com", "telefone": "+5511986924172", "phone_wa": "5511986924172", "platform": "ig", "campanha": "[CBO] [TESTE] — 02 — SEM INTERESSE", "adset": "SP E INTERIOR SEM INTERESSE", "criativo": "É assim que o seu casamento acontece aqui.", "investimento": "R$300–400", "convidados": "+200", "conhece": "Não conhece", "local": "Mairiporã", "gastro": "Principal encantamento", "score": 79}, {"id": "1859581891406557", "date": "2026-04-21", "nome": "Jacqueline Lasdenas Ricco Oliveira", "email": "riccolasdenasgroup@gmail.com", "telefone": "+551150489035", "phone_wa": "551150489035", "platform": "ig", "campanha": "[CBO] [VALIDADOS]", "adset": "SP+INT [SEM INTERESSE]", "criativo": "Guto - Biro Biro", "investimento": "R$700+", "convidados": "120–200", "conhece": "Não conhece", "local": "Interior/Litoral SP", "gastro": "Pilar central", "score": 78}, {"id": "1126155699712516", "date": "2026-05-12", "nome": "Lidi Reis", "email": "lidi2023reis@gmail.com", "telefone": "+5511959126641", "phone_wa": "5511959126641", "platform": "ig", "campanha": "[CBO] [VALIDADOS]", "adset": "SP+INT 22-55 SEGUIDORES", "criativo": "Criativo Karen - Churrasco é sofisticado", "investimento": "R$300–400", "convidados": "120–200", "conhece": "Aberto a conhecer", "local": "Mairiporã", "gastro": "Pilar central", "score": 78}, {"id": "801548862889052", "date": "2026-05-29", "nome": "Hiolanda Ayala", "email": "hiolandamaria284@gmail.com", "telefone": "+5519992922216", "phone_wa": "5519992922216", "platform": "ig", "campanha": "[CBO] [TESTE]", "adset": "SP E INTERIOR SEM INTERESSE", "criativo": "Um show de gastronomia!", "investimento": "R$400–700", "convidados": "70–120", "conhece": "Ouviu falar", "local": "Interior/Litoral SP", "gastro": "Principal encantamento", "score": 78}, {"id": "1495366415307893", "date": "2026-04-21", "nome": "Ademir Silva", "email": "ademirsj12@hotmail.com", "telefone": "+5511932514211", "phone_wa": "5511932514211", "platform": "ig", "campanha": "[ENG] [FORM INSTA] [INSTAGRAM] [SÃO PAULO E INTERIOR] [HOMENS E MULHERES] [+22] [SEGUIDORES] [É assim que eu faço churrasco no seu casamento - Melhor Vídeo] - 05/01", "adset": "SP+INT [+22] SEGUIDORES", "criativo": "Guto - Ilha gastronomica", "investimento": "R$300–400", "convidados": "120–200", "conhece": "Não conhece", "local": "Mairiporã", "gastro": "Principal encantamento", "score": 77}, {"id": "2033126184274952", "date": "2026-04-28", "nome": "Silvana Serafim Dos Santos", "email": "serafimsilvana13@gmail.com", "telefone": "+5511969272681", "phone_wa": "5511969272681", "platform": "fb", "campanha": "[CBO] [VALIDADOS]", "adset": "SP+INT [SEM INTERESSE]", "criativo": "Guto - Ilha gastronomica", "investimento": "R$300–400", "convidados": "120–200", "conhece": "Não conhece", "local": "Mairiporã", "gastro": "Principal encantamento", "score": 77}, {"id": "2176757886492452", "date": "2026-05-18", "nome": "Wagner Candido", "email": "wagner-candido@hotmail.com", "telefone": "+5511941946212", "phone_wa": "5511941946212", "platform": "ig", "campanha": "[FORMS] [RMKT] [DEPOIMENTOS]", "adset": "MIX ENVOLVIMENTOS", "criativo": "SHOW DE GASTRONOMIA", "investimento": "R$300–400", "convidados": "120–200", "conhece": "Não conhece", "local": "Mairiporã", "gastro": "Principal encantamento", "score": 77}, {"id": "1569413257945502", "date": "2026-05-25", "nome": "Gabrielle", "email": "gabrielleribeiro.gestao@gmail.com", "telefone": "+5511942886191", "phone_wa": "5511942886191", "platform": "ig", "campanha": "[CBO] [TESTE]", "adset": "SP E INTERIOR SEM INTERESSE", "criativo": "Um show de gastronomia!", "investimento": "R$300–400", "convidados": "70–120", "conhece": "Conhece e valoriza", "local": "Interior/Litoral SP", "gastro": "Principal encantamento", "score": 77}, {"id": "2327369507751903", "date": "2026-06-01", "nome": "Amanda Zati", "email": "amandazati@gmail.com", "telefone": "+5511997033413", "phone_wa": "5511997033413", "platform": "ig", "campanha": "[CBO] [TESTE] — 02 — SEM INTERESSE", "adset": "SP E INTERIOR SEM INTERESSE", "criativo": "É assim que o seu casamento acontece aqui.", "investimento": "R$300–400", "convidados": "70–120", "conhece": "Conhece e valoriza", "local": "Interior/Litoral SP", "gastro": "Principal encantamento", "score": 77}, {"id": "1448393003150183", "date": "2026-04-18", "nome": "Jhonatan Xavier", "email": "jhow_kobe@hotmail.com", "telefone": "+5511952807709", "phone_wa": "5511952807709", "platform": "ig", "campanha": "[CBO] [VALIDADOS]", "adset": "SP+INT 22-55 SEGUIDORES", "criativo": "Guto - Ilha gastronomica", "investimento": "R$300–400", "convidados": "70–120", "conhece": "Não conhece", "local": "Mairiporã", "gastro": "Principal encantamento", "score": 76}, {"id": "1295018426028719", "date": "2026-04-25", "nome": "Priscila Karp", "email": "priscilagalhanone@gmail.com", "telefone": "+551198025028", "phone_wa": "551198025028", "platform": "ig", "campanha": "[CBO] [VALIDADOS]", "adset": "SP+INT [SEM INTERESSE]", "criativo": "Guto - Ilha gastronomica", "investimento": "R$300–400", "convidados": "70–120", "conhece": "Não conhece", "local": "Mairiporã", "gastro": "Principal encantamento", "score": 76}, {"id": "1749034543169120", "date": "2026-04-20", "nome": "Patricia Bonato", "email": "patriciaabonato47@gmail.com", "telefone": "+5514996260224", "phone_wa": "5514996260224", "platform": "ig", "campanha": "[ENG] [FORM INSTATANEO] [INSTAGRAM] [INTERIOR] [HOMENS E MULHERES] [22-40] [NOIVOS] [Salmão]", "adset": "INT 22-40 HM NOIVOS", "criativo": "Guto - Nos bastidores de cada casamento, existe um propósito: surpreender.", "investimento": "R$400–700", "convidados": "70–120", "conhece": "Não conhece", "local": "Interior/Litoral SP", "gastro": "Principal encantamento", "score": 75}, {"id": "792640773701061", "date": "2026-04-24", "nome": "Jaqueline Esposito Alves", "email": "jaqueline.esposito@hotmail.com", "telefone": "+5511972487848", "phone_wa": "5511972487848", "platform": "ig", "campanha": "[CBO] [VALIDADOS]", "adset": "SP+INT 22-55 SEGUIDORES", "criativo": "Guto - Ilha gastronomica", "investimento": "R$400–700", "convidados": "70–120", "conhece": "Ouviu falar", "local": "SP Capital", "gastro": "Principal encantamento", "score": 75}, {"id": "1791266778949160", "date": "2026-05-22", "nome": "Arthur", "email": "arthur041297@gmail.com", "telefone": "+5511984798149", "phone_wa": "5511984798149", "platform": "ig", "campanha": "[CBO] [TESTE]", "adset": "SP E INTERIOR SEM INTERESSE", "criativo": "Um show de gastronomia!", "investimento": "R$300–400", "convidados": "70–120", "conhece": "Aberto a conhecer", "local": "Interior/Litoral SP", "gastro": "Principal encantamento", "score": 75}, {"id": "1252675486942003", "date": "2026-05-24", "nome": "Segurosbitencourt", "email": "segurosbitencourt@segurosbitencourt.com.br", "telefone": "+5511983740717", "phone_wa": "5511983740717", "platform": "ig", "campanha": "[CBO] [TESTE] — 02 — SEM INTERESSE", "adset": "SP E INTERIOR SEM INTERESSE", "criativo": "É assim que o seu casamento acontece aqui.", "investimento": "R$300–400", "convidados": "120–200", "conhece": "Ouviu falar", "local": "Mairiporã", "gastro": "Pilar central", "score": 75}, {"id": "1706544787383534", "date": "2026-04-22", "nome": "Gabriela Santana", "email": "gabrielasantannasilvaa@gmail.com", "telefone": "+5511967854752", "phone_wa": "5511967854752", "platform": "ig", "campanha": "[ENG] [FORM INSTA] [INSTAGRAM] [SÃO PAULO E INTERIOR] [HOMENS E MULHERES] [+22] [SEGUIDORES] [É assim que eu faço churrasco no seu casamento - Melhor Vídeo] - 05/01", "adset": "SP+INT [+22] SEGUIDORES", "criativo": "Guto - Ilha gastronomica", "investimento": "R$300–400", "convidados": "70–120", "conhece": "Ouviu falar", "local": "Mairiporã", "gastro": "Pilar central", "score": 74}, {"id": "944054971782808", "date": "2026-05-20", "nome": "Amanda Moreno", "email": "amandalef25@gmail.com", "telefone": "+5511947842708", "phone_wa": "5511947842708", "platform": "ig", "campanha": "[CBO] [VALIDADOS]", "adset": "SP+INT 22-55 SEGUIDORES", "criativo": "Criativo Karen - Churrasco é sofisticado", "investimento": "R$300–400", "convidados": "70–120", "conhece": "Ouviu falar", "local": "Mairiporã", "gastro": "Pilar central", "score": 74}, {"id": "1494690559116954", "date": "2026-04-15", "nome": "Andre Garcia", "email": "andregadelha6@gmail.com", "telefone": "+5521986215427", "phone_wa": "5521986215427", "platform": "fb", "campanha": "[CBO] [VALIDADOS]", "adset": "SP+INT [SEM INTERESSE]", "criativo": "Guto - Ilha gastronomica", "investimento": "R$700+", "convidados": "+200", "conhece": "Aberto a conhecer", "local": "Mairiporã", "gastro": "Secundária", "score": 73}, {"id": "1687114898960177", "date": "2026-04-23", "nome": "Camila Silva", "email": "camilagalves.silva@icloud.com", "telefone": "+5511978319000", "phone_wa": "5511978319000", "platform": "fb", "campanha": "[CBO] [VALIDADOS]", "adset": "SP+INT [SEM INTERESSE]", "criativo": "Guto - Ilha gastronomica", "investimento": "R$300–400", "convidados": "120–200", "conhece": "Aberto a conhecer", "local": "SP Capital", "gastro": "Principal encantamento", "score": 73}, {"id": "3266154713566796", "date": "2026-05-03", "nome": "Carla Mecca", "email": "carla_brumecca@hotmail.com", "telefone": "+5511959765454", "phone_wa": "5511959765454", "platform": "ig", "campanha": "[ENG] [FORM INSTATANEO] [INSTAGRAM] [SÃO PAULO E INTERIOR] [HOMENS E MULHERES] [+22] [SEGUIDORES] [Vídeo Salmão]", "adset": "SP+INT [+22] SEGUIDORES", "criativo": "Salmão Guto Dolma", "investimento": "R$400–700", "convidados": "70–120", "conhece": "Ouviu falar", "local": "Interior/Litoral SP", "gastro": "Pilar central", "score": 73}, {"id": "1294927926083274", "date": "2026-05-08", "nome": "Naty Camarotto", "email": "natalia.camarotto@gmail.com", "telefone": "+5511940188756", "phone_wa": "5511940188756", "platform": "ig", "campanha": "[ENG] [FORM INSTATANEO] [INSTAGRAM] [SÃO PAULO E INTERIOR] [HOMENS E MULHERES] [+22] [SEGUIDORES] [Vídeo Salmão]", "adset": "SP+INT [+22] SEGUIDORES", "criativo": "Guto - Biro Biro", "investimento": "R$300–400", "convidados": "120–200", "conhece": "Conhece e valoriza", "local": "Interior/Litoral SP", "gastro": "Pilar central", "score": 73}, {"id": "2070689840544094", "date": "2026-05-24", "nome": "Sheyla Araujo", "email": "araujosheyla57@gmail.com", "telefone": "+5516982513819", "phone_wa": "5516982513819", "platform": "ig", "campanha": "[CBO] [TESTE] — 03", "adset": "INT 22-40 HM NOIVOS", "criativo": "Um show de gastronomia!", "investimento": "R$300–400", "convidados": "120–200", "conhece": "Ouviu falar", "local": "Interior/Litoral SP", "gastro": "Principal encantamento", "score": 73}, {"id": "1255671636741486", "date": "2026-04-14", "nome": "Pedro Almeida", "email": "pedroalmeida077@gmail.com", "telefone": "+5511976165714", "phone_wa": "5511976165714", "platform": "ig", "campanha": "[CBO] [VALIDADOS]", "adset": "SP+INT [SEM INTERESSE]", "criativo": "Guto - Biro Biro", "investimento": "R$300–400", "convidados": "70–120", "conhece": "Ouviu falar", "local": "Interior/Litoral SP", "gastro": "Principal encantamento", "score": 72}, {"id": "2980390555495434", "date": "2026-04-17", "nome": "Clicia Maria", "email": "clicia.cruz@hotmail.com", "telefone": "+5511954811398", "phone_wa": "5511954811398", "platform": "fb", "campanha": "[ENG] [FORM INSTATANEO] [INSTAGRAM] [SÃO PAULO E INTERIOR] [HOMENS E MULHERES] [+22] [SEGUIDORES] [Vídeo Salmão]", "adset": "SP+INT [+22] SEGUIDORES", "criativo": "Salmão Guto Dolma", "investimento": "R$300–400", "convidados": "120–200", "conhece": "Não conhece", "local": "Mairiporã", "gastro": "Pilar central", "score": 72}, {"id": "1444263366887290", "date": "2026-04-20", "nome": "Maiara Betti", "email": "maiarabetti.mb@gmail.com", "telefone": "19989645062", "phone_wa": "19989645062", "platform": "ig", "campanha": "[CBO] [VALIDADOS]", "adset": "INT 22-40 HM NOIVOS", "criativo": "Guto - Biro Biro", "investimento": "R$300–400", "convidados": "70–120", "conhece": "Ouviu falar", "local": "Interior/Litoral SP", "gastro": "Principal encantamento", "score": 72}, {"id": "962277543401751", "date": "2026-04-20", "nome": "Isadora Fiorentino", "email": "fiorentinobatista500@gmail.com", "telefone": "+5517992669151", "phone_wa": "5517992669151", "platform": "ig", "campanha": "[CBO] [VALIDADOS]", "adset": "INT 22-40 HM NOIVOS", "criativo": "Guto - Biro Biro", "investimento": "R$300–400", "convidados": "70–120", "conhece": "Ouviu falar", "local": "Interior/Litoral SP", "gastro": "Principal encantamento", "score": 72}, {"id": "1437101871017281", "date": "2026-04-21", "nome": "Priscilla Soares", "email": "grafologiasp@gmail.com", "telefone": "+5511993231864", "phone_wa": "5511993231864", "platform": "ig", "campanha": "[CBO] [VALIDADOS]", "adset": "SP+INT 22-55 SEGUIDORES", "criativo": "Guto - Biro Biro", "investimento": "R$400–700", "convidados": "70–120", "conhece": "Não conhece", "local": "SP Capital", "gastro": "Principal encantamento", "score": 72}, {"id": "1333871332138836", "date": "2026-04-22", "nome": "João Vitor Avelino Da Silva", "email": "joaoavelino50@gmail.com", "telefone": "+5511987419526", "phone_wa": "5511987419526", "platform": "fb", "campanha": "[CBO] [VALIDADOS]", "adset": "SP+INT 22-55 SEGUIDORES", "criativo": "Guto - Biro Biro", "investimento": "R$400–700", "convidados": "70–120", "conhece": "Não conhece", "local": "SP Capital", "gastro": "Principal encantamento", "score": 72}, {"id": "1348726100480569", "date": "2026-04-24", "nome": "Becca", "email": "tamiozzobecca@gmail.com", "telefone": "+5524981226370", "phone_wa": "5524981226370", "platform": "ig", "campanha": "[ENG] [FORM INSTA] [INSTAGRAM] [SÃO PAULO E INTERIOR] [HOMENS E MULHERES] [+22] [SEGUIDORES] [É assim que eu faço churrasco no seu casamento - Melhor Vídeo] - 05/01", "adset": "SP+INT [+22] SEGUIDORES", "criativo": "Guto - Ilha gastronomica", "investimento": "R$300–400", "convidados": "70–120", "conhece": "Ouviu falar", "local": "Interior/Litoral SP", "gastro": "Principal encantamento", "score": 72}, {"id": "1706645763695055", "date": "2026-04-24", "nome": "Sofia B. Vasconcellos", "email": "sofiabalerini@gmail.com", "telefone": "+5512997712125", "phone_wa": "5512997712125", "platform": "ig", "campanha": "[ENG] [FORM INSTATANEO] [INSTAGRAM] [SÃO PAULO E INTERIOR] [HOMENS E MULHERES] [+22] [SEGUIDORES] [Vídeo Salmão]", "adset": "SP+INT [+22] SEGUIDORES", "criativo": "Salmão Guto Dolma", "investimento": "R$300–400", "convidados": "70–120", "conhece": "Ouviu falar", "local": "Interior/Litoral SP", "gastro": "Principal encantamento", "score": 72}, {"id": "1715036466597679", "date": "2026-04-24", "nome": "Gih", "email": "gigijusto@hotmail.com", "telefone": "+5515988323711", "phone_wa": "5515988323711", "platform": "ig", "campanha": "[CBO] [VALIDADOS]", "adset": "SP+INT 22-55 SEGUIDORES", "criativo": "Guto - Ilha gastronomica", "investimento": "R$300–400", "convidados": "70–120", "conhece": "Ouviu falar", "local": "Interior/Litoral SP", "gastro": "Principal encantamento", "score": 72}, {"id": "1311641891030173", "date": "2026-05-11", "nome": "Emily Domingues", "email": "alexpexinho@hotmail.com", "telefone": "+5515998558348", "phone_wa": "5515998558348", "platform": "ig", "campanha": "[FORMS] [RMKT] [DEPOIMENTOS]", "adset": "MIX ENVOLVIMENTOS", "criativo": "COMPILADO", "investimento": "R$300–400", "convidados": "70–120", "conhece": "Conhece e valoriza", "local": "Interior/Litoral SP", "gastro": "Pilar central", "score": 72}, {"id": "1743326377075098", "date": "2026-05-14", "nome": "Camilla Matta Oliveira", "email": "camidamatta@yahoo.com.br", "telefone": "+5515976002117", "phone_wa": "5515976002117", "platform": "ig", "campanha": "[FORMS] [RMKT] [DEPOIMENTOS]", "adset": "MIX ENVOLVIMENTOS", "criativo": "COMPILADO", "investimento": "R$300–400", "convidados": "70–120", "conhece": "Ouviu falar", "local": "Interior/Litoral SP", "gastro": "Principal encantamento", "score": 72}, {"id": "1275366808040928", "date": "2026-05-20", "nome": "Elson Libano", "email": "elsonlibano@hotmail.com", "telefone": "+5511953467367", "phone_wa": "5511953467367", "platform": "ig", "campanha": "[FORMS] [RMKT] [DEPOIMENTOS]", "adset": "MIX ENVOLVIMENTOS", "criativo": "COMPILADO", "investimento": "R$300–400", "convidados": "+200", "conhece": "Ouviu falar", "local": "SP Capital", "gastro": "Principal encantamento", "score": 72}, {"id": "1481224906632272", "date": "2026-05-22", "nome": "Cristiane Oliveira", "email": "Cristiane.pereira@edenred.com", "telefone": "+5511973265229", "phone_wa": "5511973265229", "platform": "ig", "campanha": "[CBO] [TESTE]", "adset": "SP E INTERIOR SEM INTERESSE", "criativo": "É assim que o seu casamento acontece aqui.", "investimento": "R$300–400", "convidados": "70–120", "conhece": "Ouviu falar", "local": "Interior/Litoral SP", "gastro": "Principal encantamento", "score": 72}, {"id": "2260691581336255", "date": "2026-05-23", "nome": "Kathleen Monique", "email": "kathmonique@hotmail.com", "telefone": "11958459134", "phone_wa": "11958459134", "platform": "ig", "campanha": "[CBO] [TESTE] — 04", "adset": "INT 22-40 HM NOIVOS", "criativo": "Muito além do churrasco, entregamos uma experiência gastronômica pensada para conectar sabor, apresentação e emoção.", "investimento": "R$300–400", "convidados": "70–120", "conhece": "Ouviu falar", "local": "Interior/Litoral SP", "gastro": "Principal encantamento", "score": 72}, {"id": "3062746887251720", "date": "2026-05-24", "nome": "Jeanete Sabatine", "email": "jeanete.bizo@gmail.com", "telefone": "+5511991794424", "phone_wa": "5511991794424", "platform": "ig", "campanha": "[CBO] [TESTE]", "adset": "SP E INTERIOR SEM INTERESSE", "criativo": "Um show de gastronomia!", "investimento": "R$300–400", "convidados": "70–120", "conhece": "Conhece e valoriza", "local": "Interior/Litoral SP", "gastro": "Pilar central", "score": 72}, {"id": "4253404611636475", "date": "2026-05-24", "nome": "Sandra Regina Santos Bitencourt", "email": "santosbitencourt9@yahoo.com.br", "telefone": "+5511995480137", "phone_wa": "5511995480137", "platform": "fb", "campanha": "[CBO] [TESTE]", "adset": "SP E INTERIOR SEM INTERESSE", "criativo": "Um show de gastronomia!", "investimento": "R$300–400", "convidados": "70–120", "conhece": "Ouviu falar", "local": "Interior/Litoral SP", "gastro": "Principal encantamento", "score": 72}, {"id": "2160393121469705", "date": "2026-05-31", "nome": "Milena Rodrigues Martins Antunes De Castro", "email": "milamartins28@hotmail.com", "telefone": "+5513991941123", "phone_wa": "5513991941123", "platform": "ig", "campanha": "[CBO] [TESTE]", "adset": "SP E INTERIOR SEM INTERESSE", "criativo": "Um show de gastronomia!", "investimento": "R$300–400", "convidados": "70–120", "conhece": "Ouviu falar", "local": "Interior/Litoral SP", "gastro": "Principal encantamento", "score": 72}, {"id": "1477983166707501", "date": "2026-05-31", "nome": "Marcela Frigeri", "email": "marcelafrigeri@outlook.com", "telefone": "+5511953792393", "phone_wa": "5511953792393", "platform": "ig", "campanha": "[CBO] [TESTE]", "adset": "SP E INTERIOR SEM INTERESSE", "criativo": "Um show de gastronomia!", "investimento": "R$300–400", "convidados": "120–200", "conhece": "Não conhece", "local": "Mairiporã", "gastro": "Pilar central", "score": 72}, {"id": "996096382812358", "date": "2026-06-01", "nome": "Marina Victório", "email": "marina.vic@hotmail.com", "telefone": "+5519988751630", "phone_wa": "5519988751630", "platform": "ig", "campanha": "[CBO] [TESTE] — 02", "adset": "INT 22-40 HM NOIVOS", "criativo": "É assim que o seu casamento acontece aqui.", "investimento": "R$300–400", "convidados": "70–120", "conhece": "Ouviu falar", "local": "Interior/Litoral SP", "gastro": "Principal encantamento", "score": 72}, {"id": "1464085848749855", "date": "2026-04-14", "nome": "Kelly Reis", "email": "kellyoliveirareis@hotmail.com", "telefone": "+5511985548413", "phone_wa": "5511985548413", "platform": "ig", "campanha": "[CBO] [VALIDADOS]", "adset": "SP+INT [SEM INTERESSE]", "criativo": "Guto - Biro Biro", "investimento": "R$300–400", "convidados": "70–120", "conhece": "Não conhece", "local": "Mairiporã", "gastro": "Pilar central", "score": 71}, {"id": "1629208771534380", "date": "2026-04-18", "nome": "Luciana", "email": "ferreira.lu1@outlook.com", "telefone": "+5511992328304", "phone_wa": "5511992328304", "platform": "ig", "campanha": "[CBO] [VALIDADOS]", "adset": "SP+INT 22-55 SEGUIDORES", "criativo": "Guto - Ilha gastronomica", "investimento": "R$300–400", "convidados": "70–120", "conhece": "Não conhece", "local": "Mairiporã", "gastro": "Pilar central", "score": 71}, {"id": "3496697327149046", "date": "2026-04-19", "nome": "Andrea Dea", "email": "deamiloni@hotmail.com", "telefone": "+5511973576721", "phone_wa": "5511973576721", "platform": "ig", "campanha": "[CBO] [VALIDADOS]", "adset": "SP+INT 22-55 SEGUIDORES", "criativo": "Guto - Ilha gastronomica", "investimento": "R$300–400", "convidados": "70–120", "conhece": "Não conhece", "local": "Mairiporã", "gastro": "Pilar central", "score": 71}, {"id": "1599539791162808", "date": "2026-04-20", "nome": "Daniel", "email": "danielfernandon@gmail.com", "telefone": "+5511954519046", "phone_wa": "5511954519046", "platform": "ig", "campanha": "[ENG] [FORM INSTATANEO] [INSTAGRAM] [SÃO PAULO E INTERIOR] [HOMENS E MULHERES] [+22] [SEGUIDORES] [Vídeo Salmão]", "adset": "SP+INT [+22] SEGUIDORES", "criativo": "Salmão Guto Dolma", "investimento": "R$300–400", "convidados": "70–120", "conhece": "Não conhece", "local": "Mairiporã", "gastro": "Pilar central", "score": 71}, {"id": "1734328557738400", "date": "2026-04-23", "nome": "Viviane Aquino", "email": "vivi.aquino@icloud.com", "telefone": "+5511964788725", "phone_wa": "5511964788725", "platform": "ig", "campanha": "[CBO] [VALIDADOS]", "adset": "SP+INT 22-55 SEGUIDORES", "criativo": "Guto - Ilha gastronomica", "investimento": "R$300–400", "convidados": "70–120", "conhece": "Não conhece", "local": "Mairiporã", "gastro": "Pilar central", "score": 71}, {"id": "26822297150760681", "date": "2026-05-08", "nome": "Yvelise Vicentini", "email": "yvelisetv@gmail.com", "telefone": "+5511985797065", "phone_wa": "5511985797065", "platform": "ig", "campanha": "[CBO] [VALIDADOS]", "adset": "SP+INT [SEM INTERESSE]", "criativo": "Guto - Ilha gastronomica", "investimento": "R$300–400", "convidados": "70–120", "conhece": "Não conhece", "local": "Mairiporã", "gastro": "Pilar central", "score": 71}, {"id": "2074850370112132", "date": "2026-05-11", "nome": "Simone Dias", "email": "sidsi2@hotmail.com", "telefone": "+5511999866350", "phone_wa": "5511999866350", "platform": "ig", "campanha": "[CBO] [VALIDADOS]", "adset": "SP+INT 22-55 SEGUIDORES", "criativo": "Guto - Ilha gastronomica", "investimento": "R$300–400", "convidados": "70–120", "conhece": "Não conhece", "local": "Mairiporã", "gastro": "Pilar central", "score": 71}, {"id": "35883504867930068", "date": "2026-05-12", "nome": "Mariana Fernanda", "email": "marianna-fernanda@hotmail.com", "telefone": "+5511943531805", "phone_wa": "5511943531805", "platform": "ig", "campanha": "[CBO] [VALIDADOS]", "adset": "SP+INT 22-55 SEGUIDORES", "criativo": "Guto - Ilha gastronomica", "investimento": "R$300–400", "convidados": "70–120", "conhece": "Não conhece", "local": "Mairiporã", "gastro": "Pilar central", "score": 71}, {"id": "964627426482294", "date": "2026-05-18", "nome": "Isis Simonetti", "email": "isisbortolaso@gmail.com", "telefone": "+5515998430358", "phone_wa": "5515998430358", "platform": "ig", "campanha": "[CBO] [VALIDADOS]", "adset": "SP+INT 22-55 SEGUIDORES", "criativo": "Guto - Ilha gastronomica", "investimento": "R$300–400", "convidados": "70–120", "conhece": "Não conhece", "local": "Mairiporã", "gastro": "Pilar central", "score": 71}, {"id": "858201660659069", "date": "2026-05-22", "nome": "Nicoly Terra", "email": "nicolyterra03@gmail.com", "telefone": "+5511989071629", "phone_wa": "5511989071629", "platform": "ig", "campanha": "[CBO] [TESTE]", "adset": "SP E INTERIOR SEM INTERESSE", "criativo": "É assim que o seu casamento acontece aqui.", "investimento": "R$300–400", "convidados": "70–120", "conhece": "Não conhece", "local": "Mairiporã", "gastro": "Pilar central", "score": 71}, {"id": "1270855941482098", "date": "2026-05-24", "nome": "Ruth Vieira", "email": "rutinhavieira1981@gmail.com", "telefone": "+5515988102722", "phone_wa": "5515988102722", "platform": "ig", "campanha": "[CBO] [TESTE]", "adset": "SP E INTERIOR SEM INTERESSE", "criativo": "Um show de gastronomia!", "investimento": "R$300–400", "convidados": "120–200", "conhece": "Aberto a conhecer", "local": "Interior/Litoral SP", "gastro": "Pilar central", "score": 71}, {"id": "2161093998069405", "date": "2026-05-30", "nome": "Ágatha Leme", "email": "agathaleme07@gmail.com", "telefone": "+5515996554730", "phone_wa": "5515996554730", "platform": "ig", "campanha": "[CBO] [TESTE] — 04", "adset": "INT 22-40 HM NOIVOS", "criativo": "Muito além do churrasco, entregamos uma experiência gastronômica pensada para conectar sabor, apresentação e emoção.", "investimento": "R$300–400", "convidados": "120–200", "conhece": "Aberto a conhecer", "local": "Interior/Litoral SP", "gastro": "Pilar central", "score": 71}, {"id": "1624486845484457", "date": "2026-04-15", "nome": "Carlos Silvestre", "email": "c.silvestre.brito@gmaiil.com", "telefone": "+5511948353565", "phone_wa": "5511948353565", "platform": "ig", "campanha": "[CBO] [VALIDADOS]", "adset": "SP+INT [SEM INTERESSE]", "criativo": "Guto - Biro Biro", "investimento": "R$300–400", "convidados": "120–200", "conhece": "Não conhece", "local": "Interior/Litoral SP", "gastro": "Principal encantamento", "score": 70}, {"id": "4353411401601758", "date": "2026-04-20", "nome": "Laíza Cardoso", "email": "laizasan00tos@gmail.com", "telefone": "11993474598", "phone_wa": "11993474598", "platform": "ig", "campanha": "[ENG] [FORM INSTATANEO] [INSTAGRAM] [INTERIOR] [HOMENS E MULHERES] [22-40] [NOIVOS] [Salmão]", "adset": "INT 22-40 HM NOIVOS", "criativo": "Guto - Nos bastidores de cada casamento, existe um propósito: surpreender.", "investimento": "R$400–700", "convidados": "70–120", "conhece": "Não conhece", "local": "Interior/Litoral SP", "gastro": "Pilar central", "score": 70}, {"id": "958985750075530", "date": "2026-04-22", "nome": "Bruno Alberto Brandão", "email": "bruno.brandao@steelore.com.br", "telefone": "+5519981288938", "phone_wa": "5519981288938", "platform": "ig", "campanha": "[CBO] [VALIDADOS]", "adset": "INT 22-40 HM NOIVOS", "criativo": "Guto - Biro Biro", "investimento": "R$300–400", "convidados": "70–120", "conhece": "Aberto a conhecer", "local": "Interior/Litoral SP", "gastro": "Pilar central", "score": 70}, {"id": "2007537156638586", "date": "2026-04-23", "nome": "Ana Julia", "email": "anajulia_araujo.2015@hotmail.com", "telefone": "+5515998017114", "phone_wa": "5515998017114", "platform": "ig", "campanha": "[CBO] [VALIDADOS]", "adset": "SP+INT [SEM INTERESSE]", "criativo": "Guto - Ilha gastronomica", "investimento": "R$300–400", "convidados": "70–120", "conhece": "Aberto a conhecer", "local": "Interior/Litoral SP", "gastro": "Pilar central", "score": 70}, {"id": "3633966026756545", "date": "2026-05-18", "nome": "Maria Fernanda", "email": "maria.fernandaprusso@gmail.com", "telefone": "+5511950204598", "phone_wa": "5511950204598", "platform": "ig", "campanha": "[FORMS] [RMKT] [DEPOIMENTOS]", "adset": "MIX ENVOLVIMENTOS", "criativo": "COMPILADO", "investimento": "R$300–400", "convidados": "+200", "conhece": "Ouviu falar", "local": "Interior/Litoral SP", "gastro": "Pilar central", "score": 70}, {"id": "1505257364565139", "date": "2026-05-19", "nome": "Giulia Campos Biazioli", "email": "giuliacamposbiazioli@outlook.com", "telefone": "+5511932998747", "phone_wa": "5511932998747", "platform": "ig", "campanha": "[CBO] [VALIDADOS]", "adset": "SP+INT 22-55 SEGUIDORES", "criativo": "Guto - Biro Biro", "investimento": "R$300–400", "convidados": "120–200", "conhece": "Não conhece", "local": "Interior/Litoral SP", "gastro": "Principal encantamento", "score": 70}, {"id": "1511681243891070", "date": "2026-05-24", "nome": "Denise Peres Magalhães", "email": "dee.peres@hotmail.com", "telefone": "+5511993152184", "phone_wa": "5511993152184", "platform": "ig", "campanha": "[CBO] [TESTE] — 03", "adset": "INT 22-40 HM NOIVOS", "criativo": "Um show de gastronomia!", "investimento": "R$300–400", "convidados": "120–200", "conhece": "Não conhece", "local": "Interior/Litoral SP", "gastro": "Principal encantamento", "score": 70}, {"id": "990129407046572", "date": "2026-05-25", "nome": "Brenda Maia", "email": "brendamaia.mb9@gmail.com", "telefone": "+5511954866558", "phone_wa": "5511954866558", "platform": "ig", "campanha": "[CBO] [TESTE]", "adset": "SP E INTERIOR SEM INTERESSE", "criativo": "Um show de gastronomia!", "investimento": "R$300–400", "convidados": "120–200", "conhece": "Não conhece", "local": "Interior/Litoral SP", "gastro": "Principal encantamento", "score": 70}, {"id": "967806862718271", "date": "2026-05-30", "nome": "Bruna Lima", "email": "brunaly30@gmail.com", "telefone": "+5511911781272", "phone_wa": "5511911781272", "platform": "ig", "campanha": "[CBO] [TESTE]", "adset": "SP E INTERIOR SEM INTERESSE", "criativo": "Um show de gastronomia!", "investimento": "R$400–700", "convidados": "70–120", "conhece": "Ouviu falar", "local": "SP Capital", "gastro": "Pilar central", "score": 70}, {"id": "1704706310670063", "date": "2026-05-31", "nome": "Gabriely Oliveira", "email": "gabrielyoliveira.contato@gmail.com", "telefone": "+5519982779702", "phone_wa": "5519982779702", "platform": "ig", "campanha": "[CBO] [TESTE] — 03", "adset": "INT 22-40 HM NOIVOS", "criativo": "Um show de gastronomia!", "investimento": "R$300–400", "convidados": "120–200", "conhece": "Não conhece", "local": "Interior/Litoral SP", "gastro": "Principal encantamento", "score": 70}, {"id": "1462180245447468", "date": "2026-04-14", "nome": "Isabela Bispo", "email": "Isabelabispomarketing@gmail.com", "telefone": "+5511942112807", "phone_wa": "5511942112807", "platform": "ig", "campanha": "[CBO] [VALIDADOS]", "adset": "SP+INT [SEM INTERESSE]", "criativo": "Guto - Biro Biro", "investimento": "R$300–400", "convidados": "70–120", "conhece": "Não conhece", "local": "Interior/Litoral SP", "gastro": "Principal encantamento", "score": 69}, {"id": "1273116707690052", "date": "2026-04-15", "nome": "Danilo Camacho", "email": "marcoscamacho637@gmail.com", "telefone": "+5517997878118", "phone_wa": "5517997878118", "platform": "ig", "campanha": "[CBO] [VALIDADOS]", "adset": "INT 22-40 HM NOIVOS", "criativo": "Guto - Biro Biro", "investimento": "R$300–400", "convidados": "70–120", "conhece": "Não conhece", "local": "Interior/Litoral SP", "gastro": "Principal encantamento", "score": 69}, {"id": "26659176437074943", "date": "2026-04-16", "nome": "Vilma Pinto", "email": "vilmababy@gmail.com", "telefone": "+5513974091786", "phone_wa": "5513974091786", "platform": "ig", "campanha": "[CBO] [VALIDADOS]", "adset": "INT 22-40 HM NOIVOS", "criativo": "Guto - Ilha gastronomica", "investimento": "R$300–400", "convidados": "70–120", "conhece": "Não conhece", "local": "Interior/Litoral SP", "gastro": "Principal encantamento", "score": 69}, {"id": "1288879899271216", "date": "2026-04-19", "nome": "Julia Alves", "email": "julia_qui@hotmail.com", "telefone": "+5511991341412", "phone_wa": "5511991341412", "platform": "ig", "campanha": "[ENG] [FORM INSTATANEO] [INSTAGRAM] [SÃO PAULO E INTERIOR] [HOMENS E MULHERES] [+22] [SEGUIDORES] [Vídeo Salmão]", "adset": "SP+INT [+22] SEGUIDORES", "criativo": "Salmão Guto Dolma", "investimento": "R$300–400", "convidados": "70–120", "conhece": "Não conhece", "local": "Interior/Litoral SP", "gastro": "Principal encantamento", "score": 69}, {"id": "1951944118748248", "date": "2026-04-23", "nome": "Gabriela Couto", "email": "gcouto64@gmail.com", "telefone": "+5511941254147", "phone_wa": "5511941254147", "platform": "ig", "campanha": "[ENG] [FORM INSTA] [INSTAGRAM] [SÃO PAULO E INTERIOR] [HOMENS E MULHERES] [+22] [SEGUIDORES] [É assim que eu faço churrasco no seu casamento - Melhor Vídeo] - 05/01", "adset": "SP+INT [+22] SEGUIDORES", "criativo": "Guto - Ilha gastronomica", "investimento": "R$300–400", "convidados": "70–120", "conhece": "Não conhece", "local": "Interior/Litoral SP", "gastro": "Principal encantamento", "score": 69}, {"id": "831661622797826", "date": "2026-04-27", "nome": "Gaby Rocha", "email": "gr27091998@gmail.com", "telefone": "+5519994870819", "phone_wa": "5519994870819", "platform": "ig", "campanha": "[ENG] [FORM INSTATANEO] [INSTAGRAM] [INTERIOR] [HOMENS E MULHERES] [22-40] [NOIVOS] [Salmão]", "adset": "INT 22-40 HM NOIVOS", "criativo": "Guto - Nos bastidores de cada casamento, existe um propósito: surpreender.", "investimento": "R$300–400", "convidados": "70–120", "conhece": "Não conhece", "local": "Interior/Litoral SP", "gastro": "Principal encantamento", "score": 69}, {"id": "1628245328453181", "date": "2026-05-03", "nome": "Tamy Antonio Santo", "email": "tamyfigueiredorepresentacoes@gmail.com", "telefone": "+5511991096871", "phone_wa": "5511991096871", "platform": "ig", "campanha": "[ENG] [FORM INSTATANEO] [INSTAGRAM] [INTERIOR] [HOMENS E MULHERES] [22-40] [NOIVOS] [Salmão]", "adset": "INT 22-40 HM NOIVOS", "criativo": "Guto - É assim que entregamos o salmão feito no infiernillo, sobre uma cama de sal.", "investimento": "R$300–400", "convidados": "70–120", "conhece": "Ouviu falar", "local": "SP Capital", "gastro": "Principal encantamento", "score": 69}, {"id": "1722255822564335", "date": "2026-05-05", "nome": "Suelen Guedes", "email": "sgsusu@gmail.com", "telefone": "+5511980660045", "phone_wa": "5511980660045", "platform": "ig", "campanha": "[ENG] [FORM INSTATANEO] [INSTAGRAM] [SÃO PAULO E INTERIOR] [HOMENS E MULHERES] [+22] [SEGUIDORES] [Vídeo Salmão]", "adset": "SP+INT [+22] SEGUIDORES", "criativo": "Guto - Biro Biro", "investimento": "R$300–400", "convidados": "70–120", "conhece": "Ouviu falar", "local": "SP Capital", "gastro": "Principal encantamento", "score": 69}, {"id": "959972726824219", "date": "2026-05-05", "nome": "CláUdia Volpato Malvestiti", "email": "claudiavolpato15@hotmail.com", "telefone": "+5516981714530", "phone_wa": "5516981714530", "platform": "ig", "campanha": "[ENG] [FORM INSTATANEO] [INSTAGRAM] [INTERIOR] [HOMENS E MULHERES] [22-40] [NOIVOS] [Salmão]", "adset": "INT 22-40 HM NOIVOS", "criativo": "Guto - Nos bastidores de cada casamento, existe um propósito: surpreender.", "investimento": "R$300–400", "convidados": "70–120", "conhece": "Não conhece", "local": "Interior/Litoral SP", "gastro": "Principal encantamento", "score": 69}, {"id": "1524827175978355", "date": "2026-05-08", "nome": "Rafha Helou", "email": "rafhahelou@hotmail.com", "telefone": "+5519997967097", "phone_wa": "5519997967097", "platform": "ig", "campanha": "[CBO] [VALIDADOS]", "adset": "INT 22-40 HM NOIVOS", "criativo": "Guto - Ilha gastronomica", "investimento": "R$300–400", "convidados": "70–120", "conhece": "Não conhece", "local": "Interior/Litoral SP", "gastro": "Principal encantamento", "score": 69}, {"id": "1722242821992170", "date": "2026-05-16", "nome": "Jaqueline Machado", "email": "jaquelinemachado.c006@gmail.com", "telefone": "+5512982767155", "phone_wa": "5512982767155", "platform": "ig", "campanha": "[CBO] [VALIDADOS]", "adset": "SP+INT 22-55 SEGUIDORES", "criativo": "Guto - Ilha gastronomica", "investimento": "R$300–400", "convidados": "70–120", "conhece": "Não conhece", "local": "Interior/Litoral SP", "gastro": "Principal encantamento", "score": 69}, {"id": "1635871675213762", "date": "2026-05-23", "nome": "Fernanda Niely", "email": "fer_niely@hotmail.com", "telefone": "+5519974027234", "phone_wa": "5519974027234", "platform": "ig", "campanha": "[CBO] [TESTE] — 03", "adset": "INT 22-40 HM NOIVOS", "criativo": "Um show de gastronomia!", "investimento": "R$300–400", "convidados": "70–120", "conhece": "Não conhece", "local": "Interior/Litoral SP", "gastro": "Principal encantamento", "score": 69}, {"id": "1818096332499224", "date": "2026-05-24", "nome": "Gustavo", "email": "gustavocorreasantos2@gmail.com", "telefone": "5512991401833", "phone_wa": "5512991401833", "platform": "ig", "campanha": "[CBO] [TESTE] — 04", "adset": "INT 22-40 HM NOIVOS", "criativo": "Muito além do churrasco, entregamos uma experiência gastronômica pensada para conectar sabor, apresentação e emoção.", "investimento": "R$300–400", "convidados": "70–120", "conhece": "Não conhece", "local": "Interior/Litoral SP", "gastro": "Principal encantamento", "score": 69}, {"id": "999970295861749", "date": "2026-05-25", "nome": "𝑨𝒏𝒂 𝑳𝒖𝒊𝒛𝒂 𝑩𝒓𝒂𝒛", "email": "viniciusalix96@gmail.com", "telefone": "+5562982742047", "phone_wa": "5562982742047", "platform": "ig", "campanha": "[CBO] [TESTE] — 02", "adset": "INT 22-40 HM NOIVOS", "criativo": "É assim que o seu casamento acontece aqui.", "investimento": "R$300–400", "convidados": "70–120", "conhece": "Não conhece", "local": "Interior/Litoral SP", "gastro": "Principal encantamento", "score": 69}, {"id": "1620571033134935", "date": "2026-05-25", "nome": "Camila Oliveira", "email": "camilagybruno@gmail.com", "telefone": "+5519991224862", "phone_wa": "5519991224862", "platform": "fb", "campanha": "[CBO] [TESTE] — 02 — SEM INTERESSE", "adset": "SP E INTERIOR SEM INTERESSE", "criativo": "É assim que o seu casamento acontece aqui.", "investimento": "R$300–400", "convidados": "70–120", "conhece": "Não conhece", "local": "Interior/Litoral SP", "gastro": "Principal encantamento", "score": 69}, {"id": "1304570131199726", "date": "2026-05-25", "nome": "Gerusa Pereira Ramos", "email": "gerusaramosmogi@gmail.com", "telefone": "+5519994089018", "phone_wa": "5519994089018", "platform": "fb", "campanha": "[CBO] [TESTE] — 02 — SEM INTERESSE", "adset": "SP E INTERIOR SEM INTERESSE", "criativo": "É assim que o seu casamento acontece aqui.", "investimento": "R$300–400", "convidados": "70–120", "conhece": "Não conhece", "local": "Interior/Litoral SP", "gastro": "Principal encantamento", "score": 69}, {"id": "1307941524121180", "date": "2026-05-26", "nome": "Maria Paula Palliuco", "email": "palliucoseccomandimariapaula@gmail.com", "telefone": "+5519981938088", "phone_wa": "5519981938088", "platform": "ig", "campanha": "[CBO] [TESTE] — 04", "adset": "INT 22-40 HM NOIVOS", "criativo": "Muito além do churrasco, entregamos uma experiência gastronômica pensada para conectar sabor, apresentação e emoção.", "investimento": "R$300–400", "convidados": "70–120", "conhece": "Não conhece", "local": "Interior/Litoral SP", "gastro": "Principal encantamento", "score": 69}, {"id": "1298402582257102", "date": "2026-04-19", "nome": "Rafaela Cirino", "email": "rafaela.cirino.santos@hotmail.com", "telefone": "+5519983576651", "phone_wa": "5519983576651", "platform": "ig", "campanha": "[ENG] [FORM INSTATANEO] [INSTAGRAM] [INTERIOR] [HOMENS E MULHERES] [22-40] [NOIVOS] [Salmão]", "adset": "INT 22-40 HM NOIVOS", "criativo": "Guto - É assim que entregamos o salmão feito no infiernillo, sobre uma cama de sal.", "investimento": "R$300–400", "convidados": "120–200", "conhece": "Ouviu falar", "local": "Interior/Litoral SP", "gastro": "Pilar central", "score": 68}, {"id": "27257653527153688", "date": "2026-04-24", "nome": "Ynaeh", "email": "ynaehbianca@bol.com.br", "telefone": "+5511920990565", "phone_wa": "5511920990565", "platform": "ig", "campanha": "[ENG] [FORM INSTATANEO] [INSTAGRAM] [SÃO PAULO E INTERIOR] [HOMENS E MULHERES] [+22] [SEGUIDORES] [Vídeo Salmão]", "adset": "SP+INT [+22] SEGUIDORES", "criativo": "Salmão Guto Dolma", "investimento": "R$300–400", "convidados": "120–200", "conhece": "Ouviu falar", "local": "Interior/Litoral SP", "gastro": "Pilar central", "score": 68}, {"id": "997513002671309", "date": "2026-05-21", "nome": "Ana", "email": "analaurasalome@icloud.com", "telefone": "+5519991376828", "phone_wa": "5519991376828", "platform": "ig", "campanha": "[CBO] [VALIDADOS]", "adset": "SP+INT [SEM INTERESSE]", "criativo": "Guto - Ilha gastronomica", "investimento": "R$300–400", "convidados": "120–200", "conhece": "Ouviu falar", "local": "Interior/Litoral SP", "gastro": "Pilar central", "score": 68}, {"id": "1004246708924016", "date": "2026-05-29", "nome": "Wagner Alves", "email": "vacao_wagner@hotmail.com", "telefone": "+5564996148488", "phone_wa": "5564996148488", "platform": "ig", "campanha": "[CBO] [TESTE]", "adset": "SP E INTERIOR SEM INTERESSE", "criativo": "Um show de gastronomia!", "investimento": "R$300–400", "convidados": "120–200", "conhece": "Ouviu falar", "local": "Interior/Litoral SP", "gastro": "Pilar central", "score": 68}, {"id": "3264340083737395", "date": "2026-04-15", "nome": "Geovana Rodrigues", "email": "giih867@gmail.com", "telefone": "+5511957939627", "phone_wa": "5511957939627", "platform": "ig", "campanha": "[ENG] [FORM INSTA] [INSTAGRAM] [SÃO PAULO E INTERIOR] [HOMENS E MULHERES] [+22] [SEGUIDORES] [É assim que eu faço churrasco no seu casamento - Melhor Vídeo] - 05/01", "adset": "SP+INT [+22] SEGUIDORES", "criativo": "Guto - Ilha gastronomica", "investimento": "R$300–400", "convidados": "70–120", "conhece": "Ouviu falar", "local": "Interior/Litoral SP", "gastro": "Pilar central", "score": 67}, {"id": "4252863121640598", "date": "2026-04-15", "nome": "Renan David", "email": "drenan025@gmail.com", "telefone": "+5515997944265", "phone_wa": "5515997944265", "platform": "ig", "campanha": "[CBO] [VALIDADOS]", "adset": "SP+INT [SEM INTERESSE]", "criativo": "Guto - Biro Biro", "investimento": "R$300–400", "convidados": "70–120", "conhece": "Ouviu falar", "local": "Interior/Litoral SP", "gastro": "Pilar central", "score": 67}, {"id": "1516901110108304", "date": "2026-04-15", "nome": "Ruti Fernandes", "email": "rutiefernandes@hotmail.com", "telefone": "+5511996237394", "phone_wa": "5511996237394", "platform": "ig", "campanha": "[CBO] [VALIDADOS]", "adset": "SP+INT [SEM INTERESSE]", "criativo": "Guto - Ilha gastronomica", "investimento": "R$300–400", "convidados": "70–120", "conhece": "Aberto a conhecer", "local": "SP Capital", "gastro": "Pilar central", "score": 67}, {"id": "979086707875395", "date": "2026-04-16", "nome": "Milene Ferreira", "email": "mileneferreirasantos55@gmail.com", "telefone": "+5517981259004", "phone_wa": "5517981259004", "platform": "ig", "campanha": "[ENG] [FORM INSTATANEO] [INSTAGRAM] [INTERIOR] [HOMENS E MULHERES] [22-40] [NOIVOS] [Salmão]", "adset": "INT 22-40 HM NOIVOS", "criativo": "Guto - É assim que entregamos o salmão feito no infiernillo, sobre uma cama de sal.", "investimento": "R$300–400", "convidados": "70–120", "conhece": "Ouviu falar", "local": "Interior/Litoral SP", "gastro": "Pilar central", "score": 67}, {"id": "1481505063773982", "date": "2026-04-26", "nome": "Stephania Fomin Quevedo", "email": "stefomin@gmail.com", "telefone": "+5511998613771", "phone_wa": "5511998613771", "platform": "ig", "campanha": "[ENG] [FORM INSTATANEO] [INSTAGRAM] [SÃO PAULO E INTERIOR] [HOMENS E MULHERES] [+22] [SEGUIDORES] [Vídeo Salmão]", "adset": "SP+INT [+22] SEGUIDORES", "criativo": "Salmão Guto Dolma", "investimento": "R$300–400", "convidados": "70–120", "conhece": "Ouviu falar", "local": "Interior/Litoral SP", "gastro": "Pilar central", "score": 67}, {"id": "4421014971517743", "date": "2026-04-26", "nome": "Cah Lima", "email": "camila.lima_1509@hotmail.com", "telefone": "+5511990250116", "phone_wa": "5511990250116", "platform": "ig", "campanha": "[CBO] [VALIDADOS]", "adset": "SP+INT [SEM INTERESSE]", "criativo": "Guto - Ilha gastronomica", "investimento": "R$400–700", "convidados": "70–120", "conhece": "Não conhece", "local": "SP Capital", "gastro": "Pilar central", "score": 67}, {"id": "1668742167641580", "date": "2026-04-26", "nome": "Yasmim Oliveira", "email": "ys23062001@gmail.com", "telefone": "+5519981766851", "phone_wa": "5519981766851", "platform": "fb", "campanha": "[ENG] [FORM INSTATANEO] [INSTAGRAM] [INTERIOR] [HOMENS E MULHERES] [22-40] [NOIVOS] [Salmão]", "adset": "INT 22-40 HM NOIVOS", "criativo": "Guto - Uma releitura de um prato três estrelas Michelin.", "investimento": "R$300–400", "convidados": "70–120", "conhece": "Ouviu falar", "local": "Interior/Litoral SP", "gastro": "Pilar central", "score": 67}, {"id": "1663406157880035", "date": "2026-04-27", "nome": "Leticia Fidanza", "email": "leticia_fidanza@hotmail.com", "telefone": "+5519983362414", "phone_wa": "5519983362414", "platform": "ig", "campanha": "[CBO] [VALIDADOS]", "adset": "SP+INT 22-55 SEGUIDORES", "criativo": "É assim que eu faço churrasco no seu casamento - Melhor Vídeo", "investimento": "R$300–400", "convidados": "70–120", "conhece": "Ouviu falar", "local": "Interior/Litoral SP", "gastro": "Pilar central", "score": 67}, {"id": "1290337126614491", "date": "2026-04-29", "nome": "Gabi Duarte", "email": "gabrielhinhaduarte@gmail.com", "telefone": "+5516994196811", "phone_wa": "5516994196811", "platform": "ig", "campanha": "[CBO] [VALIDADOS]", "adset": "INT 22-40 HM NOIVOS", "criativo": "Guto - Biro Biro", "investimento": "R$300–400", "convidados": "70–120", "conhece": "Ouviu falar", "local": "Interior/Litoral SP", "gastro": "Pilar central", "score": 67}, {"id": "962190003223668", "date": "2026-05-02", "nome": "Malu Pedroso", "email": "maluspedroso@gmail.com", "telefone": "+5511947446541", "phone_wa": "5511947446541", "platform": "ig", "campanha": "[ENG] [FORM INSTA] [INSTAGRAM] [SÃO PAULO E INTERIOR] [HOMENS E MULHERES] [+22] [SEGUIDORES] [É assim que eu faço churrasco no seu casamento - Melhor Vídeo] - 05/01", "adset": "SP+INT [+22] SEGUIDORES", "criativo": "Guto - Ilha gastronomica", "investimento": "R$300–400", "convidados": "70–120", "conhece": "Ouviu falar", "local": "Interior/Litoral SP", "gastro": "Pilar central", "score": 67}, {"id": "2708725916171260", "date": "2026-05-11", "nome": "Emily Leão", "email": "leaoemily2@gmail.com", "telefone": "+5511911415449", "phone_wa": "5511911415449", "platform": "ig", "campanha": "[FORMS] [RMKT] [DEPOIMENTOS]", "adset": "MIX ENVOLVIMENTOS", "criativo": "COMPILADO", "investimento": "R$400–700", "convidados": "70–120", "conhece": "Não conhece", "local": "SP Capital", "gastro": "Pilar central", "score": 67}, {"id": "1637870074102014", "date": "2026-05-16", "nome": "Karol Vaz", "email": "karollinevaz1@icloud.com", "telefone": "+5511992928432", "phone_wa": "5511992928432", "platform": "ig", "campanha": "[CBO] [VALIDADOS]", "adset": "SP+INT [SEM INTERESSE]", "criativo": "Guto - Ilha gastronomica", "investimento": "R$300–400", "convidados": "70–120", "conhece": "Ouviu falar", "local": "Interior/Litoral SP", "gastro": "Pilar central", "score": 67}, {"id": "2053102955619321", "date": "2026-05-25", "nome": "João Pedro Pezolato", "email": "jppezolato@hotmail.com", "telefone": "+5511951533260", "phone_wa": "5511951533260", "platform": "ig", "campanha": "[CBO] [TESTE] — 04", "adset": "INT 22-40 HM NOIVOS", "criativo": "Muito além do churrasco, entregamos uma experiência gastronômica pensada para conectar sabor, apresentação e emoção.", "investimento": "R$300–400", "convidados": "70–120", "conhece": "Ouviu falar", "local": "Interior/Litoral SP", "gastro": "Pilar central", "score": 67}, {"id": "1531472751838714", "date": "2026-05-27", "nome": "Gabriely Oliveira", "email": "gabyemily2012@hotmail.com", "telefone": "+5518981571924", "phone_wa": "5518981571924", "platform": "ig", "campanha": "[CBO] [TESTE] — 02", "adset": "INT 22-40 HM NOIVOS", "criativo": "É assim que o seu casamento acontece aqui.", "investimento": "R$300–400", "convidados": "70–120", "conhece": "Ouviu falar", "local": "Interior/Litoral SP", "gastro": "Pilar central", "score": 67}, {"id": "1328261542580283", "date": "2026-05-28", "nome": "Marcela Berti", "email": "marcela.berti@hotmail.com", "telefone": "+5516993318534", "phone_wa": "5516993318534", "platform": "ig", "campanha": "[CBO] [TESTE] — 04", "adset": "INT 22-40 HM NOIVOS", "criativo": "Muito além do churrasco, entregamos uma experiência gastronômica pensada para conectar sabor, apresentação e emoção.", "investimento": "R$300–400", "convidados": "70–120", "conhece": "Ouviu falar", "local": "Interior/Litoral SP", "gastro": "Pilar central", "score": 67}, {"id": "1627194925246430", "date": "2026-05-31", "nome": "Leandro GonçAlves", "email": "leandro.tasso@hotmail.com", "telefone": "11941263902", "phone_wa": "11941263902", "platform": "ig", "campanha": "[CBO] [TESTE]", "adset": "SP E INTERIOR SEM INTERESSE", "criativo": "Um show de gastronomia!", "investimento": "R$300–400", "convidados": "70–120", "conhece": "Aberto a conhecer", "local": "SP Capital", "gastro": "Pilar central", "score": 67}, {"id": "1522848339390814", "date": "2026-06-01", "nome": "Michele Tofanello Zanon", "email": "micheletofanello@hotmail.com", "telefone": "+5511947953226", "phone_wa": "5511947953226", "platform": "ig", "campanha": "[CBO] [TESTE]", "adset": "SP E INTERIOR SEM INTERESSE", "criativo": "Um show de gastronomia!", "investimento": "R$300–400", "convidados": "70–120", "conhece": "Ouviu falar", "local": "Interior/Litoral SP", "gastro": "Pilar central", "score": 67}, {"id": "2827799234240306", "date": "2026-04-18", "nome": "Luana Santos", "email": "sluana.psi@gmail.com", "telefone": "+5511946939258", "phone_wa": "5511946939258", "platform": "ig", "campanha": "[CBO] [VALIDADOS]", "adset": "SP+INT 22-55 SEGUIDORES", "criativo": "Guto - Ilha gastronomica", "investimento": "R$300–400", "convidados": "70–120", "conhece": "Não conhece", "local": "SP Capital", "gastro": "Principal encantamento", "score": 66}, {"id": "2024491371480349", "date": "2026-04-26", "nome": "Anandah Teixeira Gravina", "email": "anandah2703@hotmail.com", "telefone": "+5514991925775", "phone_wa": "5514991925775", "platform": "ig", "campanha": "[CBO] [VALIDADOS]", "adset": "SP+INT [SEM INTERESSE]", "criativo": "Guto - Ilha gastronomica", "investimento": "R$300–400", "convidados": "70–120", "conhece": "Não conhece", "local": "SP Capital", "gastro": "Principal encantamento", "score": 66}, {"id": "910682891987980", "date": "2026-05-17", "nome": "Ana Paula Oliveira", "email": "anapaula031188@ail.com", "telefone": "+5511965878232", "phone_wa": "5511965878232", "platform": "ig", "campanha": "[CBO] [VALIDADOS]", "adset": "SP+INT 22-55 SEGUIDORES", "criativo": "Guto - Biro Biro", "investimento": "R$300–400", "convidados": "70–120", "conhece": "Não conhece", "local": "SP Capital", "gastro": "Principal encantamento", "score": 66}, {"id": "1687703869097505", "date": "2026-05-25", "nome": "Natasha Chiarelli", "email": "natasha_chiarelli@hotmail.com", "telefone": "+5511959841439", "phone_wa": "5511959841439", "platform": "ig", "campanha": "[CBO] [TESTE]", "adset": "SP E INTERIOR SEM INTERESSE", "criativo": "Um show de gastronomia!", "investimento": "R$300–400", "convidados": "70–120", "conhece": "Não conhece", "local": "SP Capital", "gastro": "Principal encantamento", "score": 66}, {"id": "1009082432062921", "date": "2026-05-25", "nome": "Giovanna Valentina", "email": "valentinagiovanna805@gmail.com", "telefone": "+5511941512710", "phone_wa": "5511941512710", "platform": "ig", "campanha": "[CBO] [TESTE]", "adset": "SP E INTERIOR SEM INTERESSE", "criativo": "Um show de gastronomia!", "investimento": "R$300–400", "convidados": "70–120", "conhece": "Não conhece", "local": "SP Capital", "gastro": "Principal encantamento", "score": 66}, {"id": "2240614433423751", "date": "2026-05-25", "nome": "Anny Lima", "email": "limaliliane5625@gmail.com", "telefone": "+5511949863121", "phone_wa": "5511949863121", "platform": "ig", "campanha": "[CBO] [TESTE]", "adset": "SP E INTERIOR SEM INTERESSE", "criativo": "Um show de gastronomia!", "investimento": "R$300–400", "convidados": "70–120", "conhece": "Não conhece", "local": "SP Capital", "gastro": "Principal encantamento", "score": 66}, {"id": "27079241771704883", "date": "2026-05-27", "nome": "Rosemeire Gomes", "email": "rosemeire_gomes@hotmail.com", "telefone": "66981359190", "phone_wa": "66981359190", "platform": "ig", "campanha": "[CBO] [TESTE]", "adset": "SP E INTERIOR SEM INTERESSE", "criativo": "Um show de gastronomia!", "investimento": "R$300–400", "convidados": "70–120", "conhece": "Não conhece", "local": "SP Capital", "gastro": "Principal encantamento", "score": 66}, {"id": "1418670513395178", "date": "2026-04-16", "nome": "Bruna", "email": "bruraissa@gmail.com", "telefone": "+5511992553996", "phone_wa": "5511992553996", "platform": "ig", "campanha": "[ENG] [FORM INSTA] [INSTAGRAM] [SÃO PAULO E INTERIOR] [HOMENS E MULHERES] [+22] [SEGUIDORES] [É assim que eu faço churrasco no seu casamento - Melhor Vídeo] - 05/01", "adset": "SP+INT [+22] SEGUIDORES", "criativo": "É assim que eu faço churrasco no seu casamento - Melhor Vídeo", "investimento": "R$300–400", "convidados": "120–200", "conhece": "Não conhece", "local": "Interior/Litoral SP", "gastro": "Pilar central", "score": 65}, {"id": "1612123866785275", "date": "2026-04-17", "nome": "Davi Almeida", "email": "davi.ouchi@gmail.com", "telefone": "+5511999736515", "phone_wa": "5511999736515", "platform": "ig", "campanha": "[CBO] [VALIDADOS]", "adset": "SP+INT [SEM INTERESSE]", "criativo": "Guto - Biro Biro", "investimento": "R$300–400", "convidados": "120–200", "conhece": "Ouviu falar", "local": "SP Capital", "gastro": "Pilar central", "score": 65}, {"id": "2660906844302732", "date": "2026-04-23", "nome": "Lidiane Silva", "email": "silvalidiane692@gmail.com", "telefone": "+5511916123989", "phone_wa": "5511916123989", "platform": "ig", "campanha": "[ENG] [FORM INSTATANEO] [INSTAGRAM] [INTERIOR] [HOMENS E MULHERES] [22-40] [NOIVOS] [Salmão]", "adset": "INT 22-40 HM NOIVOS", "criativo": "Guto - Nos bastidores de cada casamento, existe um propósito: surpreender.", "investimento": "R$300–400", "convidados": "120–200", "conhece": "Não conhece", "local": "Interior/Litoral SP", "gastro": "Pilar central", "score": 65}, {"id": "996936406235656", "date": "2026-04-25", "nome": "Paloma", "email": "pereirapaulosantos@hotmail.com", "telefone": "+5511993405866", "phone_wa": "5511993405866", "platform": "ig", "campanha": "[ENG] [FORM INSTATANEO] [INSTAGRAM] [INTERIOR] [HOMENS E MULHERES] [22-40] [NOIVOS] [Salmão]", "adset": "INT 22-40 HM NOIVOS", "criativo": "Guto - Nos bastidores de cada casamento, existe um propósito: surpreender.", "investimento": "R$300–400", "convidados": "120–200", "conhece": "Não conhece", "local": "Interior/Litoral SP", "gastro": "Pilar central", "score": 65}, {"id": "1644963923319088", "date": "2026-05-03", "nome": "Rogerio Junior", "email": "rogeriocapao@hotmail.com", "telefone": "+5511947854754", "phone_wa": "5511947854754", "platform": "ig", "campanha": "[ENG] [FORM INSTA] [INSTAGRAM] [SÃO PAULO E INTERIOR] [HOMENS E MULHERES] [+22] [SEGUIDORES] [É assim que eu faço churrasco no seu casamento - Melhor Vídeo] - 05/01", "adset": "SP+INT [+22] SEGUIDORES", "criativo": "Guto - Ilha gastronomica", "investimento": "R$300–400", "convidados": "120–200", "conhece": "Não conhece", "local": "Interior/Litoral SP", "gastro": "Pilar central", "score": 65}, {"id": "1335406221819225", "date": "2026-05-12", "nome": "Fernanda Florentino", "email": "fernandafatimaflorentino@gmail.com", "telefone": "+5511993307795", "phone_wa": "5511993307795", "platform": "fb", "campanha": "[CBO] [VALIDADOS]", "adset": "SP+INT 22-55 SEGUIDORES", "criativo": "Guto - Ilha gastronomica", "investimento": "R$300–400", "convidados": "120–200", "conhece": "Ouviu falar", "local": "SP Capital", "gastro": "Pilar central", "score": 65}, {"id": "2819478285058133", "date": "2026-05-23", "nome": "Feliphi Pereira Gomes", "email": "ruti.com.pereira@gmail.com", "telefone": "+5513997055850", "phone_wa": "5513997055850", "platform": "ig", "campanha": "[CBO] [TESTE] — 03", "adset": "INT 22-40 HM NOIVOS", "criativo": "Um show de gastronomia!", "investimento": "R$300–400", "convidados": "120–200", "conhece": "Não conhece", "local": "Interior/Litoral SP", "gastro": "Pilar central", "score": 65}, {"id": "841377391918539", "date": "2026-05-25", "nome": "Virtual Bike", "email": "andre@grupovbr.com.br", "telefone": "+5511988446417", "phone_wa": "5511988446417", "platform": "ig", "campanha": "[CBO] [TESTE]", "adset": "SP E INTERIOR SEM INTERESSE", "criativo": "Um show de gastronomia!", "investimento": "R$300–400", "convidados": "120–200", "conhece": "Ouviu falar", "local": "SP Capital", "gastro": "Pilar central", "score": 65}, {"id": "883479458094422", "date": "2026-05-25", "nome": "Hanna Siilva Alves", "email": "hannah_calixto@yahoo.com.br", "telefone": "+5511959019967", "phone_wa": "5511959019967", "platform": "ig", "campanha": "[CBO] [TESTE]", "adset": "SP E INTERIOR SEM INTERESSE", "criativo": "Um show de gastronomia!", "investimento": "R$300–400", "convidados": "120–200", "conhece": "Não conhece", "local": "Interior/Litoral SP", "gastro": "Pilar central", "score": 65}, {"id": "2840162689666728", "date": "2026-05-28", "nome": "Orlando Luiz", "email": "orlando@oriondataset.com", "telefone": "+5511978355232", "phone_wa": "5511978355232", "platform": "ig", "campanha": "[CBO] [TESTE]", "adset": "SP E INTERIOR SEM INTERESSE", "criativo": "Um show de gastronomia!", "investimento": "R$300–400", "convidados": "120–200", "conhece": "Não conhece", "local": "Interior/Litoral SP", "gastro": "Pilar central", "score": 65}, {"id": "1025426247075192", "date": "2026-05-31", "nome": "Saah Burgos Anacleto", "email": "sabrina.oliveira275@outlook.com", "telefone": "+5514996473652", "phone_wa": "5514996473652", "platform": "fb", "campanha": "[CBO] [TESTE] — 02", "adset": "INT 22-40 HM NOIVOS", "criativo": "É assim que o seu casamento acontece aqui.", "investimento": "R$300–400", "convidados": "120–200", "conhece": "Não conhece", "local": "Interior/Litoral SP", "gastro": "Pilar central", "score": 65}, {"id": "4368554153290086", "date": "2026-04-14", "nome": "Luiz Henrique", "email": "luizhenriquecorretor@hotmail.com", "telefone": "+5515997393638", "phone_wa": "5515997393638", "platform": "ig", "campanha": "[ENG] [FORM INSTATANEO] [INSTAGRAM] [INTERIOR] [HOMENS E MULHERES] [22-40] [NOIVOS] [Salmão]", "adset": "INT 22-40 HM NOIVOS", "criativo": "Guto - É assim que entregamos o salmão feito no infiernillo, sobre uma cama de sal.", "investimento": "R$300–400", "convidados": "70–120", "conhece": "Não conhece", "local": "Interior/Litoral SP", "gastro": "Pilar central", "score": 64}, {"id": "1285254773199862", "date": "2026-04-16", "nome": "Barone", "email": "baroneflair@gmail.com", "telefone": "+5511951922395", "phone_wa": "5511951922395", "platform": "ig", "campanha": "[CBO] [VALIDADOS]", "adset": "SP+INT 22-55 SEGUIDORES", "criativo": "Guto - Ilha gastronomica", "investimento": "R$300–400", "convidados": "70–120", "conhece": "Não conhece", "local": "Interior/Litoral SP", "gastro": "Pilar central", "score": 64}, {"id": "2447457469086123", "date": "2026-04-18", "nome": "B R E N D A  B E R T A C I N I", "email": "brendinhazx@hotmail.com", "telefone": "+5519981464132", "phone_wa": "5519981464132", "platform": "ig", "campanha": "[CBO] [VALIDADOS]", "adset": "INT 22-40 HM NOIVOS", "criativo": "Guto - Biro Biro", "investimento": "R$300–400", "convidados": "70–120", "conhece": "Ouviu falar", "local": "SP Capital", "gastro": "Pilar central", "score": 64}, {"id": "955958860415113", "date": "2026-04-19", "nome": "Karyne Zenaide", "email": "karynexenaide@hotmail.com", "telefone": "11992556109", "phone_wa": "11992556109", "platform": "ig", "campanha": "[ENG] [FORM INSTATANEO] [INSTAGRAM] [SÃO PAULO E INTERIOR] [HOMENS E MULHERES] [+22] [SEGUIDORES] [Vídeo Salmão]", "adset": "SP+INT [+22] SEGUIDORES", "criativo": "Salmão Guto Dolma", "investimento": "R$300–400", "convidados": "70–120", "conhece": "Não conhece", "local": "Interior/Litoral SP", "gastro": "Pilar central", "score": 64}, {"id": "2094569598432946", "date": "2026-04-19", "nome": "Leticia Martim Maia", "email": "leticia22k@gmail.com", "telefone": "+5516991651557", "phone_wa": "5516991651557", "platform": "ig", "campanha": "[ENG] [FORM INSTATANEO] [INSTAGRAM] [INTERIOR] [HOMENS E MULHERES] [22-40] [NOIVOS] [Salmão]", "adset": "INT 22-40 HM NOIVOS", "criativo": "Guto - É assim que entregamos o salmão feito no infiernillo, sobre uma cama de sal.", "investimento": "R$300–400", "convidados": "70–120", "conhece": "Não conhece", "local": "Interior/Litoral SP", "gastro": "Pilar central", "score": 64}, {"id": "1335755501946221", "date": "2026-04-19", "nome": "Tiago Balaguer", "email": "tiago.balaguer@gmail.com", "telefone": "+5511999286482", "phone_wa": "5511999286482", "platform": "ig", "campanha": "[CBO] [VALIDADOS]", "adset": "SP+INT 22-55 SEGUIDORES", "criativo": "Guto - Ilha gastronomica", "investimento": "R$300–400", "convidados": "70–120", "conhece": "Ouviu falar", "local": "SP Capital", "gastro": "Pilar central", "score": 64}, {"id": "1641123070527112", "date": "2026-04-19", "nome": "Luana Damasceno", "email": "luana-damasceno@live.com", "telefone": "+5511968361707", "phone_wa": "5511968361707", "platform": "ig", "campanha": "[CBO] [VALIDADOS]", "adset": "SP+INT [SEM INTERESSE]", "criativo": "Guto - Biro Biro", "investimento": "R$300–400", "convidados": "70–120", "conhece": "Não conhece", "local": "Interior/Litoral SP", "gastro": "Pilar central", "score": 64}, {"id": "1629687838306000", "date": "2026-04-21", "nome": "Marcilia B. Choinaki", "email": "marciliabr@hotmail.com", "telefone": "+5527996516929", "phone_wa": "5527996516929", "platform": "ig", "campanha": "[CBO] [VALIDADOS]", "adset": "SP+INT [SEM INTERESSE]", "criativo": "Guto - Biro Biro", "investimento": "R$300–400", "convidados": "70–120", "conhece": "Não conhece", "local": "Interior/Litoral SP", "gastro": "Pilar central", "score": 64}, {"id": "790553857222303", "date": "2026-04-22", "nome": "Rose Souza", "email": "roselaine.marci@gmail.com", "telefone": "+5511996993806", "phone_wa": "5511996993806", "platform": "ig", "campanha": "[ENG] [FORM INSTA] [INSTAGRAM] [SÃO PAULO E INTERIOR] [HOMENS E MULHERES] [+22] [SEGUIDORES] [É assim que eu faço churrasco no seu casamento - Melhor Vídeo] - 05/01", "adset": "SP+INT [+22] SEGUIDORES", "criativo": "Guto - Ilha gastronomica", "investimento": "R$700+", "convidados": "70–120", "conhece": "Não conhece", "local": "Outro Estado", "gastro": "Pilar central", "score": 64}, {"id": "1567190034973193", "date": "2026-04-26", "nome": "Nayra Covas", "email": "nayracovas@gmail.com", "telefone": "+5512997155700", "phone_wa": "5512997155700", "platform": "ig", "campanha": "[ENG] [FORM INSTATANEO] [INSTAGRAM] [SÃO PAULO E INTERIOR] [HOMENS E MULHERES] [+22] [SEGUIDORES] [Vídeo Salmão]", "adset": "SP+INT [+22] SEGUIDORES", "criativo": "Salmão Guto Dolma", "investimento": "R$300–400", "convidados": "70–120", "conhece": "Não conhece", "local": "Interior/Litoral SP", "gastro": "Pilar central", "score": 64}, {"id": "1629941708226090", "date": "2026-05-01", "nome": "Julia", "email": "Cotacaojulia@gmail.com", "telefone": "+5511958964799", "phone_wa": "5511958964799", "platform": "ig", "campanha": "[ENG] [FORM INSTATANEO] [INSTAGRAM] [SÃO PAULO E INTERIOR] [HOMENS E MULHERES] [+22] [SEGUIDORES] [Vídeo Salmão]", "adset": "SP+INT [+22] SEGUIDORES", "criativo": "Salmão Guto Dolma", "investimento": "R$300–400", "convidados": "70–120", "conhece": "Não conhece", "local": "Interior/Litoral SP", "gastro": "Pilar central", "score": 64}, {"id": "1642332883699349", "date": "2026-05-05", "nome": "Gingerlyn", "email": "gingerlyncastillo@gmail.com", "telefone": "+5511981994659", "phone_wa": "5511981994659", "platform": "ig", "campanha": "[ENG] [FORM INSTATANEO] [INSTAGRAM] [SÃO PAULO E INTERIOR] [HOMENS E MULHERES] [+22] [SEGUIDORES] [Vídeo Salmão]", "adset": "SP+INT [+22] SEGUIDORES", "criativo": "Guto - Biro Biro", "investimento": "R$300–400", "convidados": "70–120", "conhece": "Ouviu falar", "local": "SP Capital", "gastro": "Pilar central", "score": 64}, {"id": "1115305210810392", "date": "2026-05-11", "nome": "Danilo Cardoso", "email": "danilo@infinitycompensados.com.br", "telefone": "+5519996888820", "phone_wa": "5519996888820", "platform": "ig", "campanha": "[CBO] [VALIDADOS]", "adset": "SP+INT 22-55 SEGUIDORES", "criativo": "Guto - Ilha gastronomica", "investimento": "R$300–400", "convidados": "70–120", "conhece": "Não conhece", "local": "Interior/Litoral SP", "gastro": "Pilar central", "score": 64}, {"id": "1604507720654627", "date": "2026-05-12", "nome": "Cassia Franz", "email": "cassiafranz@hotmail.com", "telefone": "+5513988102561", "phone_wa": "5513988102561", "platform": "ig", "campanha": "[CBO] [VALIDADOS]", "adset": "SP+INT [SEM INTERESSE]", "criativo": "Guto - Ilha gastronomica", "investimento": "R$300–400", "convidados": "70–120", "conhece": "Não conhece", "local": "Interior/Litoral SP", "gastro": "Pilar central", "score": 64}, {"id": "1598635811217231", "date": "2026-05-13", "nome": "Fran R Sonaglio", "email": "lf_conexoes@hotmail.com", "telefone": "+5542998676609", "phone_wa": "5542998676609", "platform": "fb", "campanha": "[FORMS] [RMKT] [DEPOIMENTOS]", "adset": "MIX ENVOLVIMENTOS", "criativo": "COMPILADO", "investimento": "R$300–400", "convidados": "70–120", "conhece": "Conhece e valoriza", "local": "Outro Estado", "gastro": "Principal encantamento", "score": 64}, {"id": "2034021037552491", "date": "2026-05-14", "nome": "Keith Santos", "email": "keith.dsantos@gmail.com", "telefone": "+5511968577687", "phone_wa": "5511968577687", "platform": "ig", "campanha": "[CBO] [VALIDADOS]", "adset": "SP+INT 22-55 SEGUIDORES", "criativo": "Guto - Biro Biro", "investimento": "R$300–400", "convidados": "70–120", "conhece": "Ouviu falar", "local": "SP Capital", "gastro": "Pilar central", "score": 64}, {"id": "1456627332414623", "date": "2026-05-18", "nome": "Taynara Freire", "email": "cozinhadataurina2024@gmail.com", "telefone": "+5519991523855", "phone_wa": "5519991523855", "platform": "ig", "campanha": "[CBO] [VALIDADOS]", "adset": "SP+INT [SEM INTERESSE]", "criativo": "Guto - Ilha gastronomica", "investimento": "R$300–400", "convidados": "70–120", "conhece": "Não conhece", "local": "Interior/Litoral SP", "gastro": "Pilar central", "score": 64}, {"id": "2176931113145968", "date": "2026-05-25", "nome": "Victor Dias", "email": "victor_dias_94@outlook.com", "telefone": "(11) 91595-0570", "phone_wa": "(11)91595-0570", "platform": "ig", "campanha": "[CBO] [TESTE]", "adset": "SP E INTERIOR SEM INTERESSE", "criativo": "Um show de gastronomia!", "investimento": "R$300–400", "convidados": "70–120", "conhece": "Não conhece", "local": "Interior/Litoral SP", "gastro": "Pilar central", "score": 64}, {"id": "916558804728779", "date": "2026-05-25", "nome": "Leandro Jose", "email": "le_leandrojose@hotmail.com", "telefone": "+5511967616511", "phone_wa": "5511967616511", "platform": "ig", "campanha": "[CBO] [TESTE]", "adset": "SP E INTERIOR SEM INTERESSE", "criativo": "Um show de gastronomia!", "investimento": "R$300–400", "convidados": "70–120", "conhece": "Não conhece", "local": "Interior/Litoral SP", "gastro": "Pilar central", "score": 64}, {"id": "4254381084822161", "date": "2026-05-26", "nome": "Sthéfany Oliveira", "email": "fany.andrade.05@gmail.com", "telefone": "+5511954977523", "phone_wa": "5511954977523", "platform": "ig", "campanha": "[CBO] [TESTE]", "adset": "SP E INTERIOR SEM INTERESSE", "criativo": "Um show de gastronomia!", "investimento": "R$300–400", "convidados": "70–120", "conhece": "Não conhece", "local": "Interior/Litoral SP", "gastro": "Pilar central", "score": 64}, {"id": "1499101134922851", "date": "2026-05-26", "nome": "Tatiana Schrader", "email": "tatiana.schrader@me.com", "telefone": "+5511914202680", "phone_wa": "5511914202680", "platform": "ig", "campanha": "[CBO] [TESTE]", "adset": "SP E INTERIOR SEM INTERESSE", "criativo": "Um show de gastronomia!", "investimento": "R$300–400", "convidados": "70–120", "conhece": "Ouviu falar", "local": "SP Capital", "gastro": "Pilar central", "score": 64}, {"id": "1013274117927797", "date": "2026-05-26", "nome": "Caio Ruiz", "email": "caaio_ruiz@icloud.com", "telefone": "+5511949697174", "phone_wa": "5511949697174", "platform": "ig", "campanha": "[CBO] [TESTE] — 02 — SEM INTERESSE", "adset": "SP E INTERIOR SEM INTERESSE", "criativo": "É assim que o seu casamento acontece aqui.", "investimento": "R$300–400", "convidados": "70–120", "conhece": "Não conhece", "local": "Interior/Litoral SP", "gastro": "Pilar central", "score": 64}, {"id": "1005269525285872", "date": "2026-05-30", "nome": "Andreia Lucia Mantovan", "email": "almantovan21@gmail.com", "telefone": "+5517981256080", "phone_wa": "5517981256080", "platform": "ig", "campanha": "[CBO] [TESTE] — 04", "adset": "INT 22-40 HM NOIVOS", "criativo": "Muito além do churrasco, entregamos uma experiência gastronômica pensada para conectar sabor, apresentação e emoção.", "investimento": "R$300–400", "convidados": "70–120", "conhece": "Não conhece", "local": "Interior/Litoral SP", "gastro": "Pilar central", "score": 64}, {"id": "4433154473640448", "date": "2026-06-01", "nome": "Duda Prado", "email": "mariaaeduarda.prado15@gmail.com", "telefone": "+5516993643118", "phone_wa": "5516993643118", "platform": "ig", "campanha": "[CBO] [TESTE] — 04", "adset": "INT 22-40 HM NOIVOS", "criativo": "Muito além do churrasco, entregamos uma experiência gastronômica pensada para conectar sabor, apresentação e emoção.", "investimento": "R$300–400", "convidados": "70–120", "conhece": "Não conhece", "local": "Interior/Litoral SP", "gastro": "Pilar central", "score": 64}, {"id": "2549467548816372", "date": "2026-06-01", "nome": "Roberta Sartore", "email": "roberta_csmendes@hotmail.com", "telefone": "+5516982164599", "phone_wa": "5516982164599", "platform": "ig", "campanha": "[CBO] [TESTE] — 04", "adset": "INT 22-40 HM NOIVOS", "criativo": "Muito além do churrasco, entregamos uma experiência gastronômica pensada para conectar sabor, apresentação e emoção.", "investimento": "R$300–400", "convidados": "70–120", "conhece": "Não conhece", "local": "Interior/Litoral SP", "gastro": "Pilar central", "score": 64}, {"id": "2541477686268951", "date": "2026-05-26", "nome": "Soraya Marzagão Custódio Ramos", "email": "mcrsoraya@gmail.com", "telefone": "+5535984149694", "phone_wa": "5535984149694", "platform": "ig", "campanha": "[CBO] [TESTE] — 02", "adset": "INT 22-40 HM NOIVOS", "criativo": "É assim que o seu casamento acontece aqui.", "investimento": "R$300–400", "convidados": "120–200", "conhece": "Aberto a conhecer", "local": "Outro Estado", "gastro": "Principal encantamento", "score": 63}, {"id": "1543252557427925", "date": "2026-04-16", "nome": "Vinicius Bispo", "email": "vbispo_vinicius@hotmail.com", "telefone": "+5511981481037", "phone_wa": "5511981481037", "platform": "ig", "campanha": "[ENG] [FORM INSTA] [INSTAGRAM] [SÃO PAULO E INTERIOR] [HOMENS E MULHERES] [+22] [SEGUIDORES] [É assim que eu faço churrasco no seu casamento - Melhor Vídeo] - 05/01", "adset": "SP+INT [+22] SEGUIDORES", "criativo": "Guto - Ilha gastronomica", "investimento": "R$300–400", "convidados": "120–200", "conhece": "Não conhece", "local": "SP Capital", "gastro": "Pilar central", "score": 62}, {"id": "27033801242880048", "date": "2026-04-24", "nome": "Samara Pereira", "email": "sasa1_tatii@hotmail.com", "telefone": "+5511947166843", "phone_wa": "5511947166843", "platform": "ig", "campanha": "[CBO] [VALIDADOS]", "adset": "SP+INT 22-55 SEGUIDORES", "criativo": "Guto - Biro Biro", "investimento": "R$300–400", "convidados": "120–200", "conhece": "Não conhece", "local": "SP Capital", "gastro": "Pilar central", "score": 62}, {"id": "963465192943135", "date": "2026-05-08", "nome": "Rl Soluções Para Clubes", "email": "roberto@rlsolucoes.com.br", "telefone": "+5511983283443", "phone_wa": "5511983283443", "platform": "ig", "campanha": "[CBO] [VALIDADOS]", "adset": "SP+INT 22-55 SEGUIDORES", "criativo": "Guto - Ilha gastronomica", "investimento": "R$300–400", "convidados": "120–200", "conhece": "Não conhece", "local": "SP Capital", "gastro": "Pilar central", "score": 62}, {"id": "959021416944512", "date": "2026-05-31", "nome": "Fernanda Gabrielle", "email": "fernandamorais.sjc@gmail.com", "telefone": "+5512988204364", "phone_wa": "5512988204364", "platform": "ig", "campanha": "[CBO] [TESTE] — 02", "adset": "INT 22-40 HM NOIVOS", "criativo": "É assim que o seu casamento acontece aqui.", "investimento": "R$300–400", "convidados": "120–200", "conhece": "Não conhece", "local": "SP Capital", "gastro": "Pilar central", "score": 62}, {"id": "27518867627715432", "date": "2026-04-16", "nome": "Nathalia Santos Barbosa", "email": "nathy_style2008@hotmail.com", "telefone": "+5513997451032", "phone_wa": "5513997451032", "platform": "ig", "campanha": "[CBO] [VALIDADOS]", "adset": "SP+INT [SEM INTERESSE]", "criativo": "Guto - Biro Biro", "investimento": "R$300–400", "convidados": "70–120", "conhece": "Não conhece", "local": "SP Capital", "gastro": "Pilar central", "score": 61}, {"id": "927923213400721", "date": "2026-04-26", "nome": "Ni Alabarse", "email": "nirvana.260@hotmail.com", "telefone": "+5511947804854", "phone_wa": "5511947804854", "platform": "ig", "campanha": "[CBO] [VALIDADOS]", "adset": "SP+INT 22-55 SEGUIDORES", "criativo": "É assim que eu faço churrasco no seu casamento - Melhor Vídeo", "investimento": "R$300–400", "convidados": "70–120", "conhece": "Não conhece", "local": "SP Capital", "gastro": "Pilar central", "score": 61}, {"id": "2151394782314237", "date": "2026-05-05", "nome": "Milena Marques", "email": "milenamarques_7@hotmail.com", "telefone": "+558173117083", "phone_wa": "558173117083", "platform": "ig", "campanha": "[ENG] [FORM INSTA] [INSTAGRAM] [SÃO PAULO E INTERIOR] [HOMENS E MULHERES] [+22] [SEGUIDORES] [É assim que eu faço churrasco no seu casamento - Melhor Vídeo] - 05/01", "adset": "SP+INT [+22] SEGUIDORES", "criativo": "Guto - Ilha gastronomica", "investimento": "R$300–400", "convidados": "70–120", "conhece": "Não conhece", "local": "SP Capital", "gastro": "Pilar central", "score": 61}, {"id": "944023575201075", "date": "2026-05-13", "nome": "Bianca Reis", "email": "biancareis26@outlook.com", "telefone": "+5511954667488", "phone_wa": "5511954667488", "platform": "ig", "campanha": "[CBO] [VALIDADOS]", "adset": "SP+INT 22-55 SEGUIDORES", "criativo": "Guto - Ilha gastronomica", "investimento": "R$300–400", "convidados": "70–120", "conhece": "Não conhece", "local": "SP Capital", "gastro": "Pilar central", "score": 61}, {"id": "2102549470323956", "date": "2026-05-23", "nome": "Marcela Confessor", "email": "marcelaconfessor@hotmail.com", "telefone": "+5511985404095", "phone_wa": "5511985404095", "platform": "ig", "campanha": "[CBO] [TESTE]", "adset": "SP E INTERIOR SEM INTERESSE", "criativo": "Um show de gastronomia!", "investimento": "R$300–400", "convidados": "70–120", "conhece": "Não conhece", "local": "SP Capital", "gastro": "Pilar central", "score": 61}, {"id": "2499433640491766", "date": "2026-05-24", "nome": "Nidiara Barreto", "email": "nidiarabarreto@gmail.com", "telefone": "+5511976143056", "phone_wa": "5511976143056", "platform": "fb", "campanha": "[CBO] [TESTE] — 02 — SEM INTERESSE", "adset": "SP E INTERIOR SEM INTERESSE", "criativo": "É assim que o seu casamento acontece aqui.", "investimento": "R$300–400", "convidados": "70–120", "conhece": "Não conhece", "local": "SP Capital", "gastro": "Pilar central", "score": 61}, {"id": "835774486232259", "date": "2026-04-14", "nome": "Carla Costa", "email": "carla.handebol@hotmail.com", "telefone": "+5571988538999", "phone_wa": "5571988538999", "platform": "ig", "campanha": "[ENG] [FORM INSTATANEO] [INSTAGRAM] [INTERIOR] [HOMENS E MULHERES] [22-40] [NOIVOS] [Salmão]", "adset": "INT 22-40 HM NOIVOS", "criativo": "Guto - É assim que entregamos o salmão feito no infiernillo, sobre uma cama de sal.", "investimento": "R$300–400", "convidados": "70–120", "conhece": "Ouviu falar", "local": "Outro Estado", "gastro": "Principal encantamento", "score": 59}, {"id": "1298544872395658", "date": "2026-05-10", "nome": "Ana Stringhetta", "email": "anastringhetta1973@gmail.com", "telefone": "+5542984142020", "phone_wa": "5542984142020", "platform": "ig", "campanha": "[FORMS] [RMKT] [DEPOIMENTOS]", "adset": "MIX ENVOLVIMENTOS", "criativo": "COMPILADO", "investimento": "R$300–400", "convidados": "70–120", "conhece": "Ouviu falar", "local": "Outro Estado", "gastro": "Principal encantamento", "score": 59}, {"id": "988682970547541", "date": "2026-06-01", "nome": "Eduardo Nascimento", "email": "eduardoace_ze@hotmail.com", "telefone": "+553491949250", "phone_wa": "553491949250", "platform": "ig", "campanha": "[CBO] [TESTE] — 02 — SEM INTERESSE", "adset": "SP E INTERIOR SEM INTERESSE", "criativo": "É assim que o seu casamento acontece aqui.", "investimento": "R$400–700", "convidados": "120–200", "conhece": "Não conhece", "local": "Outro Estado", "gastro": "Pilar central", "score": 58}, {"id": "1649354172939348", "date": "2026-05-17", "nome": "Taluany Bárbara", "email": "taluzinhapacheco20@gmail.com", "telefone": "+5535998627734", "phone_wa": "5535998627734", "platform": "ig", "campanha": "[FORMS] [RMKT] [DEPOIMENTOS]", "adset": "MIX ENVOLVIMENTOS", "criativo": "COMPILADO", "investimento": "R$300–400", "convidados": "120–200", "conhece": "Ouviu falar", "local": "Outro Estado", "gastro": "Pilar central", "score": 55}, {"id": "1002752192425519", "date": "2026-04-29", "nome": "Thaís Mariane", "email": "thaisrodrigues9@hotmail.com", "telefone": "+5511960537547", "phone_wa": "5511960537547", "platform": "ig", "campanha": "[CBO] [VALIDADOS]", "adset": "SP+INT [SEM INTERESSE]", "criativo": "Guto - Ilha gastronomica", "investimento": "R$300–400", "convidados": "70–120", "conhece": "Ouviu falar", "local": "Mairiporã", "gastro": "Secundária", "score": 54}, {"id": "1359652559348514", "date": "2026-05-11", "nome": "Eliseu Sousa", "email": "Eliseusousarocha375@gmail.com", "telefone": "+5531983733102", "phone_wa": "5531983733102", "platform": "ig", "campanha": "[FORMS] [RMKT] [DEPOIMENTOS]", "adset": "MIX ENVOLVIMENTOS", "criativo": "COMPILADO", "investimento": "R$300–400", "convidados": "70–120", "conhece": "Ouviu falar", "local": "Outro Estado", "gastro": "Pilar central", "score": 54}, {"id": "1451312923401960", "date": "2026-04-21", "nome": "Samuel Ribeiro", "email": "samuel_santos212@hotmail.com", "telefone": "+5511949102467", "phone_wa": "5511949102467", "platform": "ig", "campanha": "[CBO] [VALIDADOS]", "adset": "SP+INT 22-55 SEGUIDORES", "criativo": "Guto - Ilha gastronomica", "investimento": "R$300–400", "convidados": "70–120", "conhece": "Não conhece", "local": "Outro Estado", "gastro": "Pilar central", "score": 51}, {"id": "870235842765105", "date": "2026-05-24", "nome": "Keila Granzotto", "email": "ksl_sjrp@hotmail.com", "telefone": "+5517991787633", "phone_wa": "5517991787633", "platform": "ig", "campanha": "[CBO] [TESTE] — 02", "adset": "INT 22-40 HM NOIVOS", "criativo": "É assim que o seu casamento acontece aqui.", "investimento": "R$300–400", "convidados": "70–120", "conhece": "Não conhece", "local": "Outro Estado", "gastro": "Pilar central", "score": 51}, {"id": "1714430789688895", "date": "2026-05-31", "nome": "Mirian Andrade", "email": "mirianstavalentim@yahoo.com.br", "telefone": "+5527996322582", "phone_wa": "5527996322582", "platform": "ig", "campanha": "[CBO] [TESTE]", "adset": "SP E INTERIOR SEM INTERESSE", "criativo": "Um show de gastronomia!", "investimento": "R$300–400", "convidados": "70–120", "conhece": "Não conhece", "local": "Outro Estado", "gastro": "Pilar central", "score": 51}, {"id": "987750866945008", "date": "2026-05-23", "nome": "Gabrielly Ferreira", "email": "gabrielly.calopsita.f.o@gmail.com", "telefone": "+5512982113468", "phone_wa": "5512982113468", "platform": "ig", "campanha": "[CBO] [TESTE]", "adset": "INT 22-40 HM NOIVOS", "criativo": "É assim que o seu casamento acontece aqui.", "investimento": "R$300–400", "convidados": "+200", "conhece": "Ouviu falar", "local": "Interior/Litoral SP", "gastro": "Secundária", "score": 50}, {"id": "1480431083621041", "date": "2026-05-24", "nome": "Thelma Mesquita", "email": "thelma_mesquita@hotmail.com", "telefone": "+5511982443474", "phone_wa": "5511982443474", "platform": "fb", "campanha": "[CBO] [TESTE]", "adset": "SP E INTERIOR SEM INTERESSE", "criativo": "Um show de gastronomia!", "investimento": "R$300–400", "convidados": "70–120", "conhece": "Aberto a conhecer", "local": "SP Capital", "gastro": "Secundária", "score": 47}, {"id": "1025122553521131", "date": "2026-05-29", "nome": "Carolina Maimone Delfim", "email": "carol_delfim@hotmail.com", "telefone": "+5516991379098", "phone_wa": "5516991379098", "platform": "ig", "campanha": "[CBO] [TESTE] — 02", "adset": "INT 22-40 HM NOIVOS", "criativo": "É assim que o seu casamento acontece aqui.", "investimento": "R$300–400", "convidados": "+200", "conhece": "Não conhece", "local": "Interior/Litoral SP", "gastro": "Secundária", "score": 47}, {"id": "1006242611874279", "date": "2026-05-31", "nome": "Natalia Almeida", "email": "nati.ramiro@icloud.com", "telefone": "+5519999060632", "phone_wa": "5519999060632", "platform": "ig", "campanha": "[CBO] [TESTE] — 03", "adset": "INT 22-40 HM NOIVOS", "criativo": "Um show de gastronomia!", "investimento": "R$300–400", "convidados": "+200", "conhece": "Não conhece", "local": "Interior/Litoral SP", "gastro": "Secundária", "score": 47}, {"id": "1004075508682821", "date": "2026-05-26", "nome": "Rafa Canton", "email": "rafaelacanton90@gmail.com", "telefone": "+5519997940110", "phone_wa": "5519997940110", "platform": "ig", "campanha": "[CBO] [TESTE] — 04", "adset": "INT 22-40 HM NOIVOS", "criativo": "Muito além do churrasco, entregamos uma experiência gastronômica pensada para conectar sabor, apresentação e emoção.", "investimento": "R$300–400", "convidados": "120–200", "conhece": "Não conhece", "local": "Interior/Litoral SP", "gastro": "Secundária", "score": 45}, {"id": "4001406693325998", "date": "2026-04-22", "nome": "Gi Marques", "email": "gisleneprata3@gmail.com", "telefone": "+5515991863446", "phone_wa": "5515991863446", "platform": "ig", "campanha": "[CBO] [VALIDADOS]", "adset": "SP+INT [SEM INTERESSE]", "criativo": "Guto - Biro Biro", "investimento": "R$300–400", "convidados": "70–120", "conhece": "Não conhece", "local": "Interior/Litoral SP", "gastro": "Secundária", "score": 44}, {"id": "1272264597973117", "date": "2026-05-12", "nome": "Lynda Macedo", "email": "macedolynda8@gmail.com", "telefone": "13982208883", "phone_wa": "13982208883", "platform": "ig", "campanha": "[CBO] [VALIDADOS]", "adset": "SP+INT [SEM INTERESSE]", "criativo": "Guto - Ilha gastronomica", "investimento": "R$300–400", "convidados": "70–120", "conhece": "Não conhece", "local": "Interior/Litoral SP", "gastro": "Secundária", "score": 44}, {"id": "1900980297976238", "date": "2026-05-23", "nome": "Manuelle.", "email": "manuelle.batista.08@gmail.com", "telefone": "(15) 98103-3036", "phone_wa": "(15)98103-3036", "platform": "ig", "campanha": "[CBO] [TESTE] — 01 — SEM INTERESSE", "adset": "SP E INTERIOR SEM INTERESSE", "criativo": "Se o noivo quer churrasco no casamento… então tem que ser uma experiência de verdade.  Aqui, o churrasco vai muito além do tradicional.", "investimento": "R$300–400", "convidados": "70–120", "conhece": "Não conhece", "local": "Interior/Litoral SP", "gastro": "Secundária", "score": 44}, {"id": "1649042386383835", "date": "2026-05-23", "nome": "Fernanda Santa Rosa Luz", "email": "fernanda_starosa@hotmail.com", "telefone": "+5511954511828", "phone_wa": "5511954511828", "platform": "ig", "campanha": "[CBO] [TESTE]", "adset": "SP E INTERIOR SEM INTERESSE", "criativo": "Um show de gastronomia!", "investimento": "R$300–400", "convidados": "70–120", "conhece": "Não conhece", "local": "Interior/Litoral SP", "gastro": "Secundária", "score": 44}, {"id": "886841591060069", "date": "2026-04-18", "nome": "Thainer Goerck Gea", "email": "thainergk@hotmail.com", "telefone": "+5511948883636", "phone_wa": "5511948883636", "platform": "ig", "campanha": "[CBO] [VALIDADOS]", "adset": "SP+INT 22-55 SEGUIDORES", "criativo": "Guto - Ilha gastronomica", "investimento": "R$300–400", "convidados": "70–120", "conhece": "Não conhece", "local": "SP Capital", "gastro": "Secundária", "score": 41}, {"id": "793110426933493", "date": "2026-04-20", "nome": "Denise Sousa", "email": "deniseetel@gmail.com", "telefone": "+5511971691830", "phone_wa": "5511971691830", "platform": "fb", "campanha": "[CBO] [VALIDADOS]", "adset": "SP+INT [SEM INTERESSE]", "criativo": "Guto - Biro Biro", "investimento": "R$300–400", "convidados": "70–120", "conhece": "Não conhece", "local": "SP Capital", "gastro": "Secundária", "score": 41}, {"id": "937318192430213", "date": "2026-04-22", "nome": "Belcassia", "email": "bel49_99@hotmail.com", "telefone": "+5519991391439", "phone_wa": "5519991391439", "platform": "ig", "campanha": "[CBO] [VALIDADOS]", "adset": "SP+INT [SEM INTERESSE]", "criativo": "Guto - Ilha gastronomica", "investimento": "R$300–400", "convidados": "70–120", "conhece": "Não conhece", "local": "SP Capital", "gastro": "Secundária", "score": 41}];
+
+// ── State ───────────────────────────────────────────────────
+const STORE_KEY = 'cc_leads_v1';
+let state = {};
+try { state = JSON.parse(localStorage.getItem(STORE_KEY)) || {}; } catch(e) { state = {}; }
+function saveLocal() { try { localStorage.setItem(STORE_KEY, JSON.stringify(state)); } catch(e){} }
+
+let sortCol = 'score', sortDir = -1, currentPage = 1, openDetailId = null;
+const PAGE_SIZE = 30;
+
+// ── State helpers ────────────────────────────────────────────
+function getStatus(id) { return (state[id] || {}).status || ''; }
+function getNote(id)   { return (state[id] || {}).note   || ''; }
+
+function setStatus(id, st) {
+  if (!state[id]) state[id] = {};
+  // Toggle: click same button to clear
+  state[id].status = (state[id].status === st) ? '' : st;
+  saveLocal();
+  saveToDB(id);
+  // Refresh just this row's appearance without full re-render
+  refreshRow(id);
+  updateStats();
+}
+
+function setNote(id, note) {
+  if (!state[id]) state[id] = {};
+  state[id].note = note;
+  saveLocal();
+  saveToDB(id);
+}
+
+function refreshRow(id) {
+  const st = getStatus(id);
+  // Update main row class
+  const mainRow = document.getElementById('main-' + id);
+  if (mainRow) {
+    mainRow.className = 'main-row ' + (rowClass(st) || '');
+    // Update mini status buttons
+    mainRow.querySelectorAll('.st-btn').forEach(btn => {
+      btn.classList.toggle('active', btn.dataset.st === st);
+    });
+  }
+  // Update detail row buttons
+  const detailRow = document.getElementById('detail-' + id);
+  if (detailRow) {
+    detailRow.querySelectorAll('.st-btn-lg').forEach(btn => {
+      btn.classList.toggle('active', btn.dataset.st === st);
+    });
+  }
+}
+
+function updateStats() {
+  const filtered = filteredLeads();
+  renderStats(filtered);
+}
+
+// ── Accordion ────────────────────────────────────────────────
+function toggleDetail(id, e) {
+  if (e) e.stopPropagation();
+  const detailRow = document.getElementById('detail-' + id);
+  const mainRow   = document.getElementById('main-'   + id);
+  if (!detailRow) return;
+  const isOpen = detailRow.style.display === 'table-row';
+  // Close any previously open
+  if (openDetailId && openDetailId !== id) {
+    const prev = document.getElementById('detail-' + openDetailId);
+    const prevMain = document.getElementById('main-' + openDetailId);
+    if (prev) prev.style.display = 'none';
+    if (prevMain) prevMain.classList.remove('row-expanded');
+  }
+  detailRow.style.display = isOpen ? 'none' : 'table-row';
+  mainRow && mainRow.classList.toggle('row-expanded', !isOpen);
+  openDetailId = isOpen ? null : id;
+}
+
+function scoreTier(s) {
+  if (s >= 65) return {cls:'sc-ap', label:'A+'};
+  if (s >= 50) return {cls:'sc-a',  label:'A'};
+  if (s >= 35) return {cls:'sc-b',  label:'B'};
+  return {cls:'sc-c', label:'C'};
+}
+function invClass(inv) {
+  if (inv === 'R$700+')    return 'pill-700';
+  if (inv === 'R$400–700') return 'pill-400';
+  return 'pill-300';
+}
+function localIcon(loc) {
+  const m = {'Mairiporã':'📍','SP Capital':'🏙️','Interior/Litoral SP':'🌿','Outro Estado':'✈️'};
+  return (m[loc] || '') + ' ' + loc;
+}
+function gastroShort(g) {
+  if (g === 'Principal encantamento') return '<span style="color:var(--green);font-weight:700;">Principal</span>';
+  if (g === 'Pilar central')          return '<span style="color:var(--blue);font-weight:700;">Pilar</span>';
+  return '<span style="color:var(--g500);">Sec.</span>';
+}
+function gastroFull(g) {
+  const m = {
+    'Principal encantamento': 'O principal elemento de encantamento dos convidados',
+    'Pilar central': 'Um dos pilares centrais do casamento',
+    'Secundária': 'Secundária — outros fornecedores são prioridade, mas quer qualidade'
+  };
+  return m[g] || g;
+}
+function conheceShort(c) {
+  if (c === 'Conhece e valoriza') return '<span style="color:var(--green);font-weight:700;">Conhece ✓</span>';
+  if (c === 'Aberto a conhecer')  return '<span style="color:var(--yellow);">Aberto</span>';
+  if (c === 'Ouviu falar')        return '<span style="color:var(--blue);">Ouviu</span>';
+  return '<span style="color:var(--g500);">Não conhece</span>';
+}
+function conheceFull(c) {
+  const m = {
+    'Conhece e valoriza': 'Conheço e valorizo eventos com assinatura gastronômica',
+    'Aberto a conhecer':  'Estou aberto(a) a conhecer, se fizer sentido para o meu perfil',
+    'Ouviu falar':        'Já ouvi falar, mas não sei muito',
+    'Não conhece':        'Não conheço'
+  };
+  return m[c] || c;
+}
+function localFull(loc) {
+  const m = {
+    'Mairiporã':         '📍 Mairiporã — Espaço Clube Carvão',
+    'SP Capital':        '🏙️ Cidade de São Paulo — Capital',
+    'Interior/Litoral SP': '🌿 Interior ou litoral de São Paulo',
+    'Outro Estado':      '✈️ Outro estado'
+  };
+  return m[loc] || loc;
+}
+function invFull(inv) {
+  const m = {
+    'R$300–400': 'Entre R$ 300 e R$ 400 por pessoa',
+    'R$400–700': 'Entre R$ 400 e R$ 700 por pessoa',
+    'R$700+':    'A partir de R$ 700 por pessoa — priorizando excelência'
+  };
+  return m[inv] || inv;
+}
+function convFull(c) {
+  const m = {'70–120':'70 a 120 convidados','120–200':'120 a 200 convidados','+200':'Mais de 200 convidados'};
+  return m[c] || c;
+}
+function statusLabel(st) {
+  const m = {hot:'🔥 Quente', qual:'✅ Qualificado', warm:'🔁 Nurture', cold:'❄️ Frio', dis:'❌ Desqualif.'};
+  return m[st] || '— Novo';
+}
+function rowClass(st) {
+  const m = {hot:'row-hot', qual:'row-qual', warm:'row-warm', dis:'row-dis'};
+  return m[st] || '';
+}
+
+// ── Build accordion detail row ────────────────────────────────
+function buildDetailRow(l) {
+  const st   = getStatus(l.id);
+  const note = getNote(l.id);
+  const statusBtns = [
+    ['hot','🔥 Quente'],['qual','✅ Qualificado'],['warm','🔁 Nurture'],['cold','❄️ Frio'],['dis','❌ Desqualif.']
+  ].map(([s,label]) =>
+    `<button class="st-btn-lg st-${s} ${st===s?'active':''}" data-st="${s}" onclick="setStatus('${l.id}','${s}');event.stopPropagation()">${label}</button>`
+  ).join('');
+
+  const campClean = l.campanha.replace('[FORMS NAT] [CBO] ','').replace('[FORMS NAT]','').trim();
+  const dateFormatted = l.date ? l.date.slice(8)+'/'+l.date.slice(5,7)+'/'+l.date.slice(0,4) : '—';
+  const tier = scoreTier(l.score);
+
+  return `<tr id="detail-${l.id}" class="detail-row" style="display:none" onclick="event.stopPropagation()">
+  <td colspan="13">
+    <div class="detail-inner">
+
+      <div class="detail-section">
+        <div class="detail-label">🍖 Experiência Gastronômica</div>
+        <div class="detail-value">${gastroFull(l.gastro)}</div>
+      </div>
+
+      <div class="detail-section">
+        <div class="detail-label">💰 Investimento por Convidado</div>
+        <div class="detail-value">${invFull(l.investimento)}</div>
+      </div>
+
+      <div class="detail-section">
+        <div class="detail-label">👥 Número de Convidados</div>
+        <div class="detail-value">${convFull(l.convidados)}</div>
+      </div>
+
+      <div class="detail-section">
+        <div class="detail-label">📍 Local do Casamento</div>
+        <div class="detail-value">${localFull(l.local)}</div>
+      </div>
+
+      <div class="detail-section">
+        <div class="detail-label">🔎 Conhece o Clube Carvão?</div>
+        <div class="detail-value">${conheceFull(l.conhece)}</div>
+      </div>
+
+      <div class="detail-section">
+        <div class="detail-label">📊 Score Automático</div>
+        <div class="detail-value"><span class="score-badge ${tier.cls}" style="width:auto;padding:3px 10px;">${tier.label} — ${l.score} pts</span></div>
+        <div class="detail-value small" style="margin-top:6px;">Base: local + ticket + gastro + awareness + convidados</div>
+      </div>
+
+      <div class="detail-section two">
+        <div class="detail-label">🎨 Criativo · Adset · Campanha</div>
+        <div class="detail-value">${l.criativo}</div>
+        <div class="detail-value small" style="margin-top:4px;">${l.adset} &nbsp;·&nbsp; ${campClean}</div>
+        <div class="detail-value small" style="margin-top:2px;">${l.platform === 'ig' ? 'Instagram' : 'Facebook'} &nbsp;·&nbsp; ${dateFormatted}</div>
+      </div>
+
+      <div class="detail-section">
+        <div class="detail-label">📱 Contato</div>
+        <div style="margin-bottom:8px;"><a class="detail-wa" href="https://wa.me/${l.phone_wa}?text=Ol%C3%A1+${encodeURIComponent(l.nome.split(' ')[0])}%2C+vi+que+voc%C3%AA+tem+interesse+em+saber+mais+sobre+o+Clube+Carv%C3%A3o+para+o+seu+casamento!" target="_blank">💬 WhatsApp</a></div>
+        <div class="detail-value small">${l.telefone}</div>
+        <div class="detail-value small">${l.email}</div>
+      </div>
+
+      <div class="detail-actions">
+        <div>
+          <div class="detail-label" style="margin-bottom:8px;">Status do Lead</div>
+          <div class="status-wrap-lg">${statusBtns}</div>
+        </div>
+        <div style="flex:1;">
+          <div class="detail-label" style="margin-bottom:8px;">Anotações</div>
+          <textarea class="note-textarea" placeholder="Histórico de contato, observações, próximo passo..." onclick="event.stopPropagation()" onchange="setNote('${l.id}',this.value)">${note.replace(/</g,'&lt;')}</textarea>
+        </div>
+      </div>
+
+    </div>
+  </td>
+</tr>`;
+}
+
+// ── Populate filters ────────────────────────────────────────
+function populateFilters() {
+  const camps  = [...new Set(RAW_LEADS.map(l => l.campanha))].sort();
+  const adsets = [...new Set(RAW_LEADS.map(l => l.adset))].sort();
+  const locals = [...new Set(RAW_LEADS.map(l => l.local))].sort();
+  const invs   = [...new Set(RAW_LEADS.map(l => l.investimento))].sort();
+
+  const sel = (id, arr) => {
+    const el = document.getElementById(id);
+    arr.forEach(v => { const o = document.createElement('option'); o.value = v; o.textContent = v; el.appendChild(o); });
+  };
+  sel('fcamp',  camps);
+  sel('fadset', adsets);
+  sel('flocal', locals);
+  sel('finv',   invs);
+}
+
+// ── Filter + Sort ───────────────────────────────────────────
+function filteredLeads() {
+  const srch   = document.getElementById('srch').value.toLowerCase().trim();
+  const camp   = document.getElementById('fcamp').value;
+  const adset  = document.getElementById('fadset').value;
+  const local  = document.getElementById('flocal').value;
+  const inv    = document.getElementById('finv').value;
+  const fstatus = document.getElementById('fstatus').value;
+
+  return RAW_LEADS.filter(l => {
+    const st = getStatus(l.id);
+    if (fstatus) {
+      const target = fstatus === '__novo__' ? '' : fstatus;
+      if (st !== target) return false;
+    }
+    if (camp  && l.campanha !== camp)     return false;
+    if (adset && l.adset    !== adset)    return false;
+    if (local && l.local    !== local)    return false;
+    if (inv   && l.investimento !== inv)  return false;
+    if (srch) {
+      const hay = (l.nome+l.email+l.telefone).toLowerCase();
+      if (!hay.includes(srch)) return false;
+    }
+    return true;
+  }).sort((a, b) => {
+    let va = a[sortCol], vb = b[sortCol];
+    if (sortCol === 'status') { va = getStatus(a.id); vb = getStatus(b.id); }
+    if (va === undefined) va = '';
+    if (vb === undefined) vb = '';
+    if (typeof va === 'number') return sortDir * (va - vb);
+    return sortDir * String(va).localeCompare(String(vb), 'pt');
+  });
+}
+
+// ── Stats bar ───────────────────────────────────────────────
+function renderStats(leads) {
+  const counts = {hot:0, qual:0, warm:0, cold:0, dis:0, novo:0};
+  RAW_LEADS.forEach(l => {
+    const st = getStatus(l.id) || 'novo';
+    if (counts[st] !== undefined) counts[st]++;
+  });
+  document.getElementById('crm-stats').innerHTML = `
+    <div class="cstat"><div class="cv">${RAW_LEADS.length}</div><div class="cl">Total</div></div>
+    <div class="cstat hot"><div class="cv">${counts.hot}</div><div class="cl">🔥 Quente</div></div>
+    <div class="cstat qual"><div class="cv">${counts.qual}</div><div class="cl">✅ Qualificado</div></div>
+    <div class="cstat warm"><div class="cv">${counts.warm}</div><div class="cl">🔁 Nurture</div></div>
+    <div class="cstat cold"><div class="cv">${counts.cold}</div><div class="cl">❄️ Frio</div></div>
+    <div class="cstat dis"><div class="cv">${counts.dis}</div><div class="cl">❌ Desqualif.</div></div>
+    <div class="cstat"><div class="cv">${counts.novo}</div><div class="cl">— Novo</div></div>
+    <div class="cstat" style="margin-left:auto;border-color:var(--ember);border-top:2px solid var(--ember);"><div class="cv" style="color:var(--ember);">${leads.length}</div><div class="cl">Filtrado</div></div>
+  `;
+}
+
+// ── Pagination ──────────────────────────────────────────────
+function renderPagination(total) {
+  const pages = Math.ceil(total / PAGE_SIZE);
+  if (pages <= 1) { document.getElementById('pagination').innerHTML=''; document.getElementById('page-info').textContent=''; return; }
+  document.getElementById('page-info').textContent = `Exibindo ${Math.min((currentPage-1)*PAGE_SIZE+1, total)}–${Math.min(currentPage*PAGE_SIZE, total)} de ${total} leads`;
+  let html = '';
+  for (let i = 1; i <= pages; i++) {
+    html += `<button class="pg-btn${i===currentPage?' active':''}" onclick="goPage(${i})">${i}</button>`;
+  }
+  document.getElementById('pagination').innerHTML = html;
+}
+
+function goPage(p) { currentPage = p; renderLeads(); }
+
+// ── Render table ────────────────────────────────────────────
+function renderLeads() {
+  openDetailId = null;
+  const all = filteredLeads();
+  renderStats(all);
+  renderPagination(all.length);
+
+  const page = all.slice((currentPage-1)*PAGE_SIZE, currentPage*PAGE_SIZE);
+  const tbody = document.getElementById('leads-tbody');
+
+  if (all.length === 0) {
+    tbody.innerHTML = '';
+    document.getElementById('no-leads').style.display = 'block';
+    return;
+  }
+  document.getElementById('no-leads').style.display = 'none';
+
+  tbody.innerHTML = page.map(l => {
+    const st   = getStatus(l.id);
+    const note = getNote(l.id);
+    const tier = scoreTier(l.score);
+    const campShort = l.campanha.replace('[FORMS NAT] [CBO] ','').replace('[FORMS NAT]','').trim();
+    const dateShort = l.date ? l.date.slice(5).replace('-','/') : '';
+    const notePreview = note.length > 28 ? note.slice(0,28)+'…' : note;
+
+    const mainRow = `<tr id="main-${l.id}" class="main-row ${rowClass(st)}" onclick="toggleDetail('${l.id}',event)">
+  <td><span class="score-badge ${tier.cls}">${tier.label}</span><span style="font-size:10px;color:var(--g500);display:block;">${l.score}pts</span></td>
+  <td>
+    <div class="status-wrap" onclick="event.stopPropagation()">
+      <button class="st-btn st-hot ${st==='hot'?'active':''}" data-st="hot" onclick="setStatus('${l.id}','hot')" title="Quente">🔥</button>
+      <button class="st-btn st-qual ${st==='qual'?'active':''}" data-st="qual" onclick="setStatus('${l.id}','qual')" title="Qualificado">✅</button>
+      <button class="st-btn st-warm ${st==='warm'?'active':''}" data-st="warm" onclick="setStatus('${l.id}','warm')" title="Nurture">🔁</button>
+      <button class="st-btn st-cold ${st==='cold'?'active':''}" data-st="cold" onclick="setStatus('${l.id}','cold')" title="Frio">❄️</button>
+      <button class="st-btn st-dis  ${st==='dis' ?'active':''}" data-st="dis"  onclick="setStatus('${l.id}','dis')"  title="Desqualif.">❌</button>
+    </div>
+  </td>
+  <td><div style="font-weight:700;color:var(--charcoal);white-space:nowrap;">${l.nome} <span class="expand-icon">▼</span></div><div class="email-small">${l.email}</div></td>
+  <td style="white-space:nowrap;" onclick="event.stopPropagation()">
+    <a class="phone-link" href="https://wa.me/${l.phone_wa}?text=Ol%C3%A1+${encodeURIComponent(l.nome.split(' ')[0])}%2C+vi+que+voc%C3%AA+tem+interesse+em+saber+mais+sobre+o+Clube+Carv%C3%A3o+para+o+seu+casamento!" target="_blank">📱 ${l.telefone}</a>
+  </td>
+  <td style="white-space:nowrap;">${dateShort}<span class="email-small" style="display:block;">${l.platform==='ig'?'IG':'FB'}</span></td>
+  <td><span style="font-size:10px;color:var(--g700);">${campShort}</span></td>
+  <td><span style="font-size:10px;color:var(--g700);">${l.adset}</span></td>
+  <td><span class="pill-inv ${invClass(l.investimento)}">${l.investimento}</span></td>
+  <td><span style="font-size:11px;">${localIcon(l.local)}</span></td>
+  <td><span style="font-size:11px;color:var(--g700);">${l.convidados}</span></td>
+  <td>${gastroShort(l.gastro)}</td>
+  <td>${conheceShort(l.conhece)}</td>
+  <td><span style="font-size:10px;color:var(--g500);font-style:${note?'normal':'italic'}">${notePreview || 'clique para anotar'}</span></td>
+</tr>`;
+
+    return mainRow + buildDetailRow(l);
+  }).join('');
+}
+
+// ── Sort ────────────────────────────────────────────────────
+function sortBy(col) {
+  if (sortCol === col) sortDir *= -1;
+  else { sortCol = col; sortDir = col === 'score' ? -1 : 1; }
+  currentPage = 1;
+  renderLeads();
+}
+
+// ── Reset filters ───────────────────────────────────────────
+function resetFilters() {
+  ['srch'].forEach(id => document.getElementById(id).value = '');
+  ['fcamp','fadset','flocal','finv','fstatus'].forEach(id => document.getElementById(id).selectedIndex = 0);
+  currentPage = 1;
+  renderLeads();
+}
+
+// ── Export CSV ──────────────────────────────────────────────
+function exportCSV() {
+  const leads = filteredLeads();
+  const cols = ['nome','email','telefone','date','campanha','adset','criativo','investimento','convidados','local','gastro','conhece','score','status','nota'];
+  const header = cols.join(';');
+  const rows = leads.map(l => {
+    const st = getStatus(l.id);
+    const note = getNote(l.id);
+    return [l.nome,l.email,l.telefone,l.date,l.campanha,l.adset,l.criativo,l.investimento,l.convidados,l.local,l.gastro,l.conhece,l.score,statusLabel(st),note]
+      .map(v => '"'+String(v||'').replace(/"/g,'""')+'"').join(';');
+  });
+  const csv = '﻿' + [header,...rows].join('\n');
+  const a = document.createElement('a');
+  a.href = 'data:text/csv;charset=utf-8,' + encodeURIComponent(csv);
+  a.download = 'clube-carvao-leads-'+new Date().toISOString().slice(0,10)+'.csv';
+  a.click();
+}
+
+// ── Init ────────────────────────────────────────────────────
+(function init() {
+  populateFilters();
+
+  // Restore Supabase config if previously saved
+  const cfg = getSavedConfig();
+  if (cfg.url && cfg.key) {
+    document.getElementById('setup-banner').classList.add('hidden');
+    initSupabase(cfg.url, cfg.key);
+  } else if (localStorage.getItem('cc_setup_dismissed')) {
+    document.getElementById('setup-banner').classList.add('hidden');
+  }
+})();
+</script>
+</body>
+</html>

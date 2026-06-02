@@ -1,0 +1,24 @@
+{
+  "slug": "clube-carvao-2026-06-01",
+  "client": "Clube Carvao",
+  "title": "Relatorio Clube Carvao - 01/06/2026",
+  "period": "02/05/2026 a 31/05/2026",
+  "reportDate": "2026-06-01",
+  "primaryReport": "relatorio/index.html",
+  "publication": {
+    "status": "interno",
+    "domain": "",
+    "suggestedDomain": "clube-carvao-relatorio.luminus.app"
+  },
+  "notes": "Relatorio principal de midia e relatorio complementar de Forms/UTM.",
+  "tax": {
+    "provider": "Meta Ads Brasil",
+    "rate": 0.1215,
+    "components": {
+      "pisCofins": 0.0925,
+      "iss": 0.029
+    },
+    "label": "PIS/COFINS 9,25% + ISS 2,9%",
+    "calculation": "spend_with_tax = spend_without_tax * 1.1215"
+  }
+}

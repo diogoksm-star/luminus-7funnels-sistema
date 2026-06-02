@@ -1,36 +1,80 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# luminus OS
 
-## Getting Started
+Ecossistema proprietario da luminus em Next.js 16, React 19 e Tailwind v4.
 
-First, run the development server:
+## Zonas
 
-```bash
+- Publica: `/`, `/servicos`, `/trabalhos`, `/aplicar`
+- Relatorios publicos: `/r/[slug]` e dominios configurados via manifesto
+- Interna protegida: `/dashboard`, `/marca`, `/ofertas`, `/conteudo`, `/processos`, `/documentos`, `/relatorios`, `/midia`, `/clientes`, `/projetos`, `/entregas`, `/financeiro`
+
+## Rodar local
+
+```powershell
+npm install
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Abrir:
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+```txt
+http://localhost:3000
+```
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+## Acesso interno
 
-## Learn More
+Em desenvolvimento, as credenciais padrao sao:
 
-To learn more about Next.js, take a look at the following resources:
+- usuario: `equipe`
+- senha: `luminus`
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+Em producao, configurar no ambiente:
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+```txt
+AUTH_USERNAME
+AUTH_PASSWORD
+AUTH_SECRET
+```
 
-## Deploy on Vercel
+`AUTH_SECRET` e obrigatorio em producao.
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+## Verificacao
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+```powershell
+npm run lint
+npm run build
+```
+
+## Deploy
+
+Leia `DEPLOY.md`.
+
+## Relatorios
+
+A pasta `Relatorio/` dentro do app guarda os manifestos e HTMLs deployaveis.
+
+Cada relatorio segue:
+
+```txt
+Relatorio/
+  clientes/
+    cliente-slug/
+      data-ou-periodo/
+        manifest.json
+        relatorio/
+          index.html
+```
+
+Arquivos fonte como CSV/XLS/XLSX devem ficar privados quando tiverem leads ou dados sensiveis.
+
+## Estrutura
+
+- `src/app/(public)` e `src/app/(internal)` - rotas por zona
+- `src/app/login/` - login e server actions
+- `src/app/r/[slug]/` - publicacao isolada de relatorios
+- `src/app/api/relatorios/[...path]/` - servidor dos HTMLs de relatorio
+- `src/lib/auth.ts` e `src/proxy.ts` - auth da zona interna
+- `src/lib/report-library.ts` - leitura da biblioteca de relatorios
+- `src/components/` - UI, app shell e navegacao publica
+- `supabase/` - schemas e migracoes SQL
+

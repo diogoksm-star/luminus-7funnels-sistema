@@ -1,0 +1,849 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<title>Relatório Guto Ziani — 01/06/2026</title>
+<style>
+:root {
+  --navy:#0F1F3D; --navy2:#1A2F52; --navy3:#243A63;
+  --gold:#F0B429; --gold-light:#FFD86B; --gold-dark:#C08B00;
+  --white:#fff; --g50:#F7F8FA; --g100:#EEF0F5; --g200:#DDE1EA;
+  --g500:#6B7490; --g700:#3A4060; --g900:#131729;
+  --green:#10B981; --gbg:#ECFDF5;
+  --yellow:#F59E0B; --ybg:#FFFBEB;
+  --red:#EF4444; --rbg:#FEF2F2;
+  --blue:#3B82F6; --bbg:#EFF6FF;
+  --orange:#E8671A; --obg:#FEF0E7;
+}
+*{margin:0;padding:0;box-sizing:border-box;}
+body{font-family:'Segoe UI',Arial,sans-serif;background:var(--g50);color:var(--g900);font-size:13px;line-height:1.6;}
+
+.cover{background:linear-gradient(135deg,var(--navy) 0%,var(--navy2) 55%,var(--navy3) 100%);color:var(--white);padding:56px 50px 40px;position:relative;overflow:hidden;}
+.cover::before{content:'';position:absolute;top:-80px;right:-60px;width:340px;height:340px;border-radius:50%;background:rgba(240,180,41,.07);}
+.cover::after{content:'';position:absolute;bottom:-60px;left:-40px;width:220px;height:220px;border-radius:50%;background:rgba(59,130,246,.05);}
+.badge{display:inline-block;background:var(--gold);color:var(--navy);font-weight:700;font-size:10px;letter-spacing:1.5px;text-transform:uppercase;padding:4px 12px;border-radius:4px;margin-bottom:18px;}
+.cover h1{font-size:34px;font-weight:700;line-height:1.2;margin-bottom:6px;}
+.cover h1 span{color:var(--gold-light);}
+.cover p{color:rgba(255,255,255,.60);font-size:14px;margin-bottom:36px;}
+.cover-meta{display:flex;gap:36px;border-top:1px solid rgba(255,255,255,.12);padding-top:24px;flex-wrap:wrap;}
+.cover-meta-item label{display:block;font-size:10px;color:rgba(255,255,255,.40);text-transform:uppercase;letter-spacing:1px;margin-bottom:3px;}
+.cover-meta-item value{display:block;font-size:17px;font-weight:700;color:var(--gold-light);}
+
+.container{max-width:1080px;margin:0 auto;padding:36px 28px;}
+
+.section{margin-bottom:44px;}
+.section-header{display:flex;align-items:center;gap:10px;margin-bottom:18px;padding-bottom:12px;border-bottom:2px solid var(--g200);}
+.section-icon{width:30px;height:30px;background:var(--navy);border-radius:7px;display:flex;align-items:center;justify-content:center;font-size:14px;flex-shrink:0;}
+.section-title{font-size:17px;font-weight:700;color:var(--navy);}
+.section-sub{font-size:12px;color:var(--g500);margin-top:1px;}
+
+.kpi-grid{display:grid;grid-template-columns:repeat(5,1fr);gap:14px;margin-bottom:30px;}
+.kpi-card{background:var(--white);border-radius:11px;padding:18px;box-shadow:0 1px 3px rgba(0,0,0,.06);border:1px solid var(--g200);border-top:3px solid var(--g200);}
+.kpi-card.t-navy{border-top-color:var(--navy);}
+.kpi-card.t-green{border-top-color:var(--green);}
+.kpi-card.t-blue{border-top-color:var(--blue);}
+.kpi-card.t-gold{border-top-color:var(--gold);}
+.kpi-card.t-red{border-top-color:var(--red);}
+.kpi-label{font-size:10px;font-weight:700;color:var(--g500);text-transform:uppercase;letter-spacing:.8px;margin-bottom:8px;}
+.kpi-value{font-size:21px;font-weight:700;color:var(--navy);margin-bottom:3px;}
+.kpi-note{font-size:11px;color:var(--g500);}
+
+.camp-card{background:var(--white);border-radius:11px;border:1px solid var(--g200);box-shadow:0 1px 3px rgba(0,0,0,.05);margin-bottom:22px;overflow:hidden;}
+.camp-head{background:var(--navy);color:var(--white);padding:13px 18px;display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;}
+.camp-name{font-size:13px;font-weight:700;}
+.camp-file{font-size:10px;color:rgba(255,255,255,.40);font-family:monospace;margin-top:2px;}
+.camp-spend{font-size:15px;font-weight:700;color:var(--gold-light);white-space:nowrap;}
+.camp-stats{display:grid;grid-template-columns:repeat(6,1fr);padding:14px 18px;gap:12px;border-bottom:1px solid var(--g100);}
+.cs label{font-size:10px;color:var(--g500);text-transform:uppercase;letter-spacing:.6px;display:block;margin-bottom:1px;}
+.cs value{font-size:14px;font-weight:700;color:var(--navy);}
+.cs.good value{color:var(--green);}
+.cs.bad value{color:var(--red);}
+
+.tw{overflow-x:auto;padding:0 0 18px;}
+table{width:100%;border-collapse:collapse;font-size:12px;}
+th{background:var(--g50);color:var(--g700);font-weight:700;text-align:left;padding:8px 9px;border-bottom:2px solid var(--g200);font-size:10px;text-transform:uppercase;letter-spacing:.5px;white-space:nowrap;}
+td{padding:7px 9px;border-bottom:1px solid var(--g100);color:var(--g700);vertical-align:middle;}
+tr:last-child td{border-bottom:none;}
+tr:hover td{background:var(--g50);}
+.td-name{font-weight:600;color:var(--navy);}
+.td-r{text-align:right;}
+.td-c{text-align:center;}
+
+.bdg{display:inline-block;padding:2px 8px;border-radius:20px;font-size:10px;font-weight:700;}
+.bdg-green{background:var(--gbg);color:#059669;}
+.bdg-yellow{background:var(--ybg);color:#D97706;}
+.bdg-red{background:var(--rbg);color:#DC2626;}
+.bdg-gray{background:var(--g100);color:var(--g500);}
+.bdg-gold{background:#FEF3C7;color:#92400E;}
+.bdg-blue{background:var(--bbg);color:#1D4ED8;}
+.bdg-navy{background:var(--navy);color:var(--gold-light);}
+.bdg-orange{background:var(--obg);color:#C05213;}
+
+.alert{border-radius:8px;padding:11px 14px;margin-bottom:10px;font-size:12px;border-left:3px solid;}
+.alert-green{background:var(--gbg);border-color:var(--green);color:#065F46;}
+.alert-yellow{background:var(--ybg);border-color:var(--yellow);color:#92400E;}
+.alert-red{background:var(--rbg);border-color:var(--red);color:#991B1B;}
+.alert-blue{background:var(--bbg);border-color:var(--blue);color:#1E40AF;}
+.alert-orange{background:var(--obg);border-color:var(--orange);color:#7A2F00;}
+.alert-navy{background:#EEF2FF;border-color:var(--navy);color:#1E3A5F;}
+.alert strong{font-weight:700;}
+
+.rn{display:inline-flex;width:20px;height:20px;border-radius:50%;background:var(--navy);color:#fff;font-size:10px;font-weight:700;align-items:center;justify-content:center;}
+.rn.g{background:var(--gold);color:var(--navy);}
+.rn.s{background:#94A3B8;}
+.rn.b{background:#CD7F32;}
+
+.two-col{display:grid;grid-template-columns:1fr 1fr;gap:20px;}
+.box-card{background:var(--white);border-radius:11px;border:1px solid var(--g200);padding:18px;}
+.box-card h4{font-size:13px;font-weight:700;color:var(--navy);margin-bottom:12px;padding-bottom:10px;border-bottom:1px solid var(--g100);}
+
+.quality-bar{display:flex;gap:6px;align-items:center;font-size:11px;}
+.qb{width:10px;height:10px;border-radius:50%;flex-shrink:0;}
+.qb-green{background:var(--green);}
+.qb-yellow{background:var(--yellow);}
+.qb-red{background:var(--red);}
+.qb-gray{background:var(--g200);}
+
+.divider{height:1px;background:var(--g200);margin:32px 0;}
+footer{background:var(--navy);color:rgba(255,255,255,.4);text-align:center;padding:18px;font-size:11px;margin-top:40px;}
+
+@media print{
+  body{background:#fff;}
+  .camp-card,.kpi-card,.box-card{box-shadow:none;}
+  .cover,.camp-head{-webkit-print-color-adjust:exact;print-color-adjust:exact;}
+}
+
+
+
+.tax-section{margin:0 0 32px;}
+.tax-eyebrow{font-size:11px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:var(--gold,#B8860B);margin-bottom:8px;}
+.tax-title{font-size:22px;font-weight:900;color:var(--black,#0A0A0A);margin:0 0 6px;}
+.tax-sub{font-size:13px;color:var(--g600,#525252);margin:0 0 18px;line-height:1.5;}
+.tax-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;}
+.tax-card{background:var(--white,#FFFFFF);border:1px solid var(--border,#E5E5E5);border-radius:18px;padding:18px;box-shadow:0 14px 40px rgba(0,0,0,.06);}
+.tax-card.tax-total{border-color:rgba(184,134,11,.35);box-shadow:0 16px 50px rgba(184,134,11,.12);}
+.tax-label{font-size:11px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--g500,#737373);margin-bottom:10px;}
+.tax-value{font-size:26px;font-weight:900;color:var(--black,#0A0A0A);letter-spacing:-.03em;}
+.tax-card.tax-total .tax-value{color:var(--gold-dark,#8B6508);}
+.tax-note{margin-top:12px;border-radius:14px;background:rgba(184,134,11,.08);border:1px solid rgba(184,134,11,.18);padding:12px 14px;color:var(--g700,#404040);font-size:12px;line-height:1.55;}
+@media(max-width:800px){.tax-grid{grid-template-columns:1fr}.tax-value{font-size:24px}}
+</style>
+</head>
+<body>
+
+<!-- CAPA -->
+<div class="cover">
+  <div class="badge">Relatório de Performance</div>
+  <h1>Guto <span>Ziani</span></h1>
+  <p>Gestão de tráfego pago · Meta Ads · Objetivo: Conversões (Compras)</p>
+  <div class="cover-meta">
+    <div class="cover-meta-item"><label>Período</label><value>01/05 – 31/05/2026</value></div>
+    <div class="cover-meta-item"><label>Investimento</label><value>R$ 7.430,74</value></div>
+    <div class="cover-meta-item"><label>Conversões</label><value>46 compras</value></div>
+    <div class="cover-meta-item"><label>CPP Médio</label><value>R$ 161,54</value></div>
+    <div class="cover-meta-item"><label>Relatório gerado</label><value>01/06/2026</value></div>
+  </div>
+</div>
+
+<div class="container">
+
+
+
+<section class="section tax-section" data-luminus-meta-tax="12.15">
+  <div class="tax-eyebrow">Tributacao Meta Ads Brasil</div>
+  <h2 class="tax-title">Investimento com e sem imposto</h2>
+  <p class="tax-sub">Camada operacional para leitura financeira do trafego pago. O gasto principal segue como valor de midia sem imposto; abaixo fica o impacto estimado da taxa informada.</p>
+  <div class="tax-grid">
+    <div class="tax-card">
+      <div class="tax-label">Gasto sem imposto</div>
+      <div class="tax-value">R$ 2.427,77</div>
+    </div>
+    <div class="tax-card">
+      <div class="tax-label">Imposto estimado 12,15%</div>
+      <div class="tax-value">R$ 294,97</div>
+    </div>
+    <div class="tax-card tax-total">
+      <div class="tax-label">Gasto com imposto</div>
+      <div class="tax-value">R$ 2.722,74</div>
+    </div>
+  </div>
+  <div class="tax-note">Calculo aplicado: gasto com imposto = gasto de midia x 1,1215. Composicao usada: PIS/COFINS 9,25% + ISS 2,9%. Conferir sempre com a cobranca/fatura oficial da conta de anuncios.</div>
+</section>
+<!-- ═══════════════ SEÇÃO 1: RESUMO EXECUTIVO ═══════════════ -->
+<div class="section">
+  <div class="section-header">
+    <div class="section-icon">📊</div>
+    <div><div class="section-title">Resumo Executivo</div><div class="section-sub">Métricas consolidadas do mês de maio 2026</div></div>
+  </div>
+
+  <div class="kpi-grid">
+    <div class="kpi-card t-navy">
+      <div class="kpi-label">Investimento Total</div>
+      <div class="kpi-value">R$ 7.430</div>
+      <div class="kpi-note">15 campanhas com gasto</div>
+    </div>
+    <div class="kpi-card t-green">
+      <div class="kpi-label">Conversões (Compras)</div>
+      <div class="kpi-value">46</div>
+      <div class="kpi-note">Pixel de compra Meta</div>
+    </div>
+    <div class="kpi-card t-gold">
+      <div class="kpi-label">CPP Médio</div>
+      <div class="kpi-value">R$ 161,54</div>
+      <div class="kpi-note">Melhor: R$ 67,95</div>
+    </div>
+    <div class="kpi-card t-blue">
+      <div class="kpi-label">Impressões</div>
+      <div class="kpi-value">299 mil</div>
+      <div class="kpi-note">Alcance: 115.663 pessoas</div>
+    </div>
+    <div class="kpi-card t-red">
+      <div class="kpi-label">CTR / CPM</div>
+      <div class="kpi-value">1,16%</div>
+      <div class="kpi-note">CPM médio R$ 24,85</div>
+    </div>
+  </div>
+
+  <div class="alert alert-orange">
+    <strong>⚠ Nenhuma campanha ativa ao encerramento do período.</strong> Todas as campanhas estão pausadas (inactive / not_delivering). Possível pausa estratégica entre lançamentos ou reorganização de estrutura.
+  </div>
+</div>
+
+<!-- ═══════════════ SEÇÃO 2: VISÃO GERAL DAS CAMPANHAS ═══════════════ -->
+<div class="section">
+  <div class="section-header">
+    <div class="section-icon">🎯</div>
+    <div><div class="section-title">Visão Geral das Campanhas</div><div class="section-sub">15 campanhas com investimento no período 01/05 – 31/05/2026</div></div>
+  </div>
+
+  <div class="tw">
+    <table>
+      <thead>
+        <tr>
+          <th>#</th>
+          <th>Campanha</th>
+          <th class="td-r">Gasto</th>
+          <th class="td-c">Compras</th>
+          <th class="td-r">CPP</th>
+          <th class="td-r">Impressões</th>
+          <th class="td-r">Cliques</th>
+          <th class="td-r">CTR</th>
+          <th class="td-r">CPM</th>
+          <th class="td-c">Status</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td class="td-c"><span class="rn g">1</span></td>
+          <td class="td-name">ALL [BESTS] MAR-ABR</td>
+          <td class="td-r">R$ 1.771,69</td>
+          <td class="td-c"><strong>14</strong></td>
+          <td class="td-r"><span class="bdg bdg-yellow">R$ 126,55</span></td>
+          <td class="td-r">65.058</td>
+          <td class="td-r">845</td>
+          <td class="td-r">1,30%</td>
+          <td class="td-r">R$ 27,23</td>
+          <td class="td-c"><span class="bdg bdg-gray">Pausada</span></td>
+        </tr>
+        <tr>
+          <td class="td-c"><span class="rn s">2</span></td>
+          <td class="td-name">[NOVA DATA] [WEB] [IMGS] — 6a 10</td>
+          <td class="td-r">R$ 1.201,55</td>
+          <td class="td-c"><strong>8</strong></td>
+          <td class="td-r"><span class="bdg bdg-yellow">R$ 150,19</span></td>
+          <td class="td-r">71.189</td>
+          <td class="td-r">847</td>
+          <td class="td-r">1,19%</td>
+          <td class="td-r">R$ 16,88</td>
+          <td class="td-c"><span class="bdg bdg-gray">Pausada</span></td>
+        </tr>
+        <tr>
+          <td class="td-c"><span class="rn b">3</span></td>
+          <td class="td-name">[VALIDADOS] 1-2-1 [C01 - C34]</td>
+          <td class="td-r">R$ 696,02</td>
+          <td class="td-c"><strong>3</strong></td>
+          <td class="td-r"><span class="bdg bdg-red">R$ 232,01</span></td>
+          <td class="td-r">16.842</td>
+          <td class="td-r">229</td>
+          <td class="td-r">1,36%</td>
+          <td class="td-r">R$ 41,33</td>
+          <td class="td-c"><span class="bdg bdg-gray">Pausada</span></td>
+        </tr>
+        <tr>
+          <td class="td-c">4</td>
+          <td class="td-name">[VENDAS] [ALL CRIATIVES] [NOVA DATA] -VD</td>
+          <td class="td-r">R$ 657,80</td>
+          <td class="td-c"><strong>3</strong></td>
+          <td class="td-r"><span class="bdg bdg-red">R$ 219,27</span></td>
+          <td class="td-r">24.470</td>
+          <td class="td-r">245</td>
+          <td class="td-r">1,00%</td>
+          <td class="td-r">R$ 26,88</td>
+          <td class="td-c"><span class="bdg bdg-gray">Pausada</span></td>
+        </tr>
+        <tr>
+          <td class="td-c">5</td>
+          <td class="td-name">[VENDAS] [01] [CBO]</td>
+          <td class="td-r">R$ 491,31</td>
+          <td class="td-c"><strong>4</strong></td>
+          <td class="td-r"><span class="bdg bdg-yellow">R$ 122,83</span></td>
+          <td class="td-r">14.665</td>
+          <td class="td-r">160</td>
+          <td class="td-r">1,09%</td>
+          <td class="td-r">R$ 33,50</td>
+          <td class="td-c"><span class="bdg bdg-gray">Pausada</span></td>
+        </tr>
+        <tr style="background:#ECFDF5;">
+          <td class="td-c">6</td>
+          <td class="td-name" style="color:#059669;font-weight:700;">27/05 - TESTE DE CRIATIVOS - 03 ⭐</td>
+          <td class="td-r">R$ 450,41</td>
+          <td class="td-c"><strong>6</strong></td>
+          <td class="td-r"><span class="bdg bdg-green">R$ 75,07</span></td>
+          <td class="td-r">17.603</td>
+          <td class="td-r">278</td>
+          <td class="td-r">1,58%</td>
+          <td class="td-r">R$ 25,59</td>
+          <td class="td-c"><span class="bdg bdg-gray">Pausada</span></td>
+        </tr>
+        <tr>
+          <td class="td-c">7</td>
+          <td class="td-name">27/05 - TESTE DE CRIATIVOS - 01</td>
+          <td class="td-r">R$ 432,78</td>
+          <td class="td-c"><strong>3</strong></td>
+          <td class="td-r"><span class="bdg bdg-yellow">R$ 144,26</span></td>
+          <td class="td-r">12.332</td>
+          <td class="td-r">212</td>
+          <td class="td-r">1,72%</td>
+          <td class="td-r">R$ 35,09</td>
+          <td class="td-c"><span class="bdg bdg-gray">Pausada</span></td>
+        </tr>
+        <tr>
+          <td class="td-c">8</td>
+          <td class="td-name">RMKT [WEB] [IMGS] — 6 a 10</td>
+          <td class="td-r">R$ 413,28</td>
+          <td class="td-c"><strong>1</strong></td>
+          <td class="td-r"><span class="bdg bdg-red">R$ 413,28</span></td>
+          <td class="td-r">19.481</td>
+          <td class="td-r">177</td>
+          <td class="td-r">0,91%</td>
+          <td class="td-r">R$ 21,21</td>
+          <td class="td-c"><span class="bdg bdg-gray">Pausada</span></td>
+        </tr>
+        <tr>
+          <td class="td-c">9</td>
+          <td class="td-name">[VENDAS] [ALL CRIATIVES] [NOVA DATA] -VD — ABO</td>
+          <td class="td-r">R$ 355,42</td>
+          <td class="td-c"><strong>1</strong></td>
+          <td class="td-r"><span class="bdg bdg-red">R$ 355,42</span></td>
+          <td class="td-r">13.510</td>
+          <td class="td-r">132</td>
+          <td class="td-r">0,98%</td>
+          <td class="td-r">R$ 26,31</td>
+          <td class="td-c"><span class="bdg bdg-gray">Pausada</span></td>
+        </tr>
+        <tr>
+          <td class="td-c">10</td>
+          <td class="td-name">[VENDAS] [6 CRIATIVOS] [NOVA DATA] -VD — CBO</td>
+          <td class="td-r">R$ 255,86</td>
+          <td class="td-c"><strong>1</strong></td>
+          <td class="td-r"><span class="bdg bdg-red">R$ 255,86</span></td>
+          <td class="td-r">8.701</td>
+          <td class="td-r">74</td>
+          <td class="td-r">0,85%</td>
+          <td class="td-r">R$ 29,41</td>
+          <td class="td-c"><span class="bdg bdg-gray">Pausada</span></td>
+        </tr>
+        <tr>
+          <td class="td-c">11</td>
+          <td class="td-name">27/05 - TESTE DE CRIATIVOS - 02</td>
+          <td class="td-r">R$ 212,96</td>
+          <td class="td-c"><strong>1</strong></td>
+          <td class="td-r"><span class="bdg bdg-red">R$ 212,96</span></td>
+          <td class="td-r">8.037</td>
+          <td class="td-r">99</td>
+          <td class="td-r">1,23%</td>
+          <td class="td-r">R$ 26,50</td>
+          <td class="td-c"><span class="bdg bdg-gray">Pausada</span></td>
+        </tr>
+        <tr>
+          <td class="td-c">12</td>
+          <td class="td-name">RMKT [NOVA DATA] [WEB] [IMGS] — 1 a 5</td>
+          <td class="td-r">R$ 208,44</td>
+          <td class="td-c" style="color:var(--red);">0</td>
+          <td class="td-r"><span class="bdg bdg-red">—</span></td>
+          <td class="td-r">14.138</td>
+          <td class="td-r">77</td>
+          <td class="td-r">0,54%</td>
+          <td class="td-r">R$ 14,74</td>
+          <td class="td-c"><span class="bdg bdg-gray">Pausada</span></td>
+        </tr>
+        <tr>
+          <td class="td-c">13</td>
+          <td class="td-name">[NOVA DATA] [WEB] [IMGS] — 1 a 5</td>
+          <td class="td-r">R$ 116,94</td>
+          <td class="td-c"><strong>1</strong></td>
+          <td class="td-r"><span class="bdg bdg-yellow">R$ 116,94</span></td>
+          <td class="td-r">6.107</td>
+          <td class="td-r">40</td>
+          <td class="td-r">0,65%</td>
+          <td class="td-r">R$ 19,15</td>
+          <td class="td-c"><span class="bdg bdg-gray">Pausada</span></td>
+        </tr>
+        <tr>
+          <td class="td-c">14</td>
+          <td class="td-name">RMKT [WEB] [IMGS]</td>
+          <td class="td-r">R$ 131,61</td>
+          <td class="td-c" style="color:var(--red);">0</td>
+          <td class="td-r"><span class="bdg bdg-red">—</span></td>
+          <td class="td-r">5.048</td>
+          <td class="td-r">35</td>
+          <td class="td-r">0,69%</td>
+          <td class="td-r">R$ 26,07</td>
+          <td class="td-c"><span class="bdg bdg-gray">Pausada</span></td>
+        </tr>
+        <tr>
+          <td class="td-c">15</td>
+          <td class="td-name">RMKT [NOVA DATA] [WEB] [IMGS] — 6a 10</td>
+          <td class="td-r">R$ 34,67</td>
+          <td class="td-c" style="color:var(--red);">0</td>
+          <td class="td-r"><span class="bdg bdg-red">—</span></td>
+          <td class="td-r">1.848</td>
+          <td class="td-r">15</td>
+          <td class="td-r">0,81%</td>
+          <td class="td-r">R$ 18,76</td>
+          <td class="td-c"><span class="bdg bdg-gray">Pausada</span></td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+  <div style="display:flex;gap:12px;flex-wrap:wrap;margin-top:8px;">
+    <span class="bdg bdg-green">Verde = CPP ≤ R$ 100</span>
+    <span class="bdg bdg-yellow">Amarelo = R$ 100–200</span>
+    <span class="bdg bdg-red">Vermelho = CPP &gt; R$ 200 ou zero conv.</span>
+  </div>
+</div>
+
+<!-- ═══════════════ SEÇÃO 3: CONJUNTOS E PÚBLICOS ═══════════════ -->
+<div class="section">
+  <div class="section-header">
+    <div class="section-icon">👥</div>
+    <div><div class="section-title">Conjuntos de Anúncios — Públicos do Período</div><div class="section-sub">10 conjuntos com investimento · nenhum ativo ao encerramento do mês</div></div>
+  </div>
+
+  <div class="alert alert-navy" style="margin-bottom:16px;">
+    <strong>Todos os conjuntos estão pausados.</strong> Os dados abaixo representam os públicos que rodaram durante o mês de maio. Para o próximo lançamento, os conjuntos "ABERTO 03" e "ABERTO {23]" são as referências de melhor CPP.
+  </div>
+
+  <!-- ABERTO 03 — melhor CPP -->
+  <div class="camp-card" style="margin-bottom:14px;">
+    <div class="camp-head">
+      <div>
+        <div class="camp-name">ABERTO 03</div>
+        <div class="camp-file">tipo: público amplo aberto · melhor CPP do período</div>
+      </div>
+      <div style="display:flex;align-items:center;gap:10px;">
+        <span class="bdg bdg-green">⭐ Melhor CPP</span>
+        <span class="camp-spend">R$ 450,41</span>
+      </div>
+    </div>
+    <div class="camp-stats">
+      <div class="cs good"><label>Compras</label><value>6</value></div>
+      <div class="cs good"><label>CPP</label><value>R$ 75,07</value></div>
+      <div class="cs"><label>Impressões</label><value>17.603</value></div>
+      <div class="cs good"><label>CPM</label><value>R$ 25,59</value></div>
+      <div class="cs good"><label>CTR</label><value>1,58%</value></div>
+      <div class="cs"><label>Cliques</label><value>278</value></div>
+    </div>
+    <div style="padding:10px 18px 14px;display:flex;gap:8px;flex-wrap:wrap;">
+      <span class="bdg bdg-blue">Público Aberto / Amplo</span>
+      <span class="bdg bdg-blue">Sem restrição de interesse</span>
+      <span class="bdg bdg-gray">Frio — escala</span>
+    </div>
+  </div>
+
+  <!-- ABERTO {23] -->
+  <div class="camp-card" style="margin-bottom:14px;">
+    <div class="camp-head">
+      <div>
+        <div class="camp-name">ABERTO {23]</div>
+        <div class="camp-file">tipo: público amplo · criativo AD23</div>
+      </div>
+      <div style="display:flex;align-items:center;gap:10px;">
+        <span class="bdg bdg-yellow">2º Melhor CPP</span>
+        <span class="camp-spend">R$ 822,05</span>
+      </div>
+    </div>
+    <div class="camp-stats">
+      <div class="cs"><label>Compras</label><value>8</value></div>
+      <div class="cs good"><label>CPP</label><value>R$ 102,76</value></div>
+      <div class="cs"><label>Impressões</label><value>29.637</value></div>
+      <div class="cs"><label>CPM</label><value>R$ 27,74</value></div>
+      <div class="cs good"><label>CTR</label><value>1,30%</value></div>
+      <div class="cs"><label>Cliques</label><value>385</value></div>
+    </div>
+    <div style="padding:10px 18px 14px;display:flex;gap:8px;flex-wrap:wrap;">
+      <span class="bdg bdg-blue">Público Aberto / Amplo</span>
+      <span class="bdg bdg-navy">Criativo AD23</span>
+      <span class="bdg bdg-gray">Frio — validado</span>
+    </div>
+  </div>
+
+  <!-- Tabela dos demais conjuntos -->
+  <div class="tw" style="margin-top:8px;">
+    <table>
+      <thead>
+        <tr>
+          <th>Conjunto</th>
+          <th>Tipo de Público</th>
+          <th class="td-r">Gasto</th>
+          <th class="td-c">Compras</th>
+          <th class="td-r">CPP</th>
+          <th class="td-r">Alcance</th>
+          <th class="td-r">CPM</th>
+          <th class="td-r">CTR</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td class="td-name">6 A 10</td>
+          <td><span class="bdg bdg-navy">Criativos 6 a 10</span> <span class="bdg bdg-blue">Amplo</span></td>
+          <td class="td-r">R$ 1.649,50</td>
+          <td class="td-c">9</td>
+          <td class="td-r"><span class="bdg bdg-red">R$ 183,28</span></td>
+          <td class="td-r">31.933</td>
+          <td class="td-r">R$ 17,83</td>
+          <td class="td-r">1,12%</td>
+        </tr>
+        <tr>
+          <td class="td-name">ABERTO</td>
+          <td><span class="bdg bdg-blue">Público Amplo</span></td>
+          <td class="td-r">R$ 1.585,39</td>
+          <td class="td-c">9</td>
+          <td class="td-r"><span class="bdg bdg-red">R$ 176,15</span></td>
+          <td class="td-r">24.935</td>
+          <td class="td-r">R$ 28,95</td>
+          <td class="td-r">1,00%</td>
+        </tr>
+        <tr>
+          <td class="td-name">CRIATIVO_01 {02}</td>
+          <td><span class="bdg bdg-navy">Criativo 01 v2</span> <span class="bdg bdg-blue">Amplo</span></td>
+          <td class="td-r">R$ 974,96</td>
+          <td class="td-c">7</td>
+          <td class="td-r"><span class="bdg bdg-yellow">R$ 139,28</span></td>
+          <td class="td-r">11.376</td>
+          <td class="td-r">R$ 39,63</td>
+          <td class="td-r">1,34%</td>
+        </tr>
+        <tr>
+          <td class="td-name">RMKT - 03</td>
+          <td><span class="bdg bdg-orange">Remarketing</span></td>
+          <td class="td-r">R$ 670,70</td>
+          <td class="td-c">2</td>
+          <td class="td-r"><span class="bdg bdg-red">R$ 335,35</span></td>
+          <td class="td-r">11.541</td>
+          <td class="td-r">R$ 24,25</td>
+          <td class="td-r">1,30%</td>
+        </tr>
+        <tr>
+          <td class="td-name">1 A 5</td>
+          <td><span class="bdg bdg-navy">Criativos 1 a 5</span> <span class="bdg bdg-blue">Amplo</span></td>
+          <td class="td-r">R$ 456,99</td>
+          <td class="td-c">1</td>
+          <td class="td-r"><span class="bdg bdg-red">R$ 456,99</span></td>
+          <td class="td-r">11.721</td>
+          <td class="td-r">R$ 18,07</td>
+          <td class="td-r">0,60%</td>
+        </tr>
+        <tr>
+          <td class="td-name">ABERTO 01</td>
+          <td><span class="bdg bdg-blue">Público Amplo v1</span></td>
+          <td class="td-r">R$ 432,78</td>
+          <td class="td-c">3</td>
+          <td class="td-r"><span class="bdg bdg-yellow">R$ 144,26</span></td>
+          <td class="td-r">5.751</td>
+          <td class="td-r">R$ 35,09</td>
+          <td class="td-r">1,72%</td>
+        </tr>
+        <tr>
+          <td class="td-name">ABERTO 02</td>
+          <td><span class="bdg bdg-blue">Público Amplo v2</span></td>
+          <td class="td-r">R$ 212,96</td>
+          <td class="td-c">1</td>
+          <td class="td-r"><span class="bdg bdg-red">R$ 212,96</span></td>
+          <td class="td-r">4.648</td>
+          <td class="td-r">R$ 26,50</td>
+          <td class="td-r">1,23%</td>
+        </tr>
+        <tr>
+          <td class="td-name">ABERTO — 02</td>
+          <td><span class="bdg bdg-blue">Público Amplo variante</span></td>
+          <td class="td-r">R$ 175,00</td>
+          <td class="td-c" style="color:var(--red);">0</td>
+          <td class="td-r"><span class="bdg bdg-gray">—</span></td>
+          <td class="td-r">3.633</td>
+          <td class="td-r">R$ 26,56</td>
+          <td class="td-r">0,96%</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</div>
+
+<!-- ═══════════════ SEÇÃO 4: RANKING DE ANÚNCIOS ═══════════════ -->
+<div class="section">
+  <div class="section-header">
+    <div class="section-icon">🏆</div>
+    <div><div class="section-title">Ranking de Anúncios</div><div class="section-sub">Top criativos por conversões — com classificação de qualidade Meta</div></div>
+  </div>
+
+  <!-- AD 7 + AD23 destaque -->
+  <div class="two-col" style="margin-bottom:16px;">
+    <div class="camp-card">
+      <div class="camp-head">
+        <div><div class="camp-name">Criativo "7"</div><div class="camp-file">volume leader · 8 compras no mês</div></div>
+        <div class="camp-spend">R$ 1.155,31</div>
+      </div>
+      <div class="camp-stats" style="grid-template-columns:repeat(3,1fr);">
+        <div class="cs"><label>Compras</label><value>8</value></div>
+        <div class="cs"><label>CPP</label><value>R$ 144,41</value></div>
+        <div class="cs"><label>CTR</label><value>1,19%</value></div>
+      </div>
+      <div style="padding:10px 18px 14px;">
+        <div style="font-size:11px;color:var(--g500);margin-bottom:6px;font-weight:700;text-transform:uppercase;letter-spacing:.5px;">Classificação Meta</div>
+        <div class="quality-bar" style="margin-bottom:4px;"><span class="qb qb-yellow"></span> Qualidade: <strong>Na média</strong></div>
+        <div class="quality-bar" style="margin-bottom:4px;"><span class="qb qb-green"></span> Engajamento: <strong>Acima da média</strong></div>
+        <div class="quality-bar"><span class="qb qb-yellow"></span> Conversão: <strong>Na média</strong></div>
+      </div>
+    </div>
+    <div class="camp-card" style="border:2px solid var(--green);">
+      <div class="camp-head" style="background:#065F46;">
+        <div><div class="camp-name">AD23 ⭐ Melhor CPP (volume)</div><div class="camp-file">melhor custo por compra entre os alto-volume</div></div>
+        <div class="camp-spend">R$ 822,05</div>
+      </div>
+      <div class="camp-stats" style="grid-template-columns:repeat(3,1fr);">
+        <div class="cs good"><label>Compras</label><value>8</value></div>
+        <div class="cs good"><label>CPP</label><value>R$ 102,76</value></div>
+        <div class="cs good"><label>CTR</label><value>1,30%</value></div>
+      </div>
+      <div style="padding:10px 18px 14px;">
+        <div style="font-size:11px;color:var(--g500);margin-bottom:6px;font-weight:700;text-transform:uppercase;letter-spacing:.5px;">Classificação Meta</div>
+        <div class="quality-bar" style="margin-bottom:4px;"><span class="qb qb-yellow"></span> Qualidade: <strong>Na média</strong></div>
+        <div class="quality-bar" style="margin-bottom:4px;"><span class="qb qb-green"></span> Engajamento: <strong>Acima da média</strong></div>
+        <div class="quality-bar"><span class="qb qb-yellow"></span> Conversão: <strong>Na média</strong></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="tw">
+    <table>
+      <thead>
+        <tr>
+          <th>#</th>
+          <th>Criativo</th>
+          <th class="td-c">Compras</th>
+          <th class="td-r">CPP</th>
+          <th class="td-r">Gasto</th>
+          <th class="td-r">Impressões</th>
+          <th class="td-r">CTR</th>
+          <th class="td-r">CPM</th>
+          <th class="td-c">Qualidade</th>
+          <th class="td-c">Engajamento</th>
+          <th class="td-c">Conv.</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td class="td-c"><span class="rn g">1</span></td>
+          <td class="td-name">CRIATIVO 11 🏅</td>
+          <td class="td-c">5</td>
+          <td class="td-r"><span class="bdg bdg-green">R$ 67,95</span></td>
+          <td class="td-r">R$ 339,73</td>
+          <td class="td-r">14.085</td>
+          <td class="td-r">1,68%</td>
+          <td class="td-r">R$ 24,12</td>
+          <td class="td-c"><span class="bdg bdg-red">Abaixo</span></td>
+          <td class="td-c"><span class="bdg bdg-green">Acima</span></td>
+          <td class="td-c"><span class="bdg bdg-yellow">Média</span></td>
+        </tr>
+        <tr>
+          <td class="td-c"><span class="rn g">2</span></td>
+          <td class="td-name">AD23</td>
+          <td class="td-c">8</td>
+          <td class="td-r"><span class="bdg bdg-yellow">R$ 102,76</span></td>
+          <td class="td-r">R$ 822,05</td>
+          <td class="td-r">29.637</td>
+          <td class="td-r">1,30%</td>
+          <td class="td-r">R$ 27,74</td>
+          <td class="td-c"><span class="bdg bdg-yellow">Média</span></td>
+          <td class="td-c"><span class="bdg bdg-green">Acima</span></td>
+          <td class="td-c"><span class="bdg bdg-yellow">Média</span></td>
+        </tr>
+        <tr>
+          <td class="td-c"><span class="rn s">3</span></td>
+          <td class="td-name">VD_ND_00</td>
+          <td class="td-c">3</td>
+          <td class="td-r"><span class="bdg bdg-yellow">R$ 113,42</span></td>
+          <td class="td-r">R$ 340,27</td>
+          <td class="td-r">12.723</td>
+          <td class="td-r">0,82%</td>
+          <td class="td-r">R$ 26,74</td>
+          <td class="td-c"><span class="bdg bdg-yellow">Média</span></td>
+          <td class="td-c"><span class="bdg bdg-green">Acima</span></td>
+          <td class="td-c"><span class="bdg bdg-red">Abaixo</span></td>
+        </tr>
+        <tr>
+          <td class="td-c"><span class="rn b">4</span></td>
+          <td class="td-name">Criativo "7"</td>
+          <td class="td-c">8</td>
+          <td class="td-r"><span class="bdg bdg-yellow">R$ 144,41</span></td>
+          <td class="td-r">R$ 1.155,31</td>
+          <td class="td-r">69.416</td>
+          <td class="td-r">1,19%</td>
+          <td class="td-r">R$ 16,64</td>
+          <td class="td-c"><span class="bdg bdg-yellow">Média</span></td>
+          <td class="td-c"><span class="bdg bdg-green">Acima</span></td>
+          <td class="td-c"><span class="bdg bdg-yellow">Média</span></td>
+        </tr>
+        <tr>
+          <td class="td-c">5</td>
+          <td class="td-name">CRIATIVO 01</td>
+          <td class="td-c">2</td>
+          <td class="td-r"><span class="bdg bdg-yellow">R$ 135,44</span></td>
+          <td class="td-r">R$ 270,89</td>
+          <td class="td-r">7.575</td>
+          <td class="td-r">1,85%</td>
+          <td class="td-r">R$ 35,76</td>
+          <td class="td-c"><span class="bdg bdg-red">Abaixo</span></td>
+          <td class="td-c"><span class="bdg bdg-green">Acima</span></td>
+          <td class="td-c"><span class="bdg bdg-yellow">Média</span></td>
+        </tr>
+        <tr>
+          <td class="td-c">6</td>
+          <td class="td-name">CRIATIVO_01 {02}</td>
+          <td class="td-c">7</td>
+          <td class="td-r"><span class="bdg bdg-yellow">R$ 139,28</span></td>
+          <td class="td-r">R$ 974,96</td>
+          <td class="td-r">24.602</td>
+          <td class="td-r">1,34%</td>
+          <td class="td-r">R$ 39,63</td>
+          <td class="td-c"><span class="bdg bdg-red">Abaixo</span></td>
+          <td class="td-c"><span class="bdg bdg-green">Acima</span></td>
+          <td class="td-c"><span class="bdg bdg-yellow">Média</span></td>
+        </tr>
+        <tr>
+          <td class="td-c">7</td>
+          <td class="td-name">Criativo "0"</td>
+          <td class="td-c">4</td>
+          <td class="td-r"><span class="bdg bdg-yellow">R$ 122,83</span></td>
+          <td class="td-r">R$ 491,31</td>
+          <td class="td-r">14.665</td>
+          <td class="td-r">1,09%</td>
+          <td class="td-r">R$ 33,50</td>
+          <td class="td-c"><span class="bdg bdg-red">Abaixo</span></td>
+          <td class="td-c"><span class="bdg bdg-green">Acima</span></td>
+          <td class="td-c"><span class="bdg bdg-yellow">Média</span></td>
+        </tr>
+        <tr>
+          <td class="td-c">8</td>
+          <td class="td-name">RMKT 3</td>
+          <td class="td-c">2</td>
+          <td class="td-r"><span class="bdg bdg-red">R$ 335,35</span></td>
+          <td class="td-r">R$ 670,70</td>
+          <td class="td-r">27.661</td>
+          <td class="td-r">1,30%</td>
+          <td class="td-r">R$ 24,25</td>
+          <td class="td-c"><span class="bdg bdg-red">Abaixo</span></td>
+          <td class="td-c"><span class="bdg bdg-green">Acima</span></td>
+          <td class="td-c"><span class="bdg bdg-yellow">Média</span></td>
+        </tr>
+        <tr>
+          <td class="td-c">9</td>
+          <td class="td-name">Criativo "8"</td>
+          <td class="td-c">1</td>
+          <td class="td-r"><span class="bdg bdg-red">R$ 405,73</span></td>
+          <td class="td-r">R$ 405,73</td>
+          <td class="td-r">18.790</td>
+          <td class="td-r">0,92%</td>
+          <td class="td-r">R$ 21,59</td>
+          <td class="td-c"><span class="bdg bdg-yellow">Média</span></td>
+          <td class="td-c"><span class="bdg bdg-green">Acima</span></td>
+          <td class="td-c"><span class="bdg bdg-yellow">Média</span></td>
+        </tr>
+        <tr>
+          <td class="td-c">10</td>
+          <td class="td-name">Criativo "2"</td>
+          <td class="td-c">1</td>
+          <td class="td-r"><span class="bdg bdg-yellow">R$ 160,20</span></td>
+          <td class="td-r">R$ 160,20</td>
+          <td class="td-r">8.749</td>
+          <td class="td-r">0,69%</td>
+          <td class="td-r">R$ 18,31</td>
+          <td class="td-c"><span class="bdg bdg-yellow">Média</span></td>
+          <td class="td-c"><span class="bdg bdg-yellow">Média</span></td>
+          <td class="td-c"><span class="bdg bdg-yellow">Média</span></td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+  <div style="display:flex;gap:12px;flex-wrap:wrap;margin-top:8px;">
+    <span class="bdg bdg-green">Acima da média</span>
+    <span class="bdg bdg-yellow">Na média</span>
+    <span class="bdg bdg-red">Abaixo da média</span>
+  </div>
+</div>
+
+<!-- ═══════════════ SEÇÃO 5: ANÁLISE E RECOMENDAÇÕES ═══════════════ -->
+<div class="section">
+  <div class="section-header">
+    <div class="section-icon">🧠</div>
+    <div><div class="section-title">Análise e Recomendações</div><div class="section-sub">Diagnóstico do mês e próximos passos</div></div>
+  </div>
+
+  <div class="two-col" style="margin-bottom:16px;">
+    <div class="box-card">
+      <h4>✅ Pontos Positivos</h4>
+      <div class="alert alert-green">
+        <strong>CRIATIVO 11 — CPP de R$ 67,95:</strong> Menor custo por compra de todo o período com 5 conversões. Deve ser o primeiro criativo a entrar no próximo lançamento.
+      </div>
+      <div class="alert alert-green">
+        <strong>AD23 — 8 compras a R$ 102,76:</strong> Maior volume com CPP abaixo de R$ 110. Criativo validado e escalável.
+      </div>
+      <div class="alert alert-green">
+        <strong>TESTE DE CRIATIVOS - 03:</strong> Campanha de fim de mês com CPP de R$ 75,07 — sinalizou forte para o próximo ciclo.
+      </div>
+      <div class="alert alert-green">
+        <strong>Engajamento geral acima da média:</strong> Todos os principais criativos têm classificação de engajamento "Acima da média" — conteúdo ressonando com o público.
+      </div>
+    </div>
+    <div class="box-card">
+      <h4>⚠ Pontos de Atenção</h4>
+      <div class="alert alert-red">
+        <strong>Remarketing sem conversões:</strong> 3 campanhas de RMKT gastaram R$ 374,72 sem gerar nenhuma compra. Audiência de remarketing possivelmente esgotada ou mal configurada.
+      </div>
+      <div class="alert alert-yellow">
+        <strong>CPP médio de R$ 161,54:</strong> Acima do ideal para a maioria dos produtos digitais. Concentrar verba nos criativos de CPP ≤ R$ 110 no próximo ciclo.
+      </div>
+      <div class="alert alert-yellow">
+        <strong>Qualidade de anúncio "Abaixo da média":</strong> CRIATIVO 11, CRIATIVO 01, CRIATIVO_01 {02} e "0" estão abaixo nos 35% inferiores de qualidade — revisar copy e criativo visual.
+      </div>
+      <div class="alert alert-orange">
+        <strong>Nenhuma campanha ativa:</strong> Conta em pausa total ao encerramento do mês. Verificar cronograma do próximo lançamento para evitar gap de receita.
+      </div>
+    </div>
+  </div>
+
+  <div class="box-card">
+    <h4>🚀 Próximos Passos Recomendados</h4>
+    <div class="alert alert-navy"><strong>1. Reativar com os vencedores:</strong> Priorizar CRIATIVO 11 e AD23 no conjunto ABERTO 03 — combinação com melhor CPP comprovado.</div>
+    <div class="alert alert-navy"><strong>2. Desativar RMKT sem performance:</strong> Pausar definitivamente as campanhas de remarketing que não converteram. Recriar audiência RMKT com janela de 7 dias de visita ao site.</div>
+    <div class="alert alert-navy"><strong>3. Escalar TESTE DE CRIATIVOS - 03:</strong> Campanha encerrou com CPP R$ 75,07 — replicar estrutura em campanha escalável com budget maior.</div>
+    <div class="alert alert-navy"><strong>4. Melhorar score de qualidade:</strong> Trocar o thumbnail/headline dos criativos classificados "Abaixo da média" — pequena alteração pode recuperar distribuição.</div>
+    <div class="alert alert-navy"><strong>5. Mapear ticket médio:</strong> Com CPP entre R$ 67 e R$ 161, confirmar que o produto tem ticket acima de R$ 300 para garantir margem positiva.</div>
+  </div>
+</div>
+
+</div><!-- /container -->
+
+<footer>Relatório gerado em 01/06/2026 · Guto Ziani · Meta Ads · Período 01/05–31/05/2026 · Dados extraídos do Gerenciador de Anúncios</footer>
+</body>
+</html>
