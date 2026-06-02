@@ -2,7 +2,7 @@
 <html lang="pt-BR">
 <head>
 <meta charset="UTF-8">
-<title>Clube Carvão · Forms Nativos + UTMs + Leads</title>
+<title>Clube Carvão · Criativos + Publicos + Forms</title>
 <style>
 :root {
   --ember:#D4501A; --ember2:#A03A10; --ember-light:#F4A97A;
@@ -252,15 +252,22 @@ footer{background:var(--charcoal);color:rgba(255,255,255,.4);text-align:center;p
   .box-card,.kpi-card{box-shadow:none;}
   .cover{-webkit-print-color-adjust:exact;print-color-adjust:exact;}
 }
+
+.report-back-section{margin:0 0 24px;}
+.report-back-card{display:flex;align-items:center;justify-content:space-between;gap:18px;background:var(--white,#fff);border:1px solid var(--g200,#E2E2DA);border-radius:16px;padding:15px 17px;box-shadow:0 12px 34px rgba(0,0,0,.06);}
+.report-back-eyebrow{font-size:10px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:var(--g500,#6A6A60);margin-bottom:3px;}
+.report-back-title{font-size:14px;font-weight:900;color:var(--charcoal,#1A1A18);}
+.report-back-link{display:inline-flex;align-items:center;justify-content:center;border-radius:999px;background:var(--charcoal,#1A1A18);color:var(--gold-light,#E8D5A3);font-size:11px;font-weight:900;text-transform:uppercase;letter-spacing:.08em;padding:9px 13px;text-decoration:none;white-space:nowrap;}
+@media(max-width:620px){.report-back-card{align-items:flex-start;flex-direction:column}.report-back-link{width:100%}}
 </style>
 </head>
 <body>
 
 <!-- ═══════════════ CAPA ═══════════════ -->
 <div class="cover">
-  <div class="badge">Forms Nativos · UTMs · Clube Carvão</div>
-  <h1>Clube Carvão — <span>Forms Nativos</span></h1>
-  <p>Análise de leads via Forms Nativos do Meta · 14/04/2026 – 01/06/2026 · Foco em UTMs e qualidade de lead</p>
+  <div class="badge">Criativos · Publicos · Forms Nativos</div>
+  <h1>Clube Carvão — <span>Criativos e Publicos</span></h1>
+  <p>Leitura dos Forms Nativos do Meta · 14/04/2026 – 01/06/2026 · Foco em criativos, publicos e metadados nativos</p>
   <div class="cover-meta">
     <div class="cover-meta-item"><label>Total de Leads (Forms Nat)</label><value>140</value></div>
     <div class="cover-meta-item"><label>Campanhas Ativas</label><value>VALIDADOS + TESTE x6</value></div>
@@ -270,21 +277,25 @@ footer{background:var(--charcoal);color:rgba(255,255,255,.4);text-align:center;p
   </div>
 </div>
 
-<!-- ═══════════════ TAB NAV ═══════════════ -->
-<div class="tab-nav">
-  <button class="tab-btn active" onclick="switchTab('analise',this)">📊 Análise UTMs</button>
-  <button class="tab-btn" onclick="switchTab('leads',this)">👤 Qualificação de Leads</button>
-</div>
-
 <!-- ═══════════════ TAB 1: ANÁLISE ═══════════════ -->
-<div id="tab-analise" class="tab-pane active">
+<div id="tab-analise">
 <div class="container">
 
+
+<section class="report-back-section" data-luminus-report-back="principal">
+  <div class="report-back-card">
+    <div>
+      <div class="report-back-eyebrow">Relatorio complementar</div>
+      <div class="report-back-title">Criativos, publicos e Forms Nativos</div>
+    </div>
+    <a class="report-back-link" href="./index.html">Voltar ao principal</a>
+  </div>
+</section>
 <!-- ═══════════════ SEÇÃO 1: VISÃO GERAL ═══════════════ -->
 <div class="section">
   <div class="section-header">
     <div class="section-icon">📊</div>
-    <div><div class="section-title">Visão Geral — Forms Nativos</div><div class="section-sub">140 leads qualificados do período 14/04 – 01/06/2026</div></div>
+    <div><div class="section-title">Visão Geral — Forms Nativos</div><div class="section-sub">140 leads capturados do período 14/04 – 01/06/2026</div></div>
   </div>
 
   <div class="kpi-grid">
@@ -786,7 +797,7 @@ footer{background:var(--charcoal);color:rgba(255,255,255,.4);text-align:center;p
 <div class="section">
   <div class="section-header">
     <div class="section-icon">💎</div>
-    <div><div class="section-title">Qualidade dos Leads — Respostas do Formulário</div><div class="section-sub">140 leads Forms Nativos · Respostas às 5 perguntas qualificadoras</div></div>
+    <div><div class="section-title">Sinais Declarados no Formulario</div><div class="section-sub">140 leads Forms Nativos · Dados declarados para triagem manual pelo time</div></div>
   </div>
 
   <div class="kpi-grid-4">
@@ -918,7 +929,7 @@ footer{background:var(--charcoal);color:rgba(255,255,255,.4);text-align:center;p
       </div>
     </div>
     <div class="alert alert-green" style="margin-top:14px;margin-bottom:0;">
-      <strong>Score de qualidade:</strong> 90% dos leads consideram gastronomia como pilar central ou principal elemento do casamento. Isso é alinhamento direto com o posicionamento do Clube Carvão — base sólida para conversão.
+      <strong>Sinal declarado:</strong> 90% dos leads consideram gastronomia como pilar central ou principal elemento do casamento. Isso é alinhamento direto com o posicionamento do Clube Carvão — base sólida para conversão.
     </div>
   </div>
 </div>
@@ -927,7 +938,7 @@ footer{background:var(--charcoal);color:rgba(255,255,255,.4);text-align:center;p
 <div class="section">
   <div class="section-header">
     <div class="section-icon">📐</div>
-    <div><div class="section-title">Cruzamentos Estratégicos</div><div class="section-sub">UTM × Qualidade — o que cada campanha e criativo está atraindo</div></div>
+    <div><div class="section-title">Cruzamentos de Criativo e Publico</div><div class="section-sub">Criativo x Publico x sinais declarados</div></div>
   </div>
 
   <div class="two-col">
@@ -1053,7 +1064,7 @@ footer{background:var(--charcoal);color:rgba(255,255,255,.4);text-align:center;p
 <div class="section">
   <div class="section-header">
     <div class="section-icon">🚀</div>
-    <div><div class="section-title">Recomendações</div><div class="section-sub">Próximos passos baseados na análise de UTMs e qualidade de leads</div></div>
+    <div><div class="section-title">Recomendações</div><div class="section-sub">Próximos passos baseados na análise de UTMs e criativos, publicos e sinais declaradoss</div></div>
   </div>
 
   <div class="three-col">
@@ -1078,13 +1089,13 @@ footer{background:var(--charcoal);color:rgba(255,255,255,.4);text-align:center;p
   </div>
 
   <div class="box-card">
-    <h4>Prioridade de Atendimento — Score de Lead por UTM</h4>
+    <h4>Sinais para Triagem Manual — Perfil por UTM</h4>
     <div class="tw">
       <table>
         <thead>
           <tr>
             <th>Perfil UTM (campanha + adset + criativo)</th>
-            <th class="td-c">Score</th>
+            <th class="td-c">Sinal</th>
             <th>Critério</th>
             <th>Ação recomendada</th>
           </tr>
@@ -1128,80 +1139,6 @@ footer{background:var(--charcoal);color:rgba(255,255,255,.4);text-align:center;p
 
 </div><!-- /container -->
 </div><!-- /tab-analise -->
-
-<!-- ═══════════════ TAB 2: LEADS CRM ═══════════════ -->
-<div id="tab-leads" class="tab-pane">
-<div class="crm-wrap">
-
-  <!-- Supabase setup banner -->
-  <div class="setup-banner" id="setup-banner">
-    <div style="color:var(--gold-light);font-size:13px;font-weight:700;white-space:nowrap;">🗄️ Conectar Supabase</div>
-    <div style="flex:1;">
-      <div class="setup-fields">
-        <input type="text" id="sb-url" placeholder="https://xxxx.supabase.co" autocomplete="off">
-        <input type="text" id="sb-key" placeholder="anon key (eyJ...)" autocomplete="off">
-        <button class="btn-connect" onclick="connectSupabase()">Conectar</button>
-      </div>
-      <div class="setup-note">Sem conta? <strong style="color:rgba(255,255,255,.7);">supabase.com → New Project → Settings → API</strong>. Execute o SQL abaixo para criar a tabela. Dados salvos por lead_id em tempo real.</div>
-    </div>
-    <button onclick="dismissSetup()" style="background:none;border:none;color:rgba(255,255,255,.4);cursor:pointer;font-size:18px;padding:0 4px;">×</button>
-  </div>
-
-  <div class="crm-stats" id="crm-stats"></div>
-
-  <div class="crm-bar">
-    <input type="text" id="srch" placeholder="Buscar nome, e-mail ou telefone..." oninput="renderLeads()">
-    <select id="fcamp" onchange="renderLeads()"><option value="">Todas as campanhas</option></select>
-    <select id="fadset" onchange="renderLeads()"><option value="">Todos os adsets</option></select>
-    <select id="flocal" onchange="renderLeads()"><option value="">Todos os locais</option></select>
-    <select id="finv" onchange="renderLeads()"><option value="">Todos os tickets</option></select>
-    <select id="fstatus" onchange="renderLeads()">
-      <option value="">Todos os status</option>
-      <option value="hot">🔥 Quente</option>
-      <option value="qual">✅ Qualificado</option>
-      <option value="warm">🔁 Nurture</option>
-      <option value="cold">❄️ Frio</option>
-      <option value="dis">❌ Desqualificado</option>
-      <option value="__novo__">— Sem status</option>
-    </select>
-    <div class="spacer"></div>
-    <div class="sync-bar">
-      <span style="color:rgba(255,255,255,.5);font-size:11px;">Banco:</span>
-      <span id="sync-status" class="sync-local">💾 Local</span>
-      <button class="db-btn" onclick="loadFromDB()" title="Sincronizar com Supabase">↻</button>
-    </div>
-    <button class="btn-reset" onclick="resetFilters()">Limpar filtros</button>
-    <button class="btn-export" onclick="exportCSV()">⬇ Exportar CSV</button>
-  </div>
-
-  <div class="leads-table-wrap">
-    <table class="leads-table">
-      <thead>
-        <tr>
-          <th onclick="sortBy('score')" id="th-score">Score <span class="sort-arrow">▼</span></th>
-          <th onclick="sortBy('status')">Status</th>
-          <th onclick="sortBy('nome')">Nome <span class="sort-arrow">↕</span></th>
-          <th>Contato</th>
-          <th onclick="sortBy('date')">Data <span class="sort-arrow">↕</span></th>
-          <th onclick="sortBy('campanha')">Campanha <span class="sort-arrow">↕</span></th>
-          <th onclick="sortBy('adset')">Adset <span class="sort-arrow">↕</span></th>
-          <th onclick="sortBy('investimento')">Ticket <span class="sort-arrow">↕</span></th>
-          <th onclick="sortBy('local')">Local <span class="sort-arrow">↕</span></th>
-          <th>Conv.</th>
-          <th>Gastro</th>
-          <th>Conhece CC</th>
-          <th>Notas</th>
-        </tr>
-      </thead>
-      <tbody id="leads-tbody"></tbody>
-    </table>
-    <div class="no-leads" id="no-leads" style="display:none;">Nenhum lead encontrado com esses filtros.</div>
-  </div>
-  <div class="page-info" id="page-info"></div>
-  <div class="pagination" id="pagination"></div>
-
-</div>
-</div><!-- /tab-leads -->
 
 <footer>
   Clube Carvão · Forms Nativos + UTMs · 14/04/2026 – 01/06/2026 · 140 leads analisados · Gerado em 01/06/2026
@@ -1443,7 +1380,7 @@ function convFull(c) {
   return m[c] || c;
 }
 function statusLabel(st) {
-  const m = {hot:'🔥 Quente', qual:'✅ Qualificado', warm:'🔁 Nurture', cold:'❄️ Frio', dis:'❌ Desqualif.'};
+  const m = {hot:'🔥 Quente', qual:'✅ Validado', warm:'🔁 Nurture', cold:'❄️ Frio', dis:'❌ Descartar'};
   return m[st] || '— Novo';
 }
 function rowClass(st) {
@@ -1456,7 +1393,7 @@ function buildDetailRow(l) {
   const st   = getStatus(l.id);
   const note = getNote(l.id);
   const statusBtns = [
-    ['hot','🔥 Quente'],['qual','✅ Qualificado'],['warm','🔁 Nurture'],['cold','❄️ Frio'],['dis','❌ Desqualif.']
+    ['hot','🔥 Quente'],['qual','✅ Validado'],['warm','🔁 Nurture'],['cold','❄️ Frio'],['dis','❌ Descartar']
   ].map(([s,label]) =>
     `<button class="st-btn-lg st-${s} ${st===s?'active':''}" data-st="${s}" onclick="setStatus('${l.id}','${s}');event.stopPropagation()">${label}</button>`
   ).join('');
@@ -1591,10 +1528,10 @@ function renderStats(leads) {
   document.getElementById('crm-stats').innerHTML = `
     <div class="cstat"><div class="cv">${RAW_LEADS.length}</div><div class="cl">Total</div></div>
     <div class="cstat hot"><div class="cv">${counts.hot}</div><div class="cl">🔥 Quente</div></div>
-    <div class="cstat qual"><div class="cv">${counts.qual}</div><div class="cl">✅ Qualificado</div></div>
+    <div class="cstat qual"><div class="cv">${counts.qual}</div><div class="cl">✅ Validado</div></div>
     <div class="cstat warm"><div class="cv">${counts.warm}</div><div class="cl">🔁 Nurture</div></div>
     <div class="cstat cold"><div class="cv">${counts.cold}</div><div class="cl">❄️ Frio</div></div>
-    <div class="cstat dis"><div class="cv">${counts.dis}</div><div class="cl">❌ Desqualif.</div></div>
+    <div class="cstat dis"><div class="cv">${counts.dis}</div><div class="cl">❌ Descartar</div></div>
     <div class="cstat"><div class="cv">${counts.novo}</div><div class="cl">— Novo</div></div>
     <div class="cstat" style="margin-left:auto;border-color:var(--ember);border-top:2px solid var(--ember);"><div class="cv" style="color:var(--ember);">${leads.length}</div><div class="cl">Filtrado</div></div>
   `;
@@ -1644,10 +1581,10 @@ function renderLeads() {
   <td>
     <div class="status-wrap" onclick="event.stopPropagation()">
       <button class="st-btn st-hot ${st==='hot'?'active':''}" data-st="hot" onclick="setStatus('${l.id}','hot')" title="Quente">🔥</button>
-      <button class="st-btn st-qual ${st==='qual'?'active':''}" data-st="qual" onclick="setStatus('${l.id}','qual')" title="Qualificado">✅</button>
+      <button class="st-btn st-qual ${st==='qual'?'active':''}" data-st="qual" onclick="setStatus('${l.id}','qual')" title="Validado">✅</button>
       <button class="st-btn st-warm ${st==='warm'?'active':''}" data-st="warm" onclick="setStatus('${l.id}','warm')" title="Nurture">🔁</button>
       <button class="st-btn st-cold ${st==='cold'?'active':''}" data-st="cold" onclick="setStatus('${l.id}','cold')" title="Frio">❄️</button>
-      <button class="st-btn st-dis  ${st==='dis' ?'active':''}" data-st="dis"  onclick="setStatus('${l.id}','dis')"  title="Desqualif.">❌</button>
+      <button class="st-btn st-dis  ${st==='dis' ?'active':''}" data-st="dis"  onclick="setStatus('${l.id}','dis')"  title="Descartar">❌</button>
     </div>
   </td>
   <td><div style="font-weight:700;color:var(--charcoal);white-space:nowrap;">${l.nome} <span class="expand-icon">▼</span></div><div class="email-small">${l.email}</div></td>
