@@ -11,25 +11,13 @@
     "suggestedDomain": "clube-carvao-relatorio.luminus.app"
   },
   "notes": "Relatorio principal de midia e relatorio complementar de Forms/UTM.",
-  "tax": {
-    "provider": "Meta Ads Brasil",
-    "rate": 0.1215,
-    "components": {
-      "pisCofins": 0.0925,
-      "iss": 0.029
-    },
-    "label": "PIS/COFINS 9,25% + ISS 2,9%",
-    "calculation": "spend_with_tax = spend_without_tax * 1.1215"
-  },
   "billing": {
     "provider": "Meta Ads",
     "source": "2026-05-01 a 2026-06-01_Invoice_Summary.csv",
     "period": "01/05/2026 a 01/06/2026",
     "managerSpend": 5603.13,
-    "estimatedTaxRate": 0.1215,
-    "estimatedSpendWithTax": 6283.91,
     "paidTotal": 7467.65,
-    "differenceVsEstimatedTax": 1183.74,
+    "differenceVsManager": 1864.52,
     "failedTotal": 0,
     "transactions": [
       {

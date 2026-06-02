@@ -8,9 +8,6 @@ const reportRoots = [
 ].filter((root, index, all) => existsSync(root) && all.indexOf(root) === index);
 
 const managerSpend = 5603.13;
-const estimatedTaxRate = 0.1215;
-const estimatedTax = managerSpend * estimatedTaxRate;
-const estimatedWithTax = managerSpend + estimatedTax;
 
 function parseCsvLine(line) {
   const values = [];
@@ -95,6 +92,12 @@ function parseInvoice() {
 function buildStyles() {
   return `
 .billing-section{margin:0 0 36px;}
+.forms-link-section{margin:0 0 28px;}
+.forms-link-card{display:flex;align-items:center;justify-content:space-between;gap:18px;background:linear-gradient(135deg,var(--charcoal,#1A1A18),var(--charcoal2,#2C2C25));color:#fff;border-radius:18px;padding:18px 20px;box-shadow:0 18px 45px rgba(0,0,0,.14);}
+.forms-link-eyebrow{font-size:10px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:var(--gold-light,#E8D5A3);margin-bottom:4px;}
+.forms-link-title{font-size:16px;font-weight:900;margin-bottom:2px;}
+.forms-link-sub{font-size:12px;color:rgba(255,255,255,.66);}
+.forms-link-button{display:inline-flex;align-items:center;justify-content:center;border-radius:999px;background:var(--gold,#C9A84C);color:var(--charcoal,#1A1A18);font-size:11px;font-weight:900;text-transform:uppercase;letter-spacing:.08em;padding:10px 14px;text-decoration:none;white-space:nowrap;}
 .billing-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin-bottom:14px;}
 .billing-card{background:var(--white,#fff);border:1px solid var(--border,#E5E5E5);border-radius:18px;padding:17px;box-shadow:0 14px 40px rgba(0,0,0,.06);}
 .billing-card.billing-real{border-color:rgba(16,185,129,.38);box-shadow:0 16px 50px rgba(16,185,129,.12);}
@@ -106,12 +109,24 @@ function buildStyles() {
 .billing-pill{display:inline-flex;border-radius:999px;padding:3px 9px;background:var(--gbg,#ECFDF5);color:var(--green,#10B981);font-size:10px;font-weight:800;text-transform:uppercase;letter-spacing:.06em;}
 .billing-note{margin-top:12px;border-radius:14px;background:rgba(59,130,246,.08);border:1px solid rgba(59,130,246,.18);padding:12px 14px;color:var(--g700,#404040);font-size:12px;line-height:1.55;}
 @media(max-width:900px){.billing-grid{grid-template-columns:1fr 1fr}.billing-value{font-size:21px}}
-@media(max-width:620px){.billing-grid{grid-template-columns:1fr}}`;
+@media(max-width:620px){.billing-grid{grid-template-columns:1fr}.forms-link-card{align-items:flex-start;flex-direction:column}.forms-link-button{width:100%}}`;
+}
+
+function buildFormsLinkSection() {
+  return `<section class="section forms-link-section" data-luminus-forms-link="forms-utm">
+  <div class="forms-link-card">
+    <div>
+      <div class="forms-link-eyebrow">Relatório complementar</div>
+      <div class="forms-link-title">Forms Nativos / UTM / Leads</div>
+      <div class="forms-link-sub">Análise separada dos formulários, metadados nativos do Meta e qualidade de lead.</div>
+    </div>
+    <a class="forms-link-button" href="./forms-utm.html">Abrir Forms</a>
+  </div>
+</section>`;
 }
 
 function buildSection(invoice) {
   const differenceVsManager = invoice.declaredTotal - managerSpend;
-  const differenceVsEstimate = invoice.declaredTotal - estimatedWithTax;
 
   const rows = invoice.transactions
     .map((transaction) => `<tr>
@@ -133,17 +148,17 @@ function buildSection(invoice) {
       <div class="billing-label">Gerenciador sem imposto</div>
       <div class="billing-value">${formatBRL(managerSpend)}</div>
     </div>
-    <div class="billing-card">
-      <div class="billing-label">Estimativa com 12,15%</div>
-      <div class="billing-value">${formatBRL(estimatedWithTax)}</div>
-    </div>
     <div class="billing-card billing-real">
       <div class="billing-label">Total cobrado pago</div>
       <div class="billing-value">${formatBRL(invoice.declaredTotal)}</div>
     </div>
     <div class="billing-card">
-      <div class="billing-label">Diferença vs estimativa</div>
-      <div class="billing-value">${formatBRL(differenceVsEstimate)}</div>
+      <div class="billing-label">Diferença vs gerenciador</div>
+      <div class="billing-value">${formatBRL(differenceVsManager)}</div>
+    </div>
+    <div class="billing-card">
+      <div class="billing-label">Cobranças com erro</div>
+      <div class="billing-value">${formatBRL(0)}</div>
     </div>
   </div>
   <table class="billing-table">
@@ -152,7 +167,7 @@ function buildSection(invoice) {
       <tr><td colspan="3"><strong>Valor total cobrado</strong></td><td class="td-r"><strong>${formatBRL(invoice.declaredTotal)}</strong></td><td class="td-c"><span class="billing-pill">Pago</span></td></tr>
     </tbody>
   </table>
-  <div class="billing-note"><strong>Leitura:</strong> o gasto do Gerenciador (${formatBRL(managerSpend)}) mede entrega/performance; a cobrança paga (${formatBRL(invoice.declaredTotal)}) mede caixa/fatura. A diferença de ${formatBRL(differenceVsManager)} contra o Gerenciador, ou ${formatBRL(differenceVsEstimate)} contra a estimativa com imposto, pode vir de ciclo de cobrança, período 01/05 a 01/06 versus relatório 02/05 a 31/05, arredondamentos/tributos reais e campanhas complementares de Forms Nativos/Native Ads. Neste CSV enviado não há linhas de cobrança com erro, apenas transações pagas.</div>
+  <div class="billing-note"><strong>Leitura:</strong> o gasto do Gerenciador (${formatBRL(managerSpend)}) mede entrega/performance; a cobrança paga (${formatBRL(invoice.declaredTotal)}) mede caixa/fatura. A diferença de ${formatBRL(differenceVsManager)} pode vir de ciclo de cobrança, período 01/05 a 01/06 versus relatório 02/05 a 31/05, tributos reais da fatura e campanhas complementares de Forms Nativos/Native Ads. Neste CSV enviado não há linhas de cobrança com erro, apenas transações pagas.</div>
 </section>`;
 }
 
@@ -160,17 +175,20 @@ function updateHtml(reportPath, invoice) {
   let html = readFileSync(reportPath, "utf8");
 
   html = html
+    .replace(/<section class="section tax-section" data-luminus-meta-tax="12\.15">[\s\S]*?<\/section>\s*/g, "")
+    .replace(/\.tax-section\{[\s\S]*?@media\(max-width:800px\)\{\.tax-grid\{grid-template-columns:1fr\}\.tax-value\{font-size:24px\}\}/g, "")
+    .replace(/<section class="section forms-link-section" data-luminus-forms-link="forms-utm">[\s\S]*?<\/section>\s*/g, "")
     .replace(/<section class="section billing-section" data-luminus-billing-reconciliation="meta-invoice">[\s\S]*?<\/section>\s*/g, "")
-    .replace(/\.billing-section\{[\s\S]*?@media\(max-width:620px\)\{\.billing-grid\{grid-template-columns:1fr\}\}/g, "");
+    .replace(/\.billing-section\{[\s\S]*?@media\(max-width:620px\)\{\.billing-grid\{grid-template-columns:1fr\}\.forms-link-card\{align-items:flex-start;flex-direction:column\}\.forms-link-button\{width:100%\}\}/g, "");
 
   if (!html.includes(".billing-section{")) {
     html = html.replace("</style>", `${buildStyles()}\n</style>`);
   }
 
   if (html.includes("</section>\n<!--")) {
-    html = html.replace(/(<\/section>\s*)(\n\s*<!--)/, `$1\n${buildSection(invoice)}\n$2`);
+    html = html.replace(/(<div class="container">\s*)/i, `$1\n${buildFormsLinkSection()}\n${buildSection(invoice)}\n`);
   } else {
-    html = html.replace(/(<div class="container">\s*)/i, `$1\n${buildSection(invoice)}\n`);
+    html = html.replace(/(<div class="container">\s*)/i, `$1\n${buildFormsLinkSection()}\n${buildSection(invoice)}\n`);
   }
 
   writeFileSync(reportPath, html);
@@ -178,15 +196,14 @@ function updateHtml(reportPath, invoice) {
 
 function updateManifest(manifestPath, invoice) {
   const manifest = JSON.parse(readFileSync(manifestPath, "utf8"));
+  delete manifest.tax;
   manifest.billing = {
     provider: "Meta Ads",
     source: "2026-05-01 a 2026-06-01_Invoice_Summary.csv",
     period: invoice.period,
     managerSpend,
-    estimatedTaxRate,
-    estimatedSpendWithTax: Number(estimatedWithTax.toFixed(2)),
     paidTotal: Number(invoice.declaredTotal.toFixed(2)),
-    differenceVsEstimatedTax: Number((invoice.declaredTotal - estimatedWithTax).toFixed(2)),
+    differenceVsManager: Number((invoice.declaredTotal - managerSpend).toFixed(2)),
     failedTotal: 0,
     transactions: invoice.transactions.map((transaction) => ({
       ...transaction,
