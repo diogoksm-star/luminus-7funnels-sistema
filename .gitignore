@@ -46,3 +46,5 @@ Relatorio/**/fontes/
 # typescript
 *.tsbuildinfo
 next-env.d.ts
+
+.vercel

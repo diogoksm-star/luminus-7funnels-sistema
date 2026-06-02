@@ -153,7 +153,9 @@ export function getDoc(slug: string) {
 }
 
 export function getDocContent(doc: DocItem) {
-  const fullPath = path.join(process.cwd(), "..", doc.source);
+  const internalPath = path.join(process.cwd(), "content", "docs", doc.source);
+  const externalPath = path.join(process.cwd(), "..", doc.source);
+  const fullPath = fs.existsSync(internalPath) ? internalPath : externalPath;
   return decodeDocument(fs.readFileSync(fullPath));
 }
 
