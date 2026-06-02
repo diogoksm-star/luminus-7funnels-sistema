@@ -120,6 +120,24 @@ footer{background:var(--charcoal);color:rgba(255,255,255,.4);text-align:center;p
 .tax-card.tax-total .tax-value{color:var(--gold-dark,#8B6508);}
 .tax-note{margin-top:12px;border-radius:14px;background:rgba(184,134,11,.08);border:1px solid rgba(184,134,11,.18);padding:12px 14px;color:var(--g700,#404040);font-size:12px;line-height:1.55;}
 @media(max-width:800px){.tax-grid{grid-template-columns:1fr}.tax-value{font-size:24px}}
+
+
+
+
+
+.billing-section{margin:0 0 36px;}
+.billing-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin-bottom:14px;}
+.billing-card{background:var(--white,#fff);border:1px solid var(--border,#E5E5E5);border-radius:18px;padding:17px;box-shadow:0 14px 40px rgba(0,0,0,.06);}
+.billing-card.billing-real{border-color:rgba(16,185,129,.38);box-shadow:0 16px 50px rgba(16,185,129,.12);}
+.billing-label{font-size:10px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--g500,#737373);margin-bottom:9px;}
+.billing-value{font-size:23px;font-weight:900;color:var(--black,#0A0A0A);letter-spacing:-.03em;}
+.billing-real .billing-value{color:var(--green,#10B981);}
+.billing-table{width:100%;border-collapse:collapse;background:var(--white,#fff);border:1px solid var(--border,#E5E5E5);border-radius:16px;overflow:hidden;box-shadow:0 12px 32px rgba(0,0,0,.05);}
+.billing-table th{background:var(--g50,#F8F8F8);}
+.billing-pill{display:inline-flex;border-radius:999px;padding:3px 9px;background:var(--gbg,#ECFDF5);color:var(--green,#10B981);font-size:10px;font-weight:800;text-transform:uppercase;letter-spacing:.06em;}
+.billing-note{margin-top:12px;border-radius:14px;background:rgba(59,130,246,.08);border:1px solid rgba(59,130,246,.18);padding:12px 14px;color:var(--g700,#404040);font-size:12px;line-height:1.55;}
+@media(max-width:900px){.billing-grid{grid-template-columns:1fr 1fr}.billing-value{font-size:21px}}
+@media(max-width:620px){.billing-grid{grid-template-columns:1fr}}
 </style>
 </head>
 <body>
@@ -164,6 +182,58 @@ footer{background:var(--charcoal);color:rgba(255,255,255,.4);text-align:center;p
   </div>
   <div class="tax-note">Calculo aplicado: gasto com imposto = gasto de midia x 1,1215. Composicao usada: PIS/COFINS 9,25% + ISS 2,9%. Conferir sempre com a cobranca/fatura oficial da conta de anuncios.</div>
 </section>
+<section class="section billing-section" data-luminus-billing-reconciliation="meta-invoice">
+  <div class="section-header">
+    <div class="section-icon">💳</div>
+    <div><div class="section-title">Conciliação de Cobrança Meta</div><div class="section-sub">Invoice Summary 01/05/2026 a 01/06/2026 · valores financeiros cobrados pela Meta</div></div>
+  </div>
+  <div class="billing-grid">
+    <div class="billing-card">
+      <div class="billing-label">Gerenciador sem imposto</div>
+      <div class="billing-value">R$ 5.603,13</div>
+    </div>
+    <div class="billing-card">
+      <div class="billing-label">Estimativa com 12,15%</div>
+      <div class="billing-value">R$ 6.283,91</div>
+    </div>
+    <div class="billing-card billing-real">
+      <div class="billing-label">Total cobrado pago</div>
+      <div class="billing-value">R$ 7.467,65</div>
+    </div>
+    <div class="billing-card">
+      <div class="billing-label">Diferença vs estimativa</div>
+      <div class="billing-value">R$ 1.183,74</div>
+    </div>
+  </div>
+  <table class="billing-table">
+    <thead><tr><th>Data</th><th>ID da transação</th><th>Forma de pagamento</th><th class="td-r">Valor</th><th class="td-c">Status</th></tr></thead>
+    <tbody><tr>
+      <td>31/05/2026</td>
+      <td>26986281347722297-27067394822944283</td>
+      <td>MasterCard final 0119</td>
+      <td class="td-r">R$ 1.208,52</td>
+      <td class="td-c"><span class="billing-pill">Pago</span></td>
+    </tr>
+<tr>
+      <td>26/05/2026</td>
+      <td>26954857747531323-27079174811766287</td>
+      <td>MasterCard final 0119</td>
+      <td class="td-r">R$ 3.417,33</td>
+      <td class="td-c"><span class="billing-pill">Pago</span></td>
+    </tr>
+<tr>
+      <td>13/05/2026</td>
+      <td>26818361481180953-26802531182763980</td>
+      <td>Visa final 9092</td>
+      <td class="td-r">R$ 2.841,80</td>
+      <td class="td-c"><span class="billing-pill">Pago</span></td>
+    </tr>
+      <tr><td colspan="3"><strong>Valor total cobrado</strong></td><td class="td-r"><strong>R$ 7.467,65</strong></td><td class="td-c"><span class="billing-pill">Pago</span></td></tr>
+    </tbody>
+  </table>
+  <div class="billing-note"><strong>Leitura:</strong> o gasto do Gerenciador (R$ 5.603,13) mede entrega/performance; a cobrança paga (R$ 7.467,65) mede caixa/fatura. A diferença de R$ 1.864,52 contra o Gerenciador, ou R$ 1.183,74 contra a estimativa com imposto, pode vir de ciclo de cobrança, período 01/05 a 01/06 versus relatório 02/05 a 31/05, arredondamentos/tributos reais e campanhas complementares de Forms Nativos/Native Ads. Neste CSV enviado não há linhas de cobrança com erro, apenas transações pagas.</div>
+</section>
+
 <!-- ═══════════════ SEÇÃO 1: RESUMO EXECUTIVO ═══════════════ -->
 <div class="section">
   <div class="section-header">
