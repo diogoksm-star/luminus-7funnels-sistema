@@ -1,0 +1,41 @@
+{
+  "slug": "rafael-yorik-2026-06-02",
+  "client": "Rafael Yorik / CashSprint",
+  "title": "Relatorio CashSprint - 02/06/2026",
+  "period": "02/06/2026",
+  "reportDate": "2026-06-02",
+  "primaryReport": "relatorio/index.html",
+  "publication": {
+    "status": "interno",
+    "domain": "",
+    "suggestedDomain": "rafael-yorik-2026-06-02.luminus.app"
+  },
+  "notes": "Relatorio gerado pela IA Luminus com Meta Ads e Forms CashSprint do dia 02/06/2026.",
+  "tax": {
+    "provider": "Meta Ads Brasil",
+    "rate": 0.1215,
+    "components": {
+      "pisCofins": 0.0925,
+      "iss": 0.029
+    },
+    "label": "PIS/COFINS 9,25% + ISS 2,9%",
+    "calculation": "spend_with_tax = spend_without_tax * 1.1215",
+    "estimated": true
+  },
+  "metrics": {
+    "spend": 140.93,
+    "estimatedTax": 17.12,
+    "spendWithEstimatedTax": 158.05,
+    "impressions": 2005,
+    "linkClicks": 73,
+    "allClicks": 93,
+    "landingPageViews": 53,
+    "ctr": 3.6409,
+    "cpc": 1.9305,
+    "cpm": 70.2893,
+    "landingPageViewRate": 72.6027,
+    "metaConversions": 1,
+    "formResponses": 2,
+    "completeFormResponses": 1
+  }
+}
