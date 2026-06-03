@@ -34,12 +34,79 @@ Relatorio/
 - No sistema, cada manifesto fica disponivel em `/r/{slug}` para facilitar apontamento de dominio.
 - No deploy, manter aqui apenas `manifest.json` e `relatorio/*.html`. Arquivos de `fontes/` ficam privados/local se tiverem leads ou dados sensiveis.
 
-## Fluxo atual
+## Fluxo correto com IA
 
-1. Baixar Meta Ads em campanha/conjunto/anuncio.
-2. Colocar arquivos em `fontes/`.
-3. Gerar HTML seguindo o padrao do cliente.
-4. Salvar como `relatorio/index.html`.
-5. Atualizar `manifest.json`.
-6. Rodar `node scripts/apply-meta-tax-to-reports.mjs`.
-7. Abrir no sistema em `/relatorios`.
+O usuario nao deve montar HTML manualmente. A IA deve gerar o relatorio a partir dos arquivos brutos.
+
+### 1. Preparar o espaco do relatorio
+
+Rodar, dentro de `sistema/`:
+
+```powershell
+npm run relatorio:preparar -- --cliente="Nome do Cliente" --data="2026-06-30" --periodo="01/06/2026 a 30/06/2026"
+```
+
+Opcionalmente:
+
+```powershell
+npm run relatorio:preparar -- --cliente="Clube Carvao" --cliente-slug="clube-carvao" --data="2026-06-01" --periodo="02/05/2026 a 31/05/2026" --slug="clube-carvao-2026-06-01"
+```
+
+O script cria:
+
+```txt
+../Relatorio/clientes/{cliente}/{periodo}/
+  fontes/
+  relatorio/
+  manifest.json
+  briefing-ia.md
+
+sistema/Relatorio/clientes/{cliente}/{periodo}/
+  relatorio/
+  manifest.json
+```
+
+### 2. Colocar os arquivos brutos
+
+Colocar em `../Relatorio/clientes/{cliente}/{periodo}/fontes/`:
+
+- Meta campanhas
+- Meta conjuntos
+- Meta anuncios/criativos
+- Forms Nativos, Respondi ou Google Forms quando existir
+- Invoice/cobrancas quando existir
+- Apoios comerciais/contexto quando necessario
+
+### 3. Pedir para a IA gerar
+
+Pedir no Codex:
+
+```txt
+Gere o relatorio do cliente {cliente} no periodo {periodo} usando a pasta fontes.
+```
+
+A IA deve:
+
+- ler `briefing-ia.md`
+- analisar todos os arquivos de `fontes/`
+- gerar `relatorio/index.html`
+- gerar complementares como `forms-utm.html` quando houver Forms
+- copiar os HTMLs finais para `sistema/Relatorio/.../relatorio/`
+- atualizar `manifest.json` quando necessario
+
+### 4. Validar e publicar
+
+```powershell
+npm run lint
+npm run build
+git add .
+git commit -m "Add relatorio nome cliente periodo"
+git push
+npx -y vercel@latest --prod --yes
+```
+
+Abrir:
+
+```txt
+https://grupoluminus.com.br/r/{slug}
+```

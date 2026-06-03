@@ -398,22 +398,38 @@ Ultimo commit relevante:
 - Ajustar qualquer termo que pareca qualificacao automatica demais.
 - Garantir que o relatorio principal e Forms conversem bem.
 
-### Prioridade 3: organizar pipeline de relatorios
+### Prioridade 3: organizar pipeline de relatorios com IA
 
-Hoje o fluxo e manual:
+O fluxo correto nao e o usuario montar HTML manualmente. O usuario deve apenas baixar/organizar as fontes, e a IA gera o relatorio.
 
-1. Baixar XLS/CSV do Meta.
-2. Baixar Forms Nativos/Respondi quando existir.
-3. Colocar arquivos na pasta.
-4. Gerar/editar relatorio.
-5. Publicar no sistema.
+Fluxo definido:
 
-Proximo MVP interno:
+1. Criar o espaco do relatorio com `npm run relatorio:preparar`.
+2. Colocar arquivos brutos em `../Relatorio/clientes/{cliente}/{periodo}/fontes/`.
+3. Pedir para a IA gerar o relatorio usando aquela pasta.
+4. A IA le as fontes, interpreta os dados e cria `relatorio/index.html`.
+5. Quando houver Forms/Respondi, a IA cria tambem paginas complementares, como `forms-utm.html`.
+6. A IA copia os HTMLs finais para `sistema/Relatorio/...`, onde ficam os arquivos publicaveis.
+7. Validar com `npm run lint` e `npm run build`.
+8. Commitar, subir no GitHub e publicar na Vercel.
 
-- criar uma pasta padrao por cliente/periodo
-- documentar os arquivos esperados
-- criar scripts de apoio para atualizar relatorios
-- deixar os relatorios internos acessiveis via `/r/`
+Script criado:
+
+- `scripts/prepare-ai-report.mjs`
+
+Comando:
+
+```powershell
+npm run relatorio:preparar -- --cliente="Nome do Cliente" --data="2026-06-30" --periodo="01/06/2026 a 30/06/2026"
+```
+
+O script cria automaticamente:
+
+- pasta privada com `fontes/`
+- pasta privada de `relatorio/`
+- `manifest.json`
+- `briefing-ia.md`
+- estrutura publicavel dentro de `sistema/Relatorio/`
 
 ### Prioridade 4: seguranca e auth
 
