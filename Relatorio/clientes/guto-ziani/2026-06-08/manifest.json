@@ -10,7 +10,7 @@
     "domain": "",
     "suggestedDomain": "guto-ziani-2026-06-08.luminus.app"
   },
-  "notes": "Relatorio gerado pela IA Luminus com Meta Ads de campanhas e anuncios do periodo 01/06/2026 a 08/06/2026. Sem arquivo de receita/ROAS, Forms ou invoice nesta rodada.",
+  "notes": "Relatorio gerado pela IA Luminus com Meta Ads de campanhas e anuncios do periodo 01/06/2026 a 08/06/2026. Retorno potencial calculado com ticket informado de R$ 86 por venda; sem arquivo de receita/ROAS, Forms ou invoice nesta rodada.",
   "tax": {
     "provider": "Meta Ads Brasil",
     "rate": 0.1215,
@@ -42,6 +42,12 @@
     "campaigns": 8,
     "ads": 39,
     "activeCampaigns": 4,
-    "activeAds": 23
+    "activeAds": 23,
+    "ticketValue": 86.0,
+    "potentialReturn": 2064.0,
+    "potentialRoas": 0.8051,
+    "potentialRoasWithEstimatedTax": 0.7179,
+    "potentialReturnMinusSpend": -499.56,
+    "potentialReturnMinusSpendWithEstimatedTax": -811.03
   }
 }
