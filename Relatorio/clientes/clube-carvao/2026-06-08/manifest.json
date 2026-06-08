@@ -1,0 +1,46 @@
+{
+  "slug": "clube-carvao-2026-06-08",
+  "client": "Clube Carvao",
+  "title": "Relatorio Clube Carvao - 01/06 a 08/06/2026",
+  "period": "01/06/2026 a 08/06/2026",
+  "reportDate": "2026-06-08",
+  "primaryReport": "relatorio/index.html",
+  "publication": {
+    "status": "interno",
+    "domain": "",
+    "suggestedDomain": "clube-carvao-2026-06-08.luminus.app"
+  },
+  "notes": "Relatorio gerado pela IA Luminus com Meta Ads de campanhas, conjuntos e anuncios do periodo 01/06/2026 a 08/06/2026. Sem arquivo de Forms ou invoice nesta rodada.",
+  "tax": {
+    "provider": "Meta Ads Brasil",
+    "rate": 0.1215,
+    "components": {
+      "pisCofins": 0.0925,
+      "iss": 0.029
+    },
+    "label": "PIS/COFINS 9,25% + ISS 2,9%",
+    "calculation": "spend_with_tax = spend_without_tax * 1.1215",
+    "estimated": true
+  },
+  "metrics": {
+    "spend": 1296.88,
+    "estimatedTax": 157.57,
+    "spendWithEstimatedTax": 1454.45,
+    "impressions": 45175,
+    "reach": 34319,
+    "linkClicks": 489,
+    "ctr": 1.0825,
+    "cpc": 2.6521,
+    "cpm": 28.7079,
+    "results": 70,
+    "costPerResult": 18.53,
+    "whatsappResults": 38,
+    "formNativeResults": 32,
+    "campaigns": 11,
+    "adsets": 17,
+    "ads": 17,
+    "activeCampaigns": 5,
+    "activeAdsets": 5,
+    "activeAds": 5
+  }
+}
