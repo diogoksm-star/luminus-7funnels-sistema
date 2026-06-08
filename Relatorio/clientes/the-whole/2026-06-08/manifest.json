@@ -1,0 +1,43 @@
+{
+  "slug": "the-whole-2026-06-08",
+  "client": "The Whole",
+  "title": "Relatorio The Whole - 01/06 a 08/06/2026",
+  "period": "01/06/2026 a 08/06/2026",
+  "reportDate": "2026-06-08",
+  "primaryReport": "relatorio/index.html",
+  "publication": {
+    "status": "interno",
+    "domain": "",
+    "suggestedDomain": "the-whole-2026-06-08.luminus.app"
+  },
+  "notes": "Relatorio gerado pela IA Luminus com Meta Ads de campanhas e anuncios do periodo 01/06/2026 a 08/06/2026. Sem arquivo de respostas de Forms ou invoice nesta rodada.",
+  "tax": {
+    "provider": "Meta Ads Brasil",
+    "rate": 0.1215,
+    "components": {
+      "pisCofins": 0.0925,
+      "iss": 0.029
+    },
+    "label": "PIS/COFINS 9,25% + ISS 2,9%",
+    "calculation": "spend_with_tax = spend_without_tax * 1.1215",
+    "estimated": true
+  },
+  "metrics": {
+    "spend": 611.06,
+    "estimatedTax": 74.24,
+    "spendWithEstimatedTax": 685.3,
+    "impressions": 11429,
+    "reach": 9725,
+    "linkClicks": 173,
+    "allClicks": 257,
+    "ctr": 1.5137,
+    "cpc": 3.5321,
+    "cpm": 53.4657,
+    "leads": 11,
+    "costPerLead": 55.55,
+    "campaigns": 3,
+    "ads": 25,
+    "activeCampaigns": 2,
+    "activeAds": 20
+  }
+}
