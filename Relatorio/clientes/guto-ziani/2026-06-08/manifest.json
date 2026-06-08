@@ -1,0 +1,47 @@
+{
+  "slug": "guto-ziani-2026-06-08",
+  "client": "Guto Ziani",
+  "title": "Relatorio Guto Ziani - 01/06 a 08/06/2026",
+  "period": "01/06/2026 a 08/06/2026",
+  "reportDate": "2026-06-08",
+  "primaryReport": "relatorio/index.html",
+  "publication": {
+    "status": "interno",
+    "domain": "",
+    "suggestedDomain": "guto-ziani-2026-06-08.luminus.app"
+  },
+  "notes": "Relatorio gerado pela IA Luminus com Meta Ads de campanhas e anuncios do periodo 01/06/2026 a 08/06/2026. Sem arquivo de receita/ROAS, Forms ou invoice nesta rodada.",
+  "tax": {
+    "provider": "Meta Ads Brasil",
+    "rate": 0.1215,
+    "components": {
+      "pisCofins": 0.0925,
+      "iss": 0.029
+    },
+    "label": "PIS/COFINS 9,25% + ISS 2,9%",
+    "calculation": "spend_with_tax = spend_without_tax * 1.1215",
+    "estimated": true
+  },
+  "metrics": {
+    "spend": 2563.56,
+    "estimatedTax": 311.47,
+    "spendWithEstimatedTax": 2875.03,
+    "impressions": 99167,
+    "reach": 45848,
+    "linkClicks": 1298,
+    "allClicks": 1936,
+    "landingPageViews": 1032,
+    "ctr": 1.3089,
+    "cpc": 1.975,
+    "cpm": 25.8509,
+    "purchases": 24,
+    "costPerPurchase": 106.81,
+    "checkouts": 99,
+    "purchasePerCheckoutRate": 24.2424,
+    "landingPageViewRate": 79.5069,
+    "campaigns": 8,
+    "ads": 39,
+    "activeCampaigns": 4,
+    "activeAds": 23
+  }
+}
