@@ -1,0 +1,40 @@
+{
+  "slug": "rafael-yorik-2026-06-14",
+  "client": "Rafael Yorik",
+  "title": "Relatorio Rafael Yorik - 2026-06-14",
+  "period": "11/06/2026 a 14/06/2026",
+  "reportDate": "2026-06-14",
+  "primaryReport": "relatorio/index.html",
+  "publication": {
+    "status": "interno",
+    "domain": "",
+    "suggestedDomain": "rafael-yorik-2026-06-14.luminus.app"
+  },
+  "notes": "Relatorio gerado pela IA Luminus com Meta Ads de campanhas/anuncios e Forms CashSprint do periodo 11/06/2026 a 14/06/2026. Imposto Meta exibido como estimativa operacional de 12,15%; sem invoice nesta rodada.",
+  "tax": {
+    "provider": "Meta Ads Brasil",
+    "rate": 0.1215,
+    "spendWithoutTax": 463.55,
+    "estimatedTax": 56.32,
+    "spendWithEstimatedTax": 519.87,
+    "status": "estimado_sem_invoice"
+  },
+  "metrics": {
+    "spend": 463.55,
+    "spendWithEstimatedTax": 519.87,
+    "metaConversions": 6,
+    "metaCpl": 77.26,
+    "forms": 26,
+    "formsWithPhone": 25,
+    "formsCpl": 17.83,
+    "linkClicks": 87,
+    "landingPageViews": 67,
+    "landingPageRate": 77.01,
+    "ctr": 0.88,
+    "cpc": 5.33,
+    "cpm": 47.02,
+    "avgLeadScore": 11.58,
+    "highScoreLeads": 6,
+    "commitmentYes": 21
+  }
+}
