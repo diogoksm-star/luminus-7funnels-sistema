@@ -123,29 +123,29 @@ Escala vem depois de clareza.
 
 ## Hook
 
-**O que Guto Ziani ensina sobre transformar oficio em educacional.**
+**Como transformar reputacao e oficio em produto educacional sem baratear a marca.**
 
 ## Estrutura
 
-1. Ele nao e uma autoridade fabricada.
+1. Nao e sobre parecer uma marca fabricada.
 2. Existe oficio, reputacao, audiencia e produto possivel.
 3. O desafio e preservar autoridade enquanto estrutura venda.
-4. O funil precisa parecer extensao do negocio real.
-5. Esse e o ICP ideal da luminus.
+4. O funil precisa parecer extensao da reputacao que ja existe.
+5. Esse e o tipo de operacao que a luminus quer atender.
 
 ## Legenda
 
-Guto Ziani e um bom exemplo do tipo de negocio que a luminus quer atender.
+Guto Ziani e um bom exemplo do tipo de operacao que a luminus quer atender.
 
 Nao porque ele "faz conteudo".
 
 Mas porque existe oficio real, reputacao, audiencia, produto educacional possivel e demanda ao redor de uma experiencia concreta.
 
-Esse tipo de autoridade nao pode ser tratado como infoproduto generico.
+Esse tipo de negocio nao pode ser tratado como produto digital generico.
 
 O funil precisa preservar o valor percebido do negocio, qualificar o lead certo e transformar interesse em compra sem quebrar a marca.
 
-Esse e o ponto: autoridade pratica precisa de arquitetura de receita.
+Esse e o ponto: reputacao real precisa de caminho de venda.
 
 ---
 

@@ -10,7 +10,7 @@ O Instagram da luminus existe para gerar aplicacoes qualificadas.
 
 Nao e uma pagina de dicas. Nao e uma pagina de motivacao. Nao e uma pagina para ensinar marketing basico.
 
-O conteudo precisa fazer o dono de um negocio real pensar:
+O conteudo precisa fazer o dono de uma operacao com oferta, reputacao e demanda pensar:
 
 > "Eles estao olhando exatamente para o tipo de problema que acontece na minha operacao."
 
@@ -20,7 +20,7 @@ O conteudo precisa fazer o dono de um negocio real pensar:
 
 **Prova antes de tese.**
 
-A luminus fala com negocios de autoridade pratica: chefs, escolas, clinicas, consultorias, mentorias, eventos premium, servicos especializados e operacoes hibridas que ja tem oferta, demanda ou reputacao.
+A luminus fala com chefs, escolas, clinicas, consultorias, mentorias, eventos premium, servicos especializados e operacoes hibridas que ja tem oferta, reputacao ou demanda ativa.
 
 Esse publico nao precisa de mais uma explicacao generica sobre funil.
 
@@ -106,14 +106,14 @@ Exemplos:
 - Quando ROAS mente porque o funil nao esta rastreado
 - Como decidir o proximo teste pelo relatorio
 
-## 5. Negocio Real
+## 5. Oferta, Reputacao e Demanda
 
 Traduz a tese para o ICP.
 
 Exemplos:
-- Alta gastronomia nao vende como infoproduto generico
+- Alta gastronomia vende confianca antes de vender agenda
 - Evento premium precisa de lead com intencao, nao volume
-- Autoridade pratica nao e creator; e oficio virando demanda
+- Reputacao real nao precisa parecer influencer
 - Servico premium precisa de caminho comercial, nao so anuncio
 
 ---
@@ -151,7 +151,7 @@ Se nao tiver dado fechado, usar:
 2. O que mudou quando paramos de buscar lead barato e buscamos lead com intencao
 3. Como uma campanha de imovel de R$500k chegou em CPL medio de R$15
 4. O que uma mentoria de R$10k precisa filtrar antes da call
-5. Como um negocio de alta gastronomia vira produto educacional sem perder autoridade
+5. Como um negocio de alta gastronomia vira produto educacional sem perder reputacao
 6. O relatorio que mostrou que o gargalo nao era trafego
 
 ## Decisao de Campanha
@@ -181,14 +181,14 @@ Se nao tiver dado fechado, usar:
 23. O que olhar no relatorio antes de pedir mais criativo
 24. Como separar metrica de vaidade de metrica de decisao
 
-## Negocio Real
+## Oferta, Reputacao e Demanda
 
 25. Alta gastronomia vende confianca antes de vender agenda
-26. Autoridade pratica nao precisa parecer influencer
+26. Reputacao real nao precisa parecer influencer
 27. Produto educacional de oficio precisa preservar reputacao
 28. Evento premium nao precisa de lead demais; precisa de lead certo
-29. Servico local premium tambem precisa de arquitetura de receita
-30. O problema de um negocio real raramente e "falta postar mais"
+29. Servico premium tambem precisa de caminho comercial
+30. O problema raramente e "falta postar mais"; geralmente e venda vazando
 
 ---
 
@@ -216,8 +216,8 @@ CTA sem venda:
 
 1. Mostrar antes de explicar.
 2. Usar prova real sempre que possivel.
-3. Nao usar expert como eixo de posicionamento.
-4. Traduzir autoridade pratica com exemplos.
+3. Nao usar rotulos de mercado como eixo publico de posicionamento.
+4. Descrever o momento do cliente: oferta validada, reputacao, demanda ativa e venda vazando.
 5. Evitar conteudo generico de funil, escala e audiencia.
 6. Nao prometer resultado sem contexto.
 7. Cada post precisa ter uma decisao ou um aprendizado operacional.

@@ -149,11 +149,11 @@ Com isso, vira proximo teste.
 
 ---
 
-# POST 05 - Negocio Real
+# POST 05 - Oferta e Reputacao
 
 ## Hook
 
-**Alta gastronomia nao vende como infoproduto generico.**
+**Alta gastronomia vende confianca antes de vender agenda.**
 
 ## Estrutura
 
@@ -168,17 +168,17 @@ Com isso, vira proximo teste.
 
 Nem todo produto educacional deve parecer produto digital generico.
 
-Quando a autoridade vem de oficio, reputacao e experiencia real, o funil precisa proteger isso.
+Quando a venda nasce de oficio, reputacao e experiencia real, o funil precisa proteger isso.
 
 Alta gastronomia, evento premium, mentoria de oficio, escola especializada, clinica ou servico high ticket nao vendem apenas por escassez e promessa agressiva.
 
-Vendemm por confianca.
+Vendem por confianca.
 
 O criativo precisa atrair sem baratear.
 A pagina precisa explicar sem vulgarizar.
 O atendimento precisa conduzir sem parecer script.
 
-Esse e o tipo de operacao que a luminus quer construir.
+Esse e o tipo de caminho que a luminus quer construir: demanda real virando venda sem baratear a marca.
 
 ---
 

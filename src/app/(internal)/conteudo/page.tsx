@@ -26,9 +26,9 @@ const pillars = [
     job: "Mapear o caminho entre anuncio, pagina, formulario, qualificacao, WhatsApp, CRM e proximo passo.",
   },
   {
-    name: "Negocio Real",
+    name: "Oferta e Reputacao",
     rhythm: "Diario / estatico ou reel",
-    job: "Falar com quem vende experiencia, servico premium ou educacional a partir de autoridade pratica.",
+    job: "Falar com quem ja tem oferta, reputacao e demanda, mas ainda perde venda entre anuncio, pagina, formulario, WhatsApp e atendimento.",
   },
 ];
 
@@ -45,12 +45,12 @@ const readyPosts = [
   ["02", "Decisao de Campanha", "O ajuste de posicionamento que reduziu custo de MQL.", "Carrossel"],
   ["03", "Funil Construido", "Como criamos qualificacao propria sem Respondi, Forms ou Typeform.", "Reel"],
   ["04", "Relatorio Aberto", "O que um relatorio de Meta Ads mostra alem de CPL e CTR.", "Carrossel"],
-  ["05", "Negocio Real", "Por que alta gastronomia vende diferente de infoproduto generico.", "Post unico"],
+  ["05", "Oferta e Reputacao", "Alta gastronomia vende confianca antes de vender agenda.", "Post unico"],
   ["06", "Antes/Depois", "A pagina prometia processo. O criativo prometia resultado. A venda travava ali.", "Carrossel"],
   ["07", "Lead Quality", "Lead barato que nao responde no WhatsApp nao e lead barato.", "Post unico"],
   ["08", "Bastidor CRM", "Como registrar motivo de perda muda o proximo teste da campanha.", "Reel"],
   ["09", "Oferta e Intencao", "Quando mudar o foco da campanha vale mais que aumentar budget.", "Carrossel"],
-  ["10", "Prova Social", "O que Guto Ziani ensina sobre transformar oficio em educacional.", "Post unico"],
+  ["10", "Prova Social", "Como transformar reputacao e oficio em produto educacional sem baratear a marca.", "Post unico"],
 ];
 
 const youtubeSeries = [
@@ -76,6 +76,7 @@ const rules = [
   "Reconhecimento antes de educacao: o ICP precisa se ver no diagnostico.",
   "Nao vender conteudo. Vender aplicacao, diagnostico e sistema.",
   "Evitar promessa inflada, hacks e linguagem de agencia.",
+  "Nao usar rotulo interno como mensagem publica: descrever oferta, reputacao, demanda e venda vazando.",
   "Cada post precisa apontar para uma tensao real: canal, criativo, pagina, qualificacao, atendimento, tracking, oferta ou handoff.",
   "CTA padrao: Aplicacao luminus, nao contato generico.",
 ];
@@ -86,7 +87,7 @@ export default function ConteudoPage() {
       <PageHeader
         label="Modulo / Conteudo"
         title="Central de producao"
-        description="Conteudo como aquisicao. A funcao aqui nao e educar o mercado inteiro; e fazer donos de negocios com autoridade pratica reconhecerem o problema e aplicarem para diagnostico."
+        description="Conteudo como aquisicao. A funcao aqui nao e educar o mercado inteiro; e fazer quem ja tem oferta, reputacao e demanda reconhecer onde a venda esta escapando e aplicar para diagnostico."
       />
 
       <section className="mb-10 grid grid-cols-4 gap-4 max-xl:grid-cols-2 max-sm:grid-cols-1">
@@ -173,7 +174,7 @@ export default function ConteudoPage() {
 
       <section>
         <Eyebrow>YouTube</Eyebrow>
-        <h2 className="mb-6 mt-4 text-2xl">Series para autoridade com prova de raciocinio.</h2>
+        <h2 className="mb-6 mt-4 text-2xl">Series com prova de raciocinio e tela aberta.</h2>
         <div className="grid grid-cols-3 gap-5 max-lg:grid-cols-1">
           {youtubeSeries.map((series) => (
             <Card key={series.name}>
