@@ -22,7 +22,7 @@ import {
 export const metadata: Metadata = {
   title: "Servicos",
   description:
-    "Operacao FLUXO para experts de R$30k a R$200k/mes: aquisicao, criativos, landing pages, tracking e otimizacao.",
+    "Operacao FLUXO para negocios de autoridade pratica: aquisicao, criativos, qualificacao, landing pages, tracking e otimizacao.",
 };
 
 const bento = [
@@ -51,12 +51,12 @@ export default function ServicosPage() {
           <div className="col-span-7 max-lg:col-span-1">
             <Eyebrow>Aplicacao FLUXO(TM) - Arquitetura de Receita</Eyebrow>
             <h1 className="mt-6 max-w-4xl text-balance">
-              Para experts que ja vendem, mas travam na escala.
+              Para negocios com autoridade pratica, demanda e produto vendavel.
             </h1>
             <p className="mt-6 max-w-2xl text-lg leading-relaxed text-[var(--muted)]">
-              A luminus opera aquisicao paga, criativos, landing pages e
-              tracking para transformar midia em um sistema mensuravel de
-              crescimento.
+              A luminus opera aquisicao paga, criativos, paginas, qualificacao
+              e tracking para transformar atencao em um sistema mensuravel de
+              venda.
             </p>
             <div className="mt-10 flex flex-wrap gap-3">
               <Cta href="/aplicar">Aplicar para diagnostico</Cta>
@@ -69,9 +69,9 @@ export default function ServicosPage() {
                 "Oferta validada",
                 "R$30k-200k/mes",
                 "Meta + Google",
-                "Criativos e landing pages",
+                "Criativos, leads e qualificacao",
                 "Contrato inicial 90 dias",
-                "Servico - Educacional - Hibrido",
+                "Servico - Experiencia - Educacional",
               ].map((tag) => (
                 <Badge key={tag}>{tag}</Badge>
               ))}
@@ -143,8 +143,8 @@ export default function ServicosPage() {
       <section id="dor" className="mx-auto max-w-6xl px-6 py-20 max-md:px-5">
         <Eyebrow>Filtro de fit</Eyebrow>
         <h2 className="mt-4 max-w-3xl">
-          O crescimento travou. E aumentar midia sem sistema so aumenta o
-          desperdicio.
+          A atencao existe. O que trava e o caminho entre interesse, lead e
+          venda.
         </h2>
         <div className="mt-10 grid grid-cols-[1.2fr_0.8fr] gap-10 max-lg:grid-cols-1">
           <div className="space-y-3">
@@ -165,13 +165,13 @@ export default function ServicosPage() {
               O problema raramente e so orcamento ou subir campanha.
             </p>
             <p className="mt-4 text-sm leading-relaxed text-[var(--muted)]">
-              Na maioria das vezes, o expert ja tem oferta, autoridade e
+              Na maioria das vezes, o negocio ja tem reputacao, oferta e
               demanda. O que falta e uma operacao que conecte canal, criativo,
-              pagina e tracking para decidir com dados.
+              pagina, qualificacao, atendimento e tracking para decidir com dados.
             </p>
             <p className="mt-6 border-l-2 border-[var(--gold)] pl-4 font-display text-xl font-semibold leading-snug">
-              Trafego sem sistema vira custo. Criativo sem hipotese vira
-              tentativa. Tracking fragil transforma decisao em feeling.
+              Trafego sem sistema vira custo. Lead sem qualificacao vira ruido.
+              Tracking fragil transforma decisao em feeling.
             </p>
           </Card>
         </div>
@@ -183,13 +183,13 @@ export default function ServicosPage() {
           <div className="grid grid-cols-[0.8fr_1.2fr] gap-12 max-lg:grid-cols-1">
             <div>
               <h2 className="mt-4">
-                O mapa comeca no canal, passa pela pagina e termina no dado que
-                decide o proximo teste.
+                O mapa comeca na atencao, passa pela qualificacao e termina no
+                dado que decide o proximo teste.
               </h2>
               <p className="mt-5 text-sm leading-relaxed text-[var(--muted)]">
-                Meta, Google, criativos, landing pages e tracking precisam
-                operar como sistema. Cada ciclo testa um argumento, mede a
-                resposta e melhora o proximo movimento.
+                Meta, Google, criativos, paginas, formularios, CRM e tracking
+                precisam operar como sistema. Cada ciclo testa um argumento,
+                mede a qualidade do lead e melhora o proximo movimento.
               </p>
             </div>
             <div className="grid grid-cols-5 gap-3 max-lg:grid-cols-1">
@@ -212,7 +212,8 @@ export default function ServicosPage() {
       <section className="mx-auto max-w-6xl px-6 py-20 max-md:px-5">
         <Eyebrow>Sistema FLUXO(TM)</Eyebrow>
         <h2 className="mt-4 max-w-3xl">
-          Antes de escalar midia, organizamos a operacao que faz a midia aprender.
+          Antes de escalar midia, organizamos a estrutura que faz a campanha
+          aprender quem deve procurar.
         </h2>
         <div className="mt-10 grid grid-cols-3 gap-5 max-lg:grid-cols-1">
           {bento.map((item) => (
@@ -247,11 +248,11 @@ export default function ServicosPage() {
         <div className="mx-auto max-w-6xl px-6 py-20 max-md:px-5">
           <Eyebrow>Provas sociais</Eyebrow>
           <h2 className="mt-4 max-w-3xl">
-            Provas de operacoes que ja tinham algo para vender.
+            Provas de negocios que ja tinham algo real para vender.
           </h2>
           <p className="mt-4 max-w-2xl text-sm leading-relaxed text-[var(--muted)]">
-            Mais de 40 operacoes atendidas entre experts, educacao, saude,
-            gastronomia, mercado imobiliario e produtos digitais.
+            Mais de 40 operacoes atendidas entre educacao, saude, gastronomia,
+            mercado imobiliario, servicos premium e produtos digitais.
           </p>
           <div className="mt-10 grid grid-cols-3 gap-5 max-lg:grid-cols-2 max-md:grid-cols-1">
             {caseStudies.slice(0, 6).map((item) => (
@@ -413,9 +414,9 @@ export default function ServicosPage() {
             <Eyebrow>Compromisso</Eyebrow>
             <h2 className="mt-4">O que voce pode esperar da operacao.</h2>
             <p className="mt-4 text-sm leading-relaxed text-[var(--muted)]">
-              Nao e uma oferta para quem esta comecando do zero. E para expert
-              ou operacao com oferta validada, demanda ativa e capacidade de
-              sustentar fee + midia por 90 dias.
+              Nao e uma oferta para quem esta comecando do zero. E para negocio
+              com oferta validada, autoridade pratica, demanda ativa e capacidade
+              de sustentar fee + midia por 90 dias.
             </p>
           </div>
           <div className="grid grid-cols-2 gap-5 max-md:grid-cols-1">
@@ -446,8 +447,8 @@ export default function ServicosPage() {
             <Cta href="/aplicar">Aplicar para diagnostico</Cta>
           </div>
           <p className="mt-4 text-xs text-[var(--faint)]">
-            Para experts com oferta validada, R$30k-200k/mes e orcamento para
-            operar por 90 dias.
+            Para negocios com oferta validada, R$30k-200k/mes e orcamento para
+            operar aquisicao por 90 dias.
           </p>
         </div>
       </section>

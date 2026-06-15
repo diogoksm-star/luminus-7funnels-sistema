@@ -27,9 +27,9 @@ Não abordar qualquer pessoa com audiência. O filtro é específico.
 
 - Fatura entre R$ 30k e R$ 300k/mês com produto validado e ticket acima de R$ 2.000
 - Tem audiência engajada mas não tem tráfego pago ativo — ou roda pago de forma inconsistente
-- Criador/expert que posta conteúdo bom mas não tem página de vendas estruturada
+- Criador/negocio que posta conteúdo bom mas não tem página de vendas estruturada
 - Negócio que cresceu orgânico e claramente travou em algum patamar
-- Expert com produto de mentoria/consultoria sem oferta de continuidade ou recompra visível
+- Negocio com produto educacional, mentoria ou consultoria sem oferta de continuidade ou recompra visivel
 - Responde comentários e DMs ativamente — operação ainda depende da presença do fundador
 - Já teve lançamento bem-sucedido mas não tem receita recorrente previsível
 
@@ -75,8 +75,8 @@ Não abordar qualquer pessoa com audiência. O filtro é específico.
 
 **Como ativar:**
 - Todo cliente aprovado na Aplicação luminus — mesmo que não feche — pode indicar alguém
-- Pedir indicação explicitamente no pós-call: *"Você conhece algum expert com perfil similar ao seu que também esteja travado? Adoraria conhecer."*
-- Rede pessoal da equipe — mapear quem conhece criadores/experts com os sinais positivos listados acima
+- Pedir indicação explicitamente no pós-call: *"Você conhece algum negocio com perfil similar ao seu que também esteja travado? Adoraria conhecer."*
+- Rede pessoal da equipe — mapear quem conhece donos de negocios de autoridade pratica com os sinais positivos listados acima
 
 ---
 
@@ -129,7 +129,7 @@ Toda pessoa que:
 
 ---
 
-### Variação 1 — Expert com audiência mas sem funil visível
+### Variação 1 — Negocio com audiencia mas sem funil visível
 
 > "[NOME], vi seu conteúdo sobre [TÓPICO ESPECÍFICO]. Audiência real, engajamento acima da média.
 >
@@ -141,7 +141,7 @@ Toda pessoa que:
 
 ---
 
-### Variação 2 — Expert que claramente depende de lançamento
+### Variação 2 — Negocio que claramente depende de lançamento
 
 > "[NOME], acompanhei um pouco do seu trabalho. Produto sólido, audiência fiel.
 >
@@ -153,7 +153,7 @@ Toda pessoa que:
 
 ---
 
-### Variação 3 — Expert com tráfego pago mas sem estrutura de conversão visível
+### Variação 3 — Negocio com trafego pago mas sem estrutura de conversao visivel
 
 > "[NOME], vi que você roda anúncios — mas a landing page está mandando pra [link genérico / bio / WhatsApp direto]. Você está pagando por atenção que não tem onde converter direito.
 >
@@ -363,4 +363,6 @@ Se a pessoa perguntar preço antes de preencher a aplicação:
 
 *luminus · Documento interno · Uso restrito à equipe comercial*
 *Versão 1.0 · Maio 2026*
+
+
 

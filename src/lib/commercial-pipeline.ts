@@ -1,4 +1,4 @@
-export type PipelineStage =
+﻿export type PipelineStage =
   | "Aplicacao"
   | "Fit aprovado"
   | "Diagnostico"
@@ -53,7 +53,7 @@ export const applications = [
   {
     id: "APP-002",
     name: "Rafael Lima",
-    business: "Financas para Experts",
+    business: "Financas para Autoridade Pratica",
     niche: "Educacao financeira high ticket",
     source: "Indicacao",
     revenue: "R$80k a R$200k",
@@ -249,3 +249,4 @@ export const commercialTotals = {
   actionsToday: applications.filter((app) => app.nextActionDate === "Hoje").length,
   openProposals: proposals.filter((proposal) => proposal.status !== "Fechado").length,
 };
+

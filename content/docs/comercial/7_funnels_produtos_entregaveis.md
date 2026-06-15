@@ -39,7 +39,7 @@ A escolha do plano depende de onde está o gargalo e quantas frentes precisam se
 
 **R$ 2.500/mês · Contrato inicial de 90 dias**
 
-Para experts com 1 oferta principal e 1 canal dominante que precisam organizar e estruturar o caminho básico de aquisição.
+Para negócios com autoridade prática, 1 oferta principal e 1 canal dominante que precisam organizar o caminho básico entre campanha, página, lead e conversa.
 
 **Indicado quando:**
 - Tráfego ainda não foi testado de forma estruturada
@@ -69,7 +69,7 @@ Para experts com 1 oferta principal e 1 canal dominante que precisam organizar e
 
 **Plano mais indicado.**
 
-Para experts com oferta validada que precisam de operação completa: canal de aquisição funcionando, conversão estruturada e dados para decidir.
+Para negócios com autoridade prática e oferta validada que precisam de operação completa: canal de aquisição, conversão estruturada, qualificação e dados para decidir.
 
 **Indicado quando:**
 - Já tem tráfego rodando mas sem resultado consistente
@@ -99,7 +99,7 @@ Para experts com oferta validada que precisam de operação completa: canal de a
 
 **R$ 4.800/mês · Contrato inicial de 90 dias**
 
-Para experts com operação mais madura — 2 canais, 2 ofertas, ou necessidade de visão integrada com handoff comercial estruturado.
+Para negócios com autoridade prática e operação mais madura: 2 canais, 2 ofertas ou necessidade de visão integrada com handoff comercial estruturado.
 
 **Indicado quando:**
 - Opera em Meta + Google ou tem 2 ofertas sendo vendidas simultaneamente
@@ -268,13 +268,16 @@ O cliente pode contratar o projeto sozinho ou bundlado com o início do plano.
 
 | Perfil | Plano indicado | Projeto associado |
 |---|---|---|
-| Expert de serviços, 1 oferta, sem tráfego estruturado | FLUXO Essencial | Projeto LP se não tiver página |
-| Expert híbrido, ads rodando sem resultado consistente | FLUXO Core | Projeto Tracking se pixel não estiver configurado |
-| Expert educacional, 2 ofertas, quer visão integrada | FLUXO Scale | Projeto Oferta se argumento estiver fraco |
+| Negocio de serviços, 1 oferta, sem tráfego estruturado | FLUXO Essencial | Projeto LP se não tiver página |
+| Operacao hibrida, ads rodando sem resultado consistente | FLUXO Core | Projeto Tracking se pixel não estiver configurado |
+| Negocio educacional, 2 ofertas, quer visao integrada | FLUXO Scale | Projeto Oferta se argumento estiver fraco |
 | Qualquer perfil, lead chegando sem sequência | Serviço + Projeto Automação | — |
 
 ---
 
 *luminus · Produtos e Entregáveis · Versão 2.0 · Maio 2026*
 *Substituiu: 7_funnels_arquitetura_de_oferta.md (Versão 1.0)*
+
+
+
 

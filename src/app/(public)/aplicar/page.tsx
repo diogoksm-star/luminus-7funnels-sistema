@@ -55,9 +55,10 @@ const questions: Question[] = [
     type: "checkbox",
     options: [
       "Servico premium",
+      "Experiencia ou evento premium",
       "Mentoria individual",
       "Mentoria em grupo",
-      "Curso ou infoproduto",
+      "Curso ou produto educacional",
       "Comunidade ou assinatura",
       "Hibrido: servico + educacional",
       "Outro",
@@ -266,9 +267,10 @@ export default function AplicarPage() {
           <div className="mt-6 space-y-4 text-[var(--muted)] leading-relaxed">
             <p>A luminus nao trabalha com todo tipo de negocio.</p>
             <p>
-              Foi construida para experts, criadores e operacoes validadas que
-              ja tem oferta, demanda e alguma tracao, mas ainda perdem venda
-              entre atencao, lead, WhatsApp e fechamento.
+              Foi construida para negocios com autoridade pratica, produto
+              validado e alguma demanda: servicos premium, experiencias,
+              educacional ou operacoes hibridas que ainda perdem venda entre
+              atencao, lead, WhatsApp e fechamento.
             </p>
             <p>
               Preencha com atencao. Cada resposta entra no score interno antes

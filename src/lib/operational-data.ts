@@ -1,9 +1,9 @@
-export type Stage =
-  | "Prospecção"
-  | "Aplicação"
+﻿export type Stage =
+  | "ProspecÃ§Ã£o"
+  | "AplicaÃ§Ã£o"
   | "Call"
   | "Proposta"
-  | "Negociação"
+  | "NegociaÃ§Ã£o"
   | "Fechado";
 
 export type Product =
@@ -12,21 +12,21 @@ export type Product =
   | "FLUXO Scale"
   | "Projeto";
 
-export type Owner = "Diogo" | "Marketing" | "IA" | "Produção";
+export type Owner = "Diogo" | "Marketing" | "IA" | "ProduÃ§Ã£o";
 
 export type DeliveryStatus =
   | "A fazer"
-  | "Em produção"
+  | "Em produÃ§Ã£o"
   | "Aguardando cliente"
-  | "Revisão"
+  | "RevisÃ£o"
   | "Entregue";
 
 export const pipelineStages: Stage[] = [
-  "Prospecção",
-  "Aplicação",
+  "ProspecÃ§Ã£o",
+  "AplicaÃ§Ã£o",
   "Call",
   "Proposta",
-  "Negociação",
+  "NegociaÃ§Ã£o",
   "Fechado",
 ];
 
@@ -46,12 +46,12 @@ export const contacts = [
   {
     id: "CT-002",
     name: "Rafael Lima",
-    business: "Finanças para Experts",
+    business: "Financas para Autoridade Pratica",
     instagram: "@rafaellima",
     status: "Lead ativo",
-    source: "Indicação",
+    source: "IndicaÃ§Ã£o",
     estimatedRevenue: "R$80k-200k",
-    niche: "Educação financeira",
+    niche: "EducaÃ§Ã£o financeira",
     recommendedProduct: "FLUXO Core" as Product,
     lastInteraction: "Hoje",
   },
@@ -63,26 +63,26 @@ export const contacts = [
     status: "Lead ativo",
     source: "LinkedIn",
     estimatedRevenue: "Acima de R$200k",
-    niche: "Formação executiva",
+    niche: "FormaÃ§Ã£o executiva",
     recommendedProduct: "FLUXO Scale" as Product,
-    lastInteraction: "Amanhã",
+    lastInteraction: "AmanhÃ£",
   },
   {
     id: "CT-004",
-    name: "André Rocha",
-    business: "Saúde Premium",
+    name: "AndrÃ© Rocha",
+    business: "SaÃºde Premium",
     instagram: "@saudepremium",
     status: "Lead ativo",
-    source: "Inbound orgânico",
+    source: "Inbound orgÃ¢nico",
     estimatedRevenue: "R$80k-200k",
-    niche: "Mentoria de saúde",
+    niche: "Mentoria de saÃºde",
     recommendedProduct: "FLUXO Scale" as Product,
     lastInteraction: "Hoje",
   },
   {
     id: "CT-005",
     name: "Cliente exemplo",
-    business: "Operação piloto",
+    business: "OperaÃ§Ã£o piloto",
     instagram: "@clienteexemplo",
     status: "Cliente ativo",
     source: "Instagram frio",
@@ -98,25 +98,25 @@ export const deals = [
     id: "D-001",
     name: "Mentoria Alpha",
     contact: "Marina Costa",
-    stage: "Aplicação" as Stage,
+    stage: "AplicaÃ§Ã£o" as Stage,
     product: "FLUXO Essencial" as Product,
     value: 7500,
     probability: 50,
-    nextAction: "Analisar Aplicação luminus",
+    nextAction: "Analisar AplicaÃ§Ã£o luminus",
     nextActionDate: "Hoje",
     source: "Instagram quente",
   },
   {
     id: "D-002",
-    name: "Finanças para Experts",
+    name: "Financas para Autoridade Pratica",
     contact: "Rafael Lima",
     stage: "Call" as Stage,
     product: "FLUXO Core" as Product,
     value: 10500,
     probability: 75,
-    nextAction: "Enviar resumo do diagnóstico",
+    nextAction: "Enviar resumo do diagnÃ³stico",
     nextActionDate: "Hoje",
-    source: "Indicação",
+    source: "IndicaÃ§Ã£o",
   },
   {
     id: "D-003",
@@ -127,20 +127,20 @@ export const deals = [
     value: 14400,
     probability: 75,
     nextAction: "Follow-up sobre contrato",
-    nextActionDate: "Amanhã",
+    nextActionDate: "AmanhÃ£",
     source: "LinkedIn",
   },
   {
     id: "D-004",
-    name: "Saúde Premium",
-    contact: "André Rocha",
-    stage: "Negociação" as Stage,
+    name: "SaÃºde Premium",
+    contact: "AndrÃ© Rocha",
+    stage: "NegociaÃ§Ã£o" as Stage,
     product: "FLUXO Scale" as Product,
     value: 14400,
     probability: 90,
-    nextAction: "Validar condições de pagamento",
+    nextAction: "Validar condiÃ§Ãµes de pagamento",
     nextActionDate: "Hoje",
-    source: "Inbound orgânico",
+    source: "Inbound orgÃ¢nico",
   },
 ];
 
@@ -172,7 +172,7 @@ export const projects = [
     id: "P-001",
     name: "FLUXO Core - Cliente exemplo",
     product: "FLUXO Core" as Product,
-    status: "Em produção",
+    status: "Em produÃ§Ã£o",
     owner: "Diogo" as Owner,
     progress: 25,
     dueDate: "17 Jun",
@@ -183,7 +183,7 @@ export const projects = [
     name: "Projeto de Landing Page - Instituto Vertical",
     product: "Projeto" as Product,
     status: "Kick-off",
-    owner: "Produção" as Owner,
+    owner: "ProduÃ§Ã£o" as Owner,
     progress: 10,
     dueDate: "28 Jun",
     nextCall: "22 Mai",
@@ -192,7 +192,7 @@ export const projects = [
     id: "P-003",
     name: "FLUXO Scale - Instituto Vertical",
     product: "FLUXO Scale" as Product,
-    status: "Não iniciado",
+    status: "NÃ£o iniciado",
     owner: "Marketing" as Owner,
     progress: 0,
     dueDate: "02 Jul",
@@ -216,7 +216,7 @@ export const deliveries = [
     title: "Setup Meta Ads - Cliente exemplo",
     project: "FLUXO Core - Cliente exemplo",
     type: "Campanha Meta",
-    status: "Em produção" as DeliveryStatus,
+    status: "Em produÃ§Ã£o" as DeliveryStatus,
     owner: "Marketing" as Owner,
     dueDate: "22 Mai",
     risk: "No prazo",
@@ -236,8 +236,8 @@ export const deliveries = [
     title: "LP principal - Instituto Vertical",
     project: "Projeto de Landing Page - Instituto Vertical",
     type: "LP",
-    status: "Em produção" as DeliveryStatus,
-    owner: "Produção" as Owner,
+    status: "Em produÃ§Ã£o" as DeliveryStatus,
+    owner: "ProduÃ§Ã£o" as Owner,
     dueDate: "28 Mai",
     risk: "No prazo",
   },
@@ -246,7 +246,7 @@ export const deliveries = [
 export const posts = [
   {
     id: "POST-01",
-    title: "O problema da maioria dos experts não é audiência.",
+    title: "O problema da maioria dos negocios com demanda nao e audiencia.",
     format: "Imagem",
     pillar: "Autoridade",
     status: "Roteiro pronto",
@@ -254,17 +254,17 @@ export const posts = [
   },
   {
     id: "POST-02",
-    title: "Por que mais tráfego não resolve um funil quebrado.",
+    title: "Por que mais trÃ¡fego nÃ£o resolve um funil quebrado.",
     format: "Carrossel",
-    pillar: "Educação",
+    pillar: "EducaÃ§Ã£o",
     status: "Roteiro pronto",
     publishDate: "22 Mai",
   },
   {
     id: "POST-03",
-    title: "As 5 camadas de uma operação digital que escala.",
+    title: "As 5 camadas de uma operaÃ§Ã£o digital que escala.",
     format: "Carrossel",
-    pillar: "Educação",
+    pillar: "EducaÃ§Ã£o",
     status: "Ideia",
     publishDate: "25 Mai",
   },
@@ -273,7 +273,7 @@ export const posts = [
 export const revenue = [
   {
     id: "R-001",
-    description: "FLUXO Core - Cliente exemplo - Mês 1",
+    description: "FLUXO Core - Cliente exemplo - MÃªs 1",
     type: "Mensalidade FLUXO",
     value: 3500,
     dueDate: "17 Mai",
@@ -281,7 +281,7 @@ export const revenue = [
   },
   {
     id: "R-002",
-    description: "FLUXO Scale - Instituto Vertical - Mês 1",
+    description: "FLUXO Scale - Instituto Vertical - MÃªs 1",
     type: "Mensalidade FLUXO",
     value: 4800,
     dueDate: "02 Jun",
@@ -308,7 +308,7 @@ export const documents = [
   },
   {
     id: "DOC-002",
-    title: "Produtos e Entregáveis",
+    title: "Produtos e EntregÃ¡veis",
     area: "Comercial",
     source: "comercial/7_funnels_produtos_entregaveis.md",
     status: "Importado",
@@ -332,15 +332,15 @@ export const documents = [
   },
   {
     id: "DOC-005",
-    title: "SOP Projeto de Implementação",
+    title: "SOP Projeto de ImplementaÃ§Ã£o",
     area: "Operacional",
     source: "manual operacional",
     status: "A estruturar",
-    owner: "Produção" as Owner,
+    owner: "ProduÃ§Ã£o" as Owner,
   },
   {
     id: "DOC-006",
-    title: "SOP Operação recorrente FLUXO",
+    title: "SOP OperaÃ§Ã£o recorrente FLUXO",
     area: "Operacional",
     source: "manual operacional",
     status: "A estruturar",
@@ -369,3 +369,5 @@ export const totals = {
   leads: contacts.filter((contact) => contact.status === "Lead ativo").length,
   documents: documents.length,
 };
+
+

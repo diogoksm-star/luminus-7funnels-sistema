@@ -49,10 +49,42 @@ Contrato inicial 90 dias · renovação mensal automática · cancelamento 15 di
 
 - **Sistema FLUXO™** — a metodologia. Nunca "método", "processo", "framework".
 - **Arquitetura de Receita** — a categoria. Nunca "agência", "consultoria".
+- **Autoridade prática** — pessoa ou marca que vende a partir de um ofício, reputação, experiência real ou conhecimento aplicado. Preferir este termo a "expert".
+- **Negócio real com demanda** — operação que já vende serviço premium, experiência, produto educacional, evento, mentoria ou consultoria. Usar quando o ICP não se identifica como "expert".
 - **Aplicação luminus** — entrada seletiva. Nunca "formulário de contato".
 - **Diagnóstico** — a call gratuita. Nunca "reunião", "call de vendas".
 - **FLUXO Essencial / Core / Scale** — sempre com "FLUXO".
 - **Projetos de Implementação** — escopo único, separado do recorrente.
+
+---
+
+## ICP atual — junho 2026
+
+O ICP central não deve ser descrito como "expert de internet" por padrão.
+
+Usar esta leitura:
+
+> Donos de negócios com autoridade prática, produto validado, audiência ou reputação forte, que vendem conhecimento, experiência, serviço premium ou educacional, mas ainda dependem demais de improviso para gerar demanda, qualificar leads e converter.
+
+Exemplos de referência:
+
+- Chef, mestre parrillero ou profissional reconhecido que transforma conhecimento em curso, evento, comunidade ou mentoria.
+- Negócio de experiência premium, como eventos gastronômicos, casamentos, imersões, escolas e serviços locais de alto valor.
+- Clínica, escola, consultoria, mentoria ou operação híbrida com demanda, mas sem sistema claro entre anúncio, página, lead, atendimento e fechamento.
+
+Evitar como linguagem central:
+
+- "para experts"
+- "para creators"
+- "para infoprodutores"
+- "negócio digital genérico"
+
+Usar como linguagem central:
+
+- "negócios de autoridade prática"
+- "negócios reais com produto educacional ou experiência vendável"
+- "operações com oferta validada, demanda e caminho de venda ainda frágil"
+- "serviços premium, experiências, educacional e operações híbridas"
 
 ---
 

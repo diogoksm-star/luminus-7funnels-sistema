@@ -160,7 +160,7 @@ Para cada pessoa da lista, mensagem direta no WhatsApp — não no Instagram, n�
 
 **Tom:** conversa, não pitch.
 
-> "[NOME], to estruturando a luminus agora — empresa de sistemas de monetização para experts e criadores. Estou buscando os primeiros clientes, e você foi uma das primeiras pessoas que me veio à cabeça.
+> "[NOME], to estruturando a luminus agora — empresa de sistemas de monetização para negócio de autoridade práticas e criadores. Estou buscando os primeiros clientes, e você foi uma das primeiras pessoas que me veio à cabeça.
 >
 > Você tem [PRODUTO / AUDIÊNCIA / OPERAÇÃO]. Do que sei da sua operação, tem coisa que dá pra estruturar melhor.
 >
@@ -262,4 +262,5 @@ Com 3 diagnósticos realizados, você tem:
 ---
 
 *luminus · Documento interno · Maio 2026*
+
 

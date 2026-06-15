@@ -1,14 +1,15 @@
 export const brandBeliefs = [
-  "Autoridade sem sistema vira conteudo.",
+  "Autoridade pratica sem sistema vira conteudo.",
   "Marketing sem sistema e so barulho.",
   "Crescimento sem infraestrutura gera caos.",
   "Monetizacao e engenharia.",
-  "A maioria dos experts nao precisa de mais audiencia. Precisa de um sistema melhor.",
+  "Negocios com demanda nao precisam so de mais audiencia. Precisam de caminho de venda.",
 ];
 
 export const fitSignals = [
   "Receita acima de R$30 mil/mes ou demanda consistente.",
   "Oferta validada com vendas recentes.",
+  "Autoridade pratica, reputacao ou audiencia em torno de um conhecimento vendavel.",
   "Canal ativo: organico, pago, indicacao ou base propria.",
   "Disposicao para organizar processo comercial.",
   "Orcamento para fee + midia por 90 dias.",
@@ -26,6 +27,7 @@ export const painPoints = [
   "Campanhas ate rodam, mas o resultado oscila e ninguem sabe o porque.",
   "Criativos sao produzidos sem hipotese clara de argumento, publico ou oferta.",
   "A landing page nao sustenta a promessa do anuncio nem filtra a intencao.",
+  "Lead entra, mas ninguem sabe se ele tem fit, urgencia ou capacidade de compra.",
   "Pixel, eventos e tags existem pela metade, ou ninguem confia nos dados.",
   "Relatorio mostra metrica, mas nao diz qual decisao tomar no proximo ciclo.",
   "Mais verba entra em cima de uma estrutura que ainda nao provou consistencia.",
@@ -62,7 +64,7 @@ export const fluxoPlans = [
     icp: "R$30-50k/mes",
     highlight: false,
     summary:
-      "Para expert com uma oferta principal e um canal dominante que precisa estruturar o caminho basico entre campanha, pagina e conversa.",
+      "Para negocio com uma oferta principal e um canal dominante que precisa estruturar o caminho basico entre campanha, pagina, lead e conversa.",
     bestFor: [
       "Trafego ainda nao testado de forma estruturada",
       "Uma oferta clara, sem campanha consistente",
@@ -83,7 +85,7 @@ export const fluxoPlans = [
     icp: "R$40-100k/mes",
     highlight: true,
     summary:
-      "O plano default da casa. Para operacoes com oferta validada que precisam conectar canal, pagina, argumento e decisao.",
+      "O plano default da casa. Para operacoes com oferta validada que precisam conectar canal, criativo, pagina, qualificacao e decisao.",
     bestFor: [
       "Ja tem trafego, mas sem resultado consistente",
       "Sabe que perde venda na pagina ou na conversa",
@@ -212,7 +214,7 @@ export const caseStudies = [
       ["30 dias", "sem aumentar verba"],
     ],
     description:
-      "Taxa de conversao de leads saiu de 1% para 7% em 30 dias, com ajuste de estrategia e caminho de venda.",
+      "Negocio real de eventos premium. Ajustamos caminho de campanha, lead e qualificacao para transformar demanda em oportunidade comercial.",
   },
   {
     name: "Colegio Sophos",
@@ -280,13 +282,13 @@ export const caseStudies = [
       ["253k", "seguidores"],
     ],
     description:
-      "Lancamento da Escola Guto Ziani, conectando autoridade em gastronomia, produto educacional e operacao de aquisicao.",
+      "Autoridade pratica em gastronomia transformada em produto educacional, com operacao de aquisicao, campanha e leitura de conversao.",
   },
 ];
 
 export const operationGroups = [
   {
-    title: "Educacao e mentorias digitais",
+    title: "Autoridade pratica e educacional",
     items: [
       ["Rafael Yorik", "Meta Ads, captacao de leads qualificados, funil completo e suporte estrategico ao fundador."],
       ["Raniere Oliveira", "Funis de captacao, automacao de comunicacao e roteiro estrategico."],
@@ -310,7 +312,7 @@ export const operationGroups = [
       ["Vital Health", "Operacao internacional de nutraceuticos com site, pixel e checkout construidos do zero."],
       ["Athena", "Aquisicao para SaaS e funil de conversao."],
       ["Esquematiza Ai", "DR com branding, landing page e configuracoes completas de campanha."],
-      ["Guto Ziani", "Lancamento de produto educacional em alta gastronomia."],
+      ["Guto Ziani", "Produto educacional a partir de autoridade pratica em alta gastronomia."],
     ],
   },
 ];

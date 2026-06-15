@@ -34,7 +34,7 @@ export default function PublicLayout({ children }: { children: ReactNode }) {
               <div>
                 <div className="font-display text-xl font-bold">luminus</div>
                 <p className="mt-2 text-sm text-[var(--muted)]">
-                  Arquitetura de receita para experts validados.
+                  Arquitetura de receita para negocios de autoridade pratica.
                 </p>
               </div>
               <div className="flex gap-5 text-sm text-[var(--muted)]">

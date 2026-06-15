@@ -15,11 +15,11 @@ const colors = [
 ];
 
 const voiceRows = [
-  ["Transformamos seu negocio com estrategias inovadoras.", "Autoridade sem sistema vira conteudo."],
+  ["Transformamos seu negocio com estrategias inovadoras.", "Autoridade pratica sem sistema vira conteudo."],
   ["Nossos especialistas vao te ajudar a crescer.", "A diferenca e sistema."],
-  ["Resultados comprovados para o seu sucesso.", "Tem expert fazendo 1 milhao com menos audiencia que voce."],
+  ["Resultados comprovados para o seu sucesso.", "Tem negocio real perdendo venda porque o caminho entre atencao e lead esta quebrado."],
   ["Entre em contato para saber mais.", "Aplique para diagnostico."],
-  ["Somos uma agencia full service.", "Arquitetura de receita para experts que ja tem demanda."],
+  ["Somos uma agencia full service.", "Arquitetura de receita para negocios que ja tem demanda."],
 ];
 
 const vocabularyRows = [
@@ -60,12 +60,13 @@ export default function MarcaPage() {
         <Card>
           <Eyebrow>Tese central</Eyebrow>
           <p className="mt-5 max-w-3xl border-l-2 border-[var(--gold)] pl-5 font-display text-4xl font-semibold leading-[1.05] max-md:text-3xl">
-            Tem expert fazendo 1 milhao com menos audiencia que voce. A diferenca e sistema.
+            Negocio real com autoridade pratica nao precisa so aparecer mais. Precisa transformar atencao em caminho de venda.
           </p>
           <p className="mt-5 max-w-2xl text-sm leading-relaxed text-[var(--muted)]">
             A luminus nao se posiciona como agencia de trafego. A categoria e
             Arquitetura de Receita: infraestrutura operacional para transformar
-            autoridade existente em demanda, venda e previsibilidade.
+            autoridade pratica existente em demanda, qualificacao, venda e
+            previsibilidade.
           </p>
         </Card>
         <Card>

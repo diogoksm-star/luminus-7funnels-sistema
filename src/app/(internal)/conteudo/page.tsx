@@ -11,24 +11,24 @@ const contentSources = [
 
 const pillars = [
   {
-    name: "Inside Look",
-    rhythm: "Segunda / carrossel",
-    job: "Abrir bastidor de uma operacao real: numero travado, diagnostico, mudanca feita e sinal aprendido.",
+    name: "Bastidor de Operacao",
+    rhythm: "Diario / carrossel ou reel",
+    job: "Mostrar o que fizemos em campanha, funil, qualificacao, relatorio ou CRM: antes, ajuste, depois e decisao.",
   },
   {
-    name: "Pattern Signal",
-    rhythm: "Segunda alternada / carrossel",
-    job: "Nomear padroes que se repetem em operacoes com crescimento travado.",
+    name: "Decisao de Campanha",
+    rhythm: "Diario / post unico ou carrossel",
+    job: "Explicar cortes de posicionamento, troca de foco, estrutura de campanha e qualidade do lead.",
   },
   {
-    name: "Market Signal",
-    rhythm: "Quarta / post unico",
-    job: "Tese curta de mercado. Pouca explicacao, muita precisao.",
+    name: "Funil Construido",
+    rhythm: "Diario / carrossel",
+    job: "Mapear o caminho entre anuncio, pagina, formulario, qualificacao, WhatsApp, CRM e proximo passo.",
   },
   {
-    name: "The Shift",
-    rhythm: "Sexta / carrossel",
-    job: "Virada de perspectiva: o que parece o problema versus o que realmente quebra a receita.",
+    name: "Negocio Real",
+    rhythm: "Diario / estatico ou reel",
+    job: "Falar com quem vende experiencia, servico premium ou educacional a partir de autoridade pratica.",
   },
 ];
 
@@ -72,10 +72,11 @@ const youtubeSeries = [
 ];
 
 const rules = [
+  "Prova antes de tese: sempre que possivel mostrar campanha, lead, relatorio, funil ou decisao real.",
   "Reconhecimento antes de educacao: o ICP precisa se ver no diagnostico.",
   "Nao vender conteudo. Vender aplicacao, diagnostico e sistema.",
   "Evitar promessa inflada, hacks e linguagem de agencia.",
-  "Cada post precisa apontar para uma tensao real: canal, criativo, pagina, tracking, oferta ou handoff.",
+  "Cada post precisa apontar para uma tensao real: canal, criativo, pagina, qualificacao, atendimento, tracking, oferta ou handoff.",
   "CTA padrao: Aplicacao luminus, nao contato generico.",
 ];
 
@@ -85,7 +86,7 @@ export default function ConteudoPage() {
       <PageHeader
         label="Modulo / Conteudo"
         title="Central de producao"
-        description="Conteudo como aquisicao. A funcao aqui nao e educar o mercado inteiro; e fazer o expert certo reconhecer o problema e aplicar para diagnostico."
+        description="Conteudo como aquisicao. A funcao aqui nao e educar o mercado inteiro; e fazer donos de negocios com autoridade pratica reconhecerem o problema e aplicarem para diagnostico."
       />
 
       <section className="mb-10 grid grid-cols-4 gap-4 max-xl:grid-cols-2 max-sm:grid-cols-1">
@@ -133,7 +134,7 @@ export default function ConteudoPage() {
 
       <section className="mb-12">
         <Eyebrow>Pilares editoriais</Eyebrow>
-        <h2 className="mb-6 mt-4 text-2xl">Quatro formas de criar reconhecimento.</h2>
+        <h2 className="mb-6 mt-4 text-2xl">Quatro formas de mostrar operacao real.</h2>
         <div className="grid grid-cols-4 gap-5 max-xl:grid-cols-2 max-md:grid-cols-1">
           {pillars.map((pillar) => (
             <Card key={pillar.name} interactive>

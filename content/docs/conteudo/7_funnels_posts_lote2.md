@@ -3,7 +3,7 @@
 ### Versão 2.0 — ICP Revisado · Maio 2026
 
 *5 posts completos com copy de slides, legenda e direção visual.*
-*ICP: expert com oferta validada e receita de R$30k–80k/mês · foco em aquisição e conversão.*
+*ICP: negocio com oferta validada e receita de R$30k–80k/mês · foco em aquisição e conversão.*
 
 ---
 
@@ -629,4 +629,5 @@ Salva esse post.
 ---
 
 *luminus · Lote 2 · Versão 2.0 · Maio 2026*
+
 

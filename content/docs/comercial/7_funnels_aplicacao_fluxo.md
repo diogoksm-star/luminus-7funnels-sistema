@@ -22,7 +22,7 @@
 
 A luminus não trabalha com todo tipo de negócio.
 
-A empresa foi construída para operar com experts, criadores e negócios digitais que já têm atenção, já têm produto — mas ainda não têm sistema.
+A empresa foi construída para operar com negócios de autoridade prática: marcas, fundadores e operações que já têm produto validado, atenção ou demanda — mas ainda não têm sistema.
 
 Se você está faturando, tem audiência, tem oferta validada — e sente que está deixando dinheiro na mesa por falta de estrutura — essa aplicação é para você.
 
@@ -110,7 +110,7 @@ Qual é o ticket médio da sua oferta principal?
 Qual é o formato de entrega do seu produto ou serviço?
 `[Múltipla escolha — pode marcar mais de um — obrigatório]`
 
-- Curso ou infoproduto
+- Curso ou produto educacional
 - Mentoria individual
 - Mentoria em grupo
 - Consultoria
@@ -330,4 +330,7 @@ Aprovar com prioridade e contato em menos de 24h quando:
 ---
 
 *luminus · Documento interno · Versão 1.0 · Maio 2026*
+
+
+
 

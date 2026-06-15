@@ -18,7 +18,7 @@ A luminus não deve se posicionar como agência para qualquer negócio que quer 
 
 A melhor direção é:
 
-> Operação de aquisição e conversão para experts validados que já vendem serviços, educacional ou ambos, mas ainda perdem vendas por falta de estrutura entre atenção, lead, WhatsApp e fechamento.
+> Operação de aquisição e conversão para negocios de autoridade pratica que já vendem serviços, educacional ou ambos, mas ainda perdem vendas por falta de estrutura entre atenção, lead, WhatsApp e fechamento.
 
 O comprador certo não está no zero.
 
@@ -31,7 +31,7 @@ Ele já tem:
 - dor clara de conversão, processo comercial ou previsibilidade
 
 A copy deve falar menos com "empresas em geral" e mais com:
-- experts híbridos
+- negocios de autoridade pratica híbridos
 - prestadores de serviço premium
 - educadores validados
 - clínicas, consultorias, mentorias, escolas, profissionais de alta autoridade
@@ -42,11 +42,11 @@ A copy deve falar menos com "empresas em geral" e mais com:
 
 ## Categoria
 
-Operação de aquisição e conversão para experts validados.
+Operação de aquisição e conversão para negocios de autoridade pratica.
 
 ## Tese
 
-Experts que já têm atenção, produto e demanda não precisam apenas de mais mídia.
+Negocios que já têm atenção, produto e demanda não precisam apenas de mais mídia.
 Precisam organizar o caminho entre atenção, lead, conversa e venda.
 
 ## Frase-base
@@ -59,7 +59,7 @@ Precisam organizar o caminho entre atenção, lead, conversa e venda.
 
 ## Versão mais direta para página de serviços
 
-> Para experts que já vendem, mas ainda perdem oportunidades entre o clique, o WhatsApp e o fechamento.
+> Para negocios com autoridade pratica que já vendem, mas ainda perdem oportunidades entre o clique, o WhatsApp e o fechamento.
 
 ---
 
@@ -67,7 +67,7 @@ Precisam organizar o caminho entre atenção, lead, conversa e venda.
 
 ## Perfil principal
 
-Experts validados que vendem:
+Negocios de autoridade pratica que vendem:
 - serviço premium
 - consultoria
 - mentoria
@@ -79,9 +79,9 @@ Experts validados que vendem:
 
 ## Subperfis prioritários
 
-### 1. Expert híbrido
+### 1. Operacao hibrida
 
-Combina serviço high-ticket com produto educacional, mentoria, comunidade ou infoproduto.
+Combina serviço high-ticket com produto educacional, mentoria, comunidade ou produto educacional.
 
 Por que é prioridade:
 - tem maior LTV potencial
@@ -93,7 +93,7 @@ Mensagem central:
 
 > Você não precisa escolher entre serviço e educacional. Precisa estruturar os dois para que um alimente o outro.
 
-### 2. Expert de serviços premium
+### 2. Negocio de servico premium
 
 Consultores, clínicas, especialistas, advogados, profissionais financeiros, saúde/estética, B2B premium.
 
@@ -107,7 +107,7 @@ Mensagem central:
 
 > O lead chega, mas a conversa não vira venda com previsibilidade.
 
-### 3. Expert educacional validado
+### 3. Negocio educacional validado
 
 Curso, mentoria, comunidade, produto digital, perpétuo ou lançamento já provado.
 
@@ -265,7 +265,7 @@ Evitar como CTA principal:
 
 Usar abaixo do CTA:
 
-> Mais indicado para experts e operações acima de R$30 mil/mês.
+> Mais indicado para negocios com autoridade pratica e operações acima de R$30 mil/mês.
 
 ou
 
@@ -281,7 +281,7 @@ Para o ICP, a embalagem mais forte é por nível de maturidade:
 
 ## Starter
 
-Para expert de serviço premium com uma oferta principal e um canal dominante.
+Para negocio de serviço premium com uma oferta principal e um canal dominante.
 
 Percepção:
 
@@ -299,7 +299,7 @@ Inclui:
 
 Default recomendado da casa.
 
-Para experts híbridos e serviços mais maduros.
+Para negocios com autoridade pratica híbridos e serviços mais maduros.
 
 Percepção:
 
@@ -346,7 +346,7 @@ Objetivo: fazer o ICP se reconhecer imediatamente.
 
 Mensagem:
 
-> Diagnóstico de aquisição e conversão para experts que já vendem.
+> Diagnóstico de aquisição e conversão para negocios com autoridade pratica que já vendem.
 
 Submensagem:
 
@@ -450,7 +450,7 @@ Reforçar seletividade:
 
 ## Usar mais
 
-- expert validado
+- negocio com autoridade pratica validado
 - oferta validada
 - serviço premium
 - educacional
@@ -497,7 +497,7 @@ Reforçar seletividade:
 
 ## Principal
 
-> Para experts que já vendem, mas ainda perdem oportunidades entre o lead e o fechamento.
+> Para negocios com autoridade pratica que já vendem, mas ainda perdem oportunidades entre o lead e o fechamento.
 
 ## Dor
 
@@ -525,7 +525,7 @@ Reforçar seletividade:
 
 ## Alterar agora
 
-- Hero deve citar experts validados.
+- Hero deve citar negocios de autoridade pratica.
 - CTA deve virar aplicação/diagnóstico.
 - Prova deve vir antes da oferta.
 - Estatística `40+ empresas` pode virar `40+ operações analisadas/atendidas`.
@@ -585,9 +585,11 @@ A nova direção da página de serviços deve sair de:
 
 E ir para:
 
-> "Diagnóstico e operação de aquisição + conversão para experts validados que já têm oferta, demanda e potencial, mas ainda perdem venda entre atenção, lead, WhatsApp e fechamento."
+> "Diagnóstico e operação de aquisição + conversão para negocios de autoridade pratica que já têm oferta, demanda e potencial, mas ainda perdem venda entre atenção, lead, WhatsApp e fechamento."
 
 Essa é a ponte entre a marca maior da luminus e o ICP real de entrada.
+
+
 
 
 

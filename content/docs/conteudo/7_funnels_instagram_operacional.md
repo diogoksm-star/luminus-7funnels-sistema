@@ -97,10 +97,10 @@ Slide 9 — CTA
 **Tom:** não é case de sucesso com antes/depois motivacional. É análise clínica que o público-alvo reconhece como real.
 
 **Exemplos de situações:**
-- Expert de R$2.1M/ano com crescimento travado há 6 meses — o problema estava no LTV
-- Creator com 400k seguidores faturando menos que creator com 40k — o que separava as duas operações
+- Negocio de R$2.1M/ano com crescimento travado há 6 meses — o problema estava no LTV
+- Dono de audiencia com 400k seguidores faturando menos que dono de audiencia com 40k — o que separava as duas operações
 - Operação de coaching que aumentou 3x o LTV sem mudar o produto principal
-- Negócio digital que reduziu CAC em 40% sem aumentar verba — o que estava errado no criativo
+- Negocio com autoridade pratica que reduziu CAC em 40% sem aumentar verba — o que estava errado no criativo
 - Mentora que saiu de 2 lançamentos/ano para receita mensal previsível sem lançamento
 
 ---
@@ -119,7 +119,7 @@ Padrões que aparecem repetidamente em operações do público-alvo. Não mostra
 Slide 1 — O PADRÃO
   Uma afirmação direta sobre o que aparece repetidamente.
   Ex: "Toda operação que chega aqui com crescimento travado tem pelo menos uma dessas três situações."
-  Ex: "Existe um padrão específico em experts que faturam acima de R$100k/mês mas não conseguem tirar férias."
+  Ex: "Existe um padrão específico em negocios que faturam acima de R$100k/mês mas não conseguem tirar férias."
 
 Slide 2-5 — OS ELEMENTOS DO PADRÃO
   Cada elemento com:
@@ -137,10 +137,10 @@ Slide 7 — CTA
 
 **Exemplos de padrões:**
 - O padrão de crescimento que aparece em toda operação travada em R$80k-120k/mês
-- O que toda operação de creator com monetização abaixo do potencial tem em comum
+- O que toda operação de dono de audiencia com monetização abaixo do potencial tem em comum
 - Três comportamentos que aparecem em operações que dependem do fundador para funcionar
 - O que acontece com a operação quando o criativo começa a saturar (e como identificar antes)
-- O padrão de negócios digitais que cresceram rápido e agora operam no caos
+- O padrão de negocios com autoridade pratica que cresceram rápido e agora operam no caos
 
 ---
 
@@ -174,10 +174,10 @@ CTA — Uma linha.
 
 **Diferença do que não fazer:**
 - NÃO: "Lançamento não é estratégia." (Todos já ouviram isso.)
-- SIM: "Em 2025, o custo por lead em infoprodutos subiu em média 2.8x. A maioria das operações respondeu aumentando orçamento. Os que cresceram fizeram o oposto: aumentaram conversão."
+- SIM: "Em 2025, o custo por lead em produtos educacionais subiu em média 2.8x. A maioria das operações respondeu aumentando orçamento. Os que cresceram fizeram o oposto: aumentaram conversão."
 
 **Exemplos de sinais:**
-- O que está acontecendo com o Meta Ads agora para operações de expert
+- O que está acontecendo com o Meta Ads agora para operacoes de autoridade pratica
 - Por que o orgânico sozinho está ficando mais caro que tráfego pago (em termos de tempo e energia)
 - O movimento que criadores grandes estão fazendo em backend que a maioria ainda não percebeu
 - O que os dados de retenção de assinatura estão mostrando sobre mudança de comportamento do consumidor digital
@@ -241,7 +241,7 @@ O formato mais direto do Instagram da luminus. Sem roteiro elaborado. Sem produ�
 ```
 0:00-0:05 — CONTEXTO IMEDIATO
   Direto. O que vai ser mostrado.
-  Ex: "Vou mostrar o que encontramos em uma operação de expert essa semana."
+  Ex: "Vou mostrar o que encontramos em uma operacao de autoridade pratica essa semana."
   Ex: "Esse número aqui mudou como pensamos sobre escala."
 
 0:05-1:00 — O QUE ESTÁ SENDO MOSTRADO
@@ -303,12 +303,12 @@ CTA — uma linha direta.
 
 ## Inside Look (10)
 
-1. Expert de R$180k/mês com crescimento travado há 6 meses — o problema estava no LTV que ninguém tinha olhado
-2. Creator com 400k seguidores faturando menos que creator com 40k — o que separava as duas operações
+1. Negocio de R$180k/mês com crescimento travado há 6 meses — o problema estava no LTV que ninguém tinha olhado
+2. Dono de audiencia com 400k seguidores faturando menos que dono de audiencia com 40k — o que separava as duas operações
 3. Operação de mentoria que triplicou LTV sem mudar o produto — o que foi adicionado
-4. Negócio digital que reduziu CAC em 40% sem aumentar verba — o problema estava no criativo, não no orçamento
+4. Negocio com autoridade pratica que reduziu CAC em 40% sem aumentar verba — o problema estava no criativo, não no orçamento
 5. O que encontramos no backend de uma operação de R$1M/ano que a maioria das operações de R$100k não tem
-6. Expert que saiu de 2 lançamentos/ano para receita mensal previsível — o que mudou operacionalmente
+6. Negocio que saiu de 2 lançamentos/ano para receita mensal previsível — o que mudou operacionalmente
 7. O funil que estava gerando leads mas não gerava venda — o gargalo estava no follow-up, não na oferta
 8. Como uma operação de coaching estruturou ascensão e aumentou ticket médio sem novos clientes
 9. O que os dados de uma campanha de tráfego revelam sobre por que ela parou de funcionar
@@ -317,16 +317,16 @@ CTA — uma linha direta.
 ## Pattern Signal (7)
 
 11. O padrão de toda operação que chega aqui com crescimento travado em R$80k-120k/mês
-12. O que toda operação de creator com monetização abaixo do potencial tem em comum
+12. O que toda operação de dono de audiencia com monetização abaixo do potencial tem em comum
 13. Três comportamentos que aparecem em operações que dependem do fundador para funcionar
 14. O que acontece com a estrutura quando o criativo satura — e como identificar antes
-15. O padrão de negócios digitais que cresceram rápido e agora operam no caos
+15. O padrão de negocios com autoridade pratica que cresceram rápido e agora operam no caos
 16. Como operações que parecem saudáveis por fora revelam fragilidade quando o fundador para
 17. O que as operações que retém mais de 70% dos clientes têm em comum
 
 ## Market Signal (7)
 
-18. O que está acontecendo com Meta Ads agora para operações de expert — o que mudou nos últimos 60 dias
+18. O que está acontecendo com Meta Ads agora para operacoes de autoridade pratica — o que mudou nos últimos 60 dias
 19. Por que o orgânico sozinho está ficando mais caro que tráfego (em custo de energia e tempo)
 20. A mudança no comportamento de compra que está derrubando funis que funcionavam até 2024
 21. O que criadores grandes estão fazendo em backend que a maioria ainda não percebeu
@@ -347,7 +347,7 @@ CTA — uma linha direta.
 
 # REGRAS DE OURO DO INSTAGRAM luminus
 
-1. **Nunca ensinar o que o público-alvo já sabe.** Experts que faturam R$50k+/mês já viram todo conteúdo educacional básico. O que converte é reconhecimento — não informação nova.
+1. **Nunca ensinar o que o público-alvo já sabe.** Negocios que faturam R$50k+/mês já viram todo conteúdo educacional básico. O que converte é reconhecimento — não informação nova.
 2. **Nunca parecer urgente para vender.** A seleção é a venda.
 3. **Sempre ter ponto de vista.** Conteúdo neutro não constrói autoridade.
 4. **Mostrar em vez de descrever.** Dado específico > conceito geral. "LTV médio de R$1.200" > "o LTV estava baixo".
@@ -361,4 +361,6 @@ CTA — uma linha direta.
 ---
 
 *luminus · Documento interno · Versão 2.0 · Maio 2026*
+
+
 

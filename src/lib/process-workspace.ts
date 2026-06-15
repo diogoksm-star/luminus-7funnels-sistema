@@ -1,4 +1,4 @@
-export type ProcessArea = "Comercial" | "Onboarding" | "Operacao" | "Conteudo" | "Financeiro";
+﻿export type ProcessArea = "Comercial" | "Onboarding" | "Operacao" | "Conteudo" | "Financeiro";
 
 export type ProcessStatus = "Ativo" | "Em revisao" | "Rascunho";
 
@@ -243,7 +243,7 @@ export const processExecutions = [
     id: "run-002",
     processId: "sop-diagnostico",
     title: "Diagnostico - Rafael Lima",
-    linkedTo: "Financas para Experts",
+    linkedTo: "Financas para Autoridade Pratica",
     type: "Lead",
     owner: "Diogo",
     status: "Agendado",
@@ -343,3 +343,4 @@ export const processTotals = {
   checklistItems: processRecords.reduce((sum, process) => sum + process.checklist.length, 0),
   executions: processExecutions.length,
 };
+

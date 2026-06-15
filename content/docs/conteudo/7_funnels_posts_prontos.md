@@ -401,7 +401,7 @@ de faturar.
 
 Lançamento como único modelo de receita é o risco que a maioria subestima.
 
-Existe um padrão que aparece com frequência em operações de expert: lançamento → pico de receita → queda → 3 meses construindo o próximo → lançamento.
+Existe um padrão que aparece com frequência em operacoes de autoridade pratica: lançamento → pico de receita → queda → 3 meses construindo o próximo → lançamento.
 
 Funciona. Até o ciclo dar errado.
 
@@ -610,4 +610,6 @@ Arrasta o carrossel.
 ---
 
 *luminus · Lote 1 de posts · Versão 2.0 · Maio 2026*
+
+
 

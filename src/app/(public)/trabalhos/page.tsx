@@ -48,8 +48,8 @@ export default function TrabalhosPage() {
           </h1>
           <p className="mt-6 max-w-2xl text-lg leading-relaxed text-[var(--muted)]">
             Esta pagina nao e a oferta da luminus. E o registro dos trabalhos,
-            nichos e provas que sustentam a tese: autoridade e demanda precisam
-            de sistema para virar receita previsivel.
+              nichos e provas que sustentam a tese: autoridade pratica e demanda
+              precisam de sistema para virar receita previsivel.
           </p>
           <div className="mt-10 flex flex-wrap gap-3">
             <Cta href="#provas">Ver provas</Cta>
@@ -97,10 +97,10 @@ export default function TrabalhosPage() {
               onde tudo quebra.
             </p>
             <p>
-              Depois migrei para experts digitais, mentorias, infoprodutos,
+              Depois migrei para mentorias, produtos educacionais, experiencias,
               direct response, nutra e SaaS. Em cada projeto, o padrao se
               repetia: o problema raramente era produto ou audiencia. Era falta
-              de sistema.
+              de sistema entre atencao, qualificacao e venda.
             </p>
             <p className="border-l-2 border-[var(--gold)] pl-4 font-display text-2xl font-semibold leading-snug text-[var(--text)]">
               O problema nunca era o produto. Era a ausencia de sistema.
@@ -214,7 +214,7 @@ export default function TrabalhosPage() {
           <Eyebrow>luminus</Eyebrow>
           <h2 className="mx-auto mt-4 max-w-2xl text-balance">
             Esses trabalhos viraram uma empresa: arquitetura de receita para
-            experts validados.
+            negocios de autoridade pratica.
           </h2>
           <p className="mx-auto mt-4 max-w-xl text-sm leading-relaxed text-[var(--muted)]">
             Se voce quer entender a operacao comercial da luminus, ela esta na
