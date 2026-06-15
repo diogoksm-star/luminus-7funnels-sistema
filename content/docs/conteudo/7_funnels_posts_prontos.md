@@ -1,615 +1,185 @@
-﻿# luminus
-### Posts Prontos — Lote 1
-### Versão 2.0 — Direção Revisada
-
-*5 posts completos com copy de slides, legenda e direção visual.*
-*Prontos para briefar design e publicar.*
+# luminus
+### Posts Base - Lote 1
+### Prova, bastidor e diagnostico operacional
 
 ---
 
-# POST 01
-## Market Signal — Post Único
-**"Você provavelmente já tem atenção suficiente para faturar o dobro."**
+# Como usar este arquivo
+
+Estes posts nao sao para virar conteudo engessado. Eles sao bases para gravar, diagramar ou escrever usando dados reais do dia.
+
+Regra:
+
+> Se tiver print, relatorio, criativo, formulario, funil ou decisao real, o post fica mais forte.
 
 ---
 
-### VISUAL
+# POST 01 - Case Comentado
 
-```
-Fundo: preto
-Texto principal centralizado, branco
-Tipografia: sans-serif bold no título, light no corpo
-Sem imagem. Só texto e respiro.
-```
+## Hook
 
-**Texto do visual:**
+**De 1% para 7% de conversao sem aumentar verba.**
 
-```
-Você provavelmente já tem
-atenção suficiente
-para faturar o dobro do que fatura hoje.
+## Estrutura do carrossel
 
-O que falta não é mais audiência.
+1. O negocio ja tinha demanda.
+2. O problema nao era "falta de lead".
+3. A campanha atraia gente, mas nem todo lead tinha intencao.
+4. Mudamos foco, estrutura e qualificacao.
+5. A leitura deixou de ser volume e virou qualidade.
+6. Conversao saiu de 1% para 7%.
+7. O aprendizado: antes de aumentar budget, ajuste quem a campanha esta chamando.
 
-É o que acontece depois da atenção.
-```
+## Legenda
 
----
+O Clube Carvao nao precisava apenas de mais leads.
 
-### LEGENDA
+Precisava de leads com mais intencao.
 
-Você provavelmente já tem atenção suficiente para faturar o dobro do que fatura hoje.
+Quando olhamos a operacao, o gargalo nao estava somente no volume. Estava no caminho entre campanha, promessa, formulario e conversa comercial.
 
-Essa é a realidade de boa parte das operações que chegam até a gente: audiência construída, produto validado, tráfego rodando — mas faturamento travado.
+O ajuste foi direto: reestruturar campanha, mudar o foco e qualificar melhor quem entrava.
 
-O que a análise mostra, quase sempre:
+Resultado: conversao de leads saiu de 1% para 7% sem aumentar verba.
 
-O problema está no que acontece depois que a pessoa te encontra. O fluxo que não converte quem não comprou na primeira vez. A base de clientes que comprou uma vez e nunca recebeu uma oferta de continuidade. O LTV próximo do ticket inicial.
+O ponto nao e romantico: lead barato que nao vira conversa custa caro.
 
-Audiência sem estrutura vira conteúdo.
-Estrutura transforma audiência em receita.
-
-Se isso faz sentido para a sua operação — o link da bio leva para a Aplicação luminus.
+Se isso parece com a sua operacao, a Aplicacao luminus esta no link da bio.
 
 ---
 
-**Publicar:** Quarta-feira
-**Pilar:** Market Signal
+# POST 02 - Decisao de Campanha
 
----
----
+## Hook
 
-# POST 02
-## The Shift — Carrossel
-**"O criativo não é o problema."**
+**O ajuste de posicionamento que reduziu o custo do MQL.**
 
----
+## Guia para preencher
 
-### VISUAL
-```
-Fundo: preto ou grafite escuro
-Textos em branco
-Linha horizontal fina separando título do corpo em cada slide
-Tipografia consistente
-Número de slide discreto no canto superior direito
-```
+Use quando houver um print ou dado real de campanha.
 
----
+Campos:
+- Cliente:
+- Antes:
+- Posicionamentos ativos:
+- O que estava gerando lead ruim:
+- Ajuste feito:
+- Depois:
+- Aprendizado:
 
-### SLIDES
+## Legenda base
 
-**SLIDE 1 — A INVERSÃO**
-```
-TÍTULO:
-O criativo não é o problema.
+Nem todo lead gerado pelo Meta tem o mesmo valor.
 
-SUBTÍTULO:
-O que está quebrado está antes do clique.
-```
+Em uma operacao recente, o CPL parecia aceitavel. Mas quando cruzamos com qualidade, vimos que uma parte dos leads vinha de posicionamentos que geravam curiosidade, nao intencao.
+
+O ajuste nao foi trocar tudo.
+
+Foi cortar o que trazia lead fraco e concentrar onde o MQL aparecia com mais consistencia.
+
+O custo por lead pode ate parecer melhor no relatorio. Mas o custo que importa e o custo do lead que conversa, responde e tem fit.
 
 ---
 
-**SLIDE 2 — A CRENÇA COMUM**
-```
-TÍTULO:
-O que a maioria faz.
+# POST 03 - Funil Construido
 
-CORPO:
-Quando a campanha não converte,
-a resposta padrão é:
+## Hook
 
-"O criativo está ruim."
-"Precisa de novos ângulos."
-"Vou trocar os criativos."
+**Criamos uma qualificacao propria sem Respondi, Google Forms ou Typeform.**
 
-Novos criativos entram.
-A campanha continua com performance igual.
-```
+## Estrutura
 
----
+1. O problema: ferramenta externa demais, dado espalhado demais.
+2. O que precisava acontecer: lead entrar com contexto.
+3. O que construimos: formulario proprio + score + CRM.
+4. O que o atendimento recebe: nome, oferta, gargalo, ticket, capacidade e proximo passo.
+5. O ganho: menos lead solto e mais decisao comercial.
 
-**SLIDE 3 — O QUE ESTÁ ACONTECENDO**
-```
-TÍTULO:
-O que vemos quando olhamos o funil inteiro.
+## Legenda
 
-CORPO:
-CTR de 2.8%. CPC dentro do esperado.
-O tráfego está chegando.
+Ferramenta nao resolve processo mal desenhado.
 
-O problema não está antes do clique.
-Está depois.
+Para algumas operacoes, usar Respondi, Forms ou Typeform funciona. Para outras, o problema e que o lead entra em um lugar, o atendimento acontece em outro e a decisao fica perdida em uma planilha.
 
-A LP converte 1.1%.
-A sequência de follow-up é inexistente.
-A base de leads está parada há 4 meses.
+Por isso criamos um fluxo proprio de qualificacao:
 
-Novos criativos entram em um funil que sangra.
-O problema continua.
-```
+- formulario com perguntas de fit
+- score interno
+- entrada automatica no CRM
+- proximo passo sugerido
+- historico salvo para decisao comercial
+
+O objetivo nao e ter formulario bonito.
+
+E fazer o lead chegar com contexto.
 
 ---
 
-**SLIDE 4 — OS DOIS LUGARES ONDE O DINHEIRO VAI**
-```
-TÍTULO:
-Onde o investimento some.
+# POST 04 - Relatorio Aberto
 
-CORPO:
-1. Landing page que não converte
-   Visitante chega. Não decide. Sai.
-   Sem sequência para reconquistar.
+## Hook
 
-2. Base de leads parada
-   Leads acumulados. Sem fluxo ativo.
-   Dinheiro que já foi investido — e não retornou.
+**O que um relatorio de Meta Ads mostra alem de CPL e CTR.**
 
-Trocar criativo não resolve nenhum dos dois.
-```
+## Estrutura
 
----
+1. CPL mostra custo, nao qualidade.
+2. CTR mostra resposta ao criativo, nao venda.
+3. CPC mostra eficiencia do clique, nao intencao real.
+4. A leitura vem quando cruzamos campanha, criativo, publico, formulario e resposta do lead.
+5. O proximo teste nasce desse cruzamento.
 
-**SLIDE 5 — A PERGUNTA CERTA**
-```
-TÍTULO:
-Antes de criar novos criativos, responda:
+## Legenda
 
-CORPO:
-→ Qual é a taxa de conversão da sua LP hoje?
-→ O que acontece com quem clicou mas não comprou?
-→ Sua base de leads tem um fluxo ativo rodando?
+Relatorio bom nao e o que tem mais numero.
 
-Se a resposta a qualquer um desses
-for "não sei" ou "não tem" —
-o problema não está no criativo.
-```
+E o que mostra qual decisao tomar.
+
+Quando olhamos uma conta, CPL e CTR sao apenas o comeco. A pergunta real e:
+
+- qual criativo trouxe lead com fit?
+- qual publico gerou conversa?
+- qual campanha trouxe curioso?
+- qual formulario filtrou melhor?
+- qual etapa fez a pessoa esfriar?
+
+Sem isso, relatorio vira print bonito.
+
+Com isso, vira proximo teste.
 
 ---
 
-**SLIDE 6 — A LEITURA**
-```
-TÍTULO:
-A ordem certa.
+# POST 05 - Negocio Real
 
-CORPO:
-Primeiro: fechar os vazamentos.
-LP com hierarquia que converte.
-Fluxo de follow-up rodando.
-Base de leads ativada.
+## Hook
 
-Depois: escalar com criativo.
+**Alta gastronomia nao vende como infoproduto generico.**
 
-Criativo em cima de funil sólido
-é alavancagem.
+## Estrutura
 
-Criativo em cima de funil quebrado
-é custo que se repete.
-```
+1. O comprador nao esta comprando so uma aula ou evento.
+2. Ele compra confianca, reputacao, experiencia e prova.
+3. O criativo precisa preservar autoridade.
+4. A pagina precisa sustentar desejo e seguranca.
+5. O atendimento precisa continuar a promessa.
+6. Por isso o funil muda.
 
----
+## Legenda
 
-**SLIDE 7 — CTA**
-```
-TÍTULO:
-luminus
+Nem todo produto educacional deve parecer produto digital generico.
 
-CORPO:
-Se você está trocando criativo
-sem ver a performance mudar —
-essa é a conversa que falta.
+Quando a autoridade vem de oficio, reputacao e experiencia real, o funil precisa proteger isso.
 
-Link na bio → Aplicação luminus
-```
+Alta gastronomia, evento premium, mentoria de oficio, escola especializada, clinica ou servico high ticket nao vendem apenas por escassez e promessa agressiva.
+
+Vendemm por confianca.
+
+O criativo precisa atrair sem baratear.
+A pagina precisa explicar sem vulgarizar.
+O atendimento precisa conduzir sem parecer script.
+
+Esse e o tipo de operacao que a luminus quer construir.
 
 ---
 
-### LEGENDA
-
-O criativo não é o problema.
-
-Quase sempre, quando uma campanha não converte, o instinto é trocar o criativo. Novos ângulos entram, produção é refeita — e a performance não muda.
-
-Porque o problema estava antes do clique.
-
-CTR dentro do normal. CPC ok. O tráfego está chegando. O que está quebrando é o que acontece depois: LP que não converte, follow-up inexistente, base de leads parada.
-
-Criativo novo em funil que sangra não resolve.
-
-Arrasta o carrossel.
-
----
-
-**Publicar:** Sexta-feira
-**Pilar:** The Shift
-
----
----
-
-# POST 03
-## Pattern Signal — Carrossel
-**"O padrão que aparece em toda operação com crescimento travado."**
-
----
-
-### VISUAL
-```
-Fundo: preto
-Cada "padrão" tem um número grande como elemento visual
-Linhas finas separando seções
-Azul técnico discreto como acento
-Parece diagnóstico, não lista de dicas
-```
-
----
-
-### SLIDES
-
-**SLIDE 1 — O PADRÃO**
-```
-TÍTULO:
-Toda operação que chega aqui
-com crescimento travado
-tem pelo menos uma dessas três situações.
-
-SUBTÍTULO:
-Você provavelmente já sabia
-que uma delas existia na sua.
-```
-
----
-
-**SLIDE 2 — SITUAÇÃO 01**
-```
-01
-
-A lista existe.
-O fluxo não.
-
-Leads acumulados por meses ou anos.
-Sem sequência ativa rodando.
-
-Ninguém foi reconvertido.
-Ninguém recebeu uma segunda oferta.
-Ninguém foi reativado.
-
-Investimento em aquisição
-que nunca retornou completamente.
-```
-
----
-
-**SLIDE 3 — SITUAÇÃO 02**
-```
-02
-
-O tráfego está rodando.
-A conversão está sangrando.
-
-CPL dentro do aceitável.
-Leads chegando.
-
-Mas a LP converte abaixo de 2%.
-O follow-up é inexistente ou está parado.
-
-O orçamento cresce.
-A receita não acompanha.
-```
-
----
-
-**SLIDE 4 — SITUAÇÃO 03**
-```
-03
-
-Tem cliente.
-Não tem backend.
-
-Produto bom. Clientes satisfeitos.
-LTV próximo do ticket inicial.
-
-Quem comprou uma vez
-nunca teve motivo para voltar.
-
-Nenhuma oferta de continuidade.
-Nenhuma sequência de retenção.
-100% do faturamento depende de aquisição nova.
-```
-
----
-
-**SLIDE 5 — O QUE É INTERESSANTE**
-```
-TÍTULO:
-Em 90% dos casos:
-
-CORPO:
-O fundador já sabia
-que um desses problemas existia.
-
-O que faltava não era mais informação.
-
-Era a sequência certa
-para resolver —
-sem parar o que já está funcionando.
-```
-
----
-
-**SLIDE 6 — CTA**
-```
-TÍTULO:
-luminus
-
-CORPO:
-Se você se reconhece
-em uma dessas situações —
-essa é a conversa que vale ter.
-
-Link na bio → Aplicação luminus
-```
-
----
-
-### LEGENDA
-
-O padrão que aparece em toda operação com crescimento travado.
-
-Em toda operação que chega até a luminus com faturamento estagnado, pelo menos uma dessas três situações existe: lista sem fluxo ativo, tráfego rodando com conversão sangrando, ou cliente fidelizado que nunca teve motivo para voltar.
-
-O que é interessante: em 90% dos casos, o fundador já sabia que um desses problemas estava lá.
-
-O que faltava não era informação nova. Era sequência.
-
-Se você se reconhece em uma dessas situações — o link na bio.
-
----
-
-**Publicar:** Segunda-feira
-**Pilar:** Pattern Signal
-
----
----
-
-# POST 04
-## Market Signal — Post Único
-**"Lançamento como único modelo de receita é o risco que a maioria subestima."**
-
----
-
-### VISUAL
-```
-Fundo: preto
-Estrutura de duas seções contrastando: evento vs sistema
-Tipografia limpa, muito respiro
-Sem elementos decorativos
-```
-
-**Texto do visual:**
-
-```
-Lançamento gera pico.
-Sistema gera previsibilidade.
-
-O problema não é fazer lançamento.
-É quando o lançamento é a única forma
-de faturar.
-```
-
----
-
-### LEGENDA
-
-Lançamento como único modelo de receita é o risco que a maioria subestima.
-
-Existe um padrão que aparece com frequência em operacoes de autoridade pratica: lançamento → pico de receita → queda → 3 meses construindo o próximo → lançamento.
-
-Funciona. Até o ciclo dar errado.
-
-Um lançamento que não performa derruba 3 a 4 meses de receita de uma vez. Sem receita de base, sem fluxo de conversão ativo, sem backend rodando — não tem amortecedor.
-
-Lançamento em cima de sistema é alavancagem real: você tem receita previsível, e o lançamento amplifica.
-
-Lançamento sem sistema é onde boa parte das operações de R$50k-200k/mês está hoje — e não percebe até o primeiro ciclo ruim.
-
-Salva esse post.
-
----
-
-**Publicar:** Quarta-feira
-**Pilar:** Market Signal
-
----
----
-
-# POST 05
-## Inside Look — Carrossel
-**"Uma operação de R$180k/mês travada há 6 meses. O problema estava num número."**
-
----
-
-### VISUAL
-```
-Fundo: preto
-Estética de análise/relatório — não carrossel de marketing
-Números grandes quando aparecem dados
-Linha separadora horizontal em cada slide
-Azul técnico apenas nos números e dados
-```
-
----
-
-### SLIDES
-
-**SLIDE 1 — A SITUAÇÃO**
-```
-TÍTULO:
-Uma operação de R$180k/mês
-estava estagnada há 6 meses.
-
-SUBTÍTULO:
-Tráfego rodando. Produto validado.
-Audiência crescendo.
-Faturamento parado.
-
-O problema estava
-num número que ninguém tinha olhado.
-```
-
----
-
-**SLIDE 2 — O QUE EXISTIA**
-```
-TÍTULO:
-O que a operação tinha:
-
-CORPO:
-— Meta Ads rodando com ROAS de 3.2
-— Lista de e-mail com 28.000 contatos ativos
-— Produto com NPS acima de 70
-— Audiência crescendo 8% ao mês
-
-Nada estava quebrado.
-Mas crescimento tinha parado.
-```
-
----
-
-**SLIDE 3 — O NÚMERO**
-```
-TÍTULO:
-O número que ninguém tinha visto:
-
-CORPO:
-LTV médio: R$1.340
-Ticket médio: R$997
-
-Recompra nos últimos 12 meses: 6%
-
-O que isso significa:
-94% dos clientes compraram uma vez.
-E nunca mais receberam
-uma razão para voltar.
-```
-
----
-
-**SLIDE 4 — O QUE AQUILO REVELAVA**
-```
-TÍTULO:
-O que esse número dizia sobre a estrutura:
-
-CORPO:
-100% do faturamento dependia de
-aquisição nova.
-
-Cada mês começava do zero.
-
-Sem fluxo de retenção.
-Sem oferta de continuidade.
-Sem sequência pós-compra.
-
-A operação estava funcionando —
-mas construída sobre uma base frágil.
-```
-
----
-
-**SLIDE 5 — O QUE MUDOU**
-```
-TÍTULO:
-O que foi construído:
-
-CORPO:
-— Sequência de 9 e-mails pós-compra
-   ativando cliente nos primeiros 30 dias
-
-— Oferta de continuidade posicionada
-   para quem completou o produto principal
-
-— Reativação da base de 28k com
-   segmentação por comportamento de compra
-
-Sem aumentar verba em aquisição.
-Sem mudar o produto.
-```
-
----
-
-**SLIDE 6 — O RESULTADO**
-```
-TÍTULO:
-60 dias depois:
-
-CORPO:
-LTV médio: R$2.890
-Recompra: 22%
-
-Faturamento: +67%
-Com o mesmo volume de aquisição.
-
-O teto não era audiência.
-Era o que acontecia depois da primeira compra.
-```
-
----
-
-**SLIDE 7 — A LEITURA**
-```
-TÍTULO:
-O que isso mostra:
-
-CORPO:
-A maioria das operações
-otimiza aquisição sem parar.
-
-E ignora que 60-80% do
-potencial de faturamento
-está na base que já existe.
-
-LTV baixo não é problema de produto.
-É problema de estrutura pós-venda.
-```
-
----
-
-**SLIDE 8 — CTA**
-```
-TÍTULO:
-luminus
-
-CORPO:
-Se a sua operação tem um número
-que você nunca parou para olhar —
-provavelmente ele está contando
-parte da história do seu crescimento.
-
-Link na bio → Aplicação luminus
-```
-
----
-
-### LEGENDA
-
-Uma operação de R$180k/mês estava travada há 6 meses. O problema estava num número que ninguém tinha olhado.
-
-LTV médio de R$1.340. Ticket de R$997. Taxa de recompra de 6%.
-
-94% dos clientes tinham comprado uma vez e nunca recebido uma razão para voltar. A operação inteira dependia de aquisição nova para funcionar. Sem amortecedor. Sem previsibilidade.
-
-Sem tocar no produto. Sem aumentar verba. Só construindo estrutura de backend.
-
-60 dias depois: LTV em R$2.890. Faturamento +67%.
-
-Arrasta o carrossel.
-
----
-
-**Publicar:** Segunda-feira
-**Pilar:** Inside Look
-
----
-
-*luminus · Lote 1 de posts · Versão 2.0 · Maio 2026*
-
-
-
+*luminus - Junho 2026*

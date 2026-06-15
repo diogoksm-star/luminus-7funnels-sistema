@@ -17,7 +17,7 @@ export default function PublicLayout({ children }: { children: ReactNode }) {
               <div>
                 <div className="eyebrow">Arquitetura de receita</div>
                 <h2 className="mt-4 max-w-xl text-5xl max-md:text-4xl">
-                  Descubra onde sua receita vaza.
+                  Descubra onde sua venda esta escapando.
                 </h2>
               </div>
               <Link
@@ -25,7 +25,7 @@ export default function PublicLayout({ children }: { children: ReactNode }) {
                 className="group relative inline-flex h-16 overflow-hidden rounded-full bg-[var(--gold)] px-8 font-bold text-black shadow-[0_0_30px_var(--gold-glow)] transition duration-300 hover:scale-105"
               >
                 <span className="relative z-10 flex items-center">
-                  Aplicar para diagnostico
+                  Diagnosticar meu vazamento
                 </span>
                 <span className="absolute inset-x-0 bottom-0 h-0 bg-white transition-all duration-300 group-hover:h-full" />
               </Link>
@@ -34,7 +34,8 @@ export default function PublicLayout({ children }: { children: ReactNode }) {
               <div>
                 <div className="font-display text-xl font-bold">luminus</div>
                 <p className="mt-2 text-sm text-[var(--muted)]">
-                  Arquitetura de receita para negocios de autoridade pratica.
+                  Campanha, pagina, qualificacao e dados para negocios que ja
+                  tem demanda.
                 </p>
               </div>
               <div className="flex gap-5 text-sm text-[var(--muted)]">

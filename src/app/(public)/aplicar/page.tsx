@@ -263,25 +263,30 @@ export default function AplicarPage() {
       <div className="dot-grid min-h-[70vh]">
         <div className="mx-auto max-w-2xl px-6 pb-24 pt-40 max-md:px-5 max-md:pb-16 max-md:pt-32">
           <Eyebrow>Aplicacao luminus</Eyebrow>
-          <h1 className="mt-6 text-balance">Arquitetura de receita.</h1>
+          <h1 className="mt-6 text-balance">
+            Vamos descobrir onde sua venda esta escapando.
+          </h1>
           <div className="mt-6 space-y-4 text-[var(--muted)] leading-relaxed">
-            <p>A luminus nao trabalha com todo tipo de negocio.</p>
             <p>
-              Foi construida para negocios com autoridade pratica, produto
-              validado e alguma demanda: servicos premium, experiencias,
-              educacional ou operacoes hibridas que ainda perdem venda entre
-              atencao, lead, WhatsApp e fechamento.
+              Esta aplicacao e para negocios com oferta validada, demanda ativa
+              e uma dor clara: o lead chega, mas a venda nao acompanha como
+              deveria.
             </p>
             <p>
-              Preencha com atencao. Cada resposta entra no score interno antes
-              da aprovacao para o Diagnostico.
+              A luminus vai avaliar sua oferta, aquisicao, pagina, qualificacao,
+              atendimento e capacidade de investimento antes de liberar o
+              Diagnostico.
+            </p>
+            <p>
+              Preencha com atencao. Quanto mais claro for o contexto, melhor a
+              leitura do gargalo.
             </p>
           </div>
           <button
             onClick={() => setStarted(true)}
             className="mt-10 inline-flex h-11 items-center justify-center gap-2 rounded-lg bg-[var(--gold)] px-5 text-sm font-medium text-black transition duration-200 hover:bg-[var(--gold-light)] hover:shadow-[0_8px_32px_var(--gold-glow)]"
           >
-            Iniciar aplicacao
+            Comecar diagnostico
           </button>
         </div>
       </div>

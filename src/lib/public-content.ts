@@ -1,9 +1,9 @@
 export const brandBeliefs = [
-  "Autoridade pratica sem sistema vira conteudo.",
-  "Marketing sem sistema e so barulho.",
+  "Autoridade pratica sem caminho de venda vira conteudo.",
+  "Trafego sem sistema acelera vazamento.",
   "Crescimento sem infraestrutura gera caos.",
-  "Monetizacao e engenharia.",
-  "Negocios com demanda nao precisam so de mais audiencia. Precisam de caminho de venda.",
+  "Lead barato que nao vira conversa custa caro.",
+  "Negocios com demanda precisam fazer cada oportunidade chegar mais perto da venda.",
 ];
 
 export const fitSignals = [
@@ -24,35 +24,35 @@ export const disqualifiers = [
 ];
 
 export const painPoints = [
-  "Campanhas ate rodam, mas o resultado oscila e ninguem sabe o porque.",
-  "Criativos sao produzidos sem hipotese clara de argumento, publico ou oferta.",
-  "A landing page nao sustenta a promessa do anuncio nem filtra a intencao.",
-  "Lead entra, mas ninguem sabe se ele tem fit, urgencia ou capacidade de compra.",
-  "Pixel, eventos e tags existem pela metade, ou ninguem confia nos dados.",
-  "Relatorio mostra metrica, mas nao diz qual decisao tomar no proximo ciclo.",
-  "Mais verba entra em cima de uma estrutura que ainda nao provou consistencia.",
+  "O lead chega, pergunta preco e desaparece.",
+  "A campanha ate gera volume, mas o atendimento recebe gente sem contexto.",
+  "A pagina promete uma coisa, o WhatsApp precisa explicar tudo de novo.",
+  "Ninguem sabe quais criativos trazem oportunidade real e quais trazem curiosos.",
+  "O formulario coleta contato, mas nao separa quem tem fit de quem so estava olhando.",
+  "O relatorio mostra numero, mas nao mostra qual ajuste fazer no proximo ciclo.",
+  "Mais verba entra antes da operacao provar que consegue converter melhor.",
 ];
 
 export const operationMap = [
   {
     title: "Aquisicao",
-    body: "Meta, Google, orcamento, publico e intencao. Cada campanha precisa responder uma pergunta.",
+    body: "Meta, Google, orcamento, publico e intencao. A campanha precisa trazer a pessoa certa para a conversa certa.",
   },
   {
     title: "Criativo",
-    body: "Pecas testam argumentos, nao apenas formatos. O criativo e a primeira etapa da venda.",
+    body: "Pecas testam promessas e argumentos, nao apenas formatos. O criativo ja qualifica antes do clique.",
   },
   {
     title: "Pagina",
-    body: "A promessa do anuncio vira mecanismo, prova e proximo passo mensuravel.",
+    body: "A promessa do anuncio vira explicacao, prova, filtro e proximo passo claro.",
   },
   {
     title: "Tracking",
-    body: "Pixel, eventos, GA4 e funil precisam mostrar onde o resultado nasce ou quebra.",
+    body: "Pixel, eventos, GA4 e funil mostram onde o resultado nasce, trava ou morre.",
   },
   {
     title: "Proximo teste",
-    body: "O dado vira decisao: ajustar canal, argumento, pagina, oferta ou ritmo de midia.",
+    body: "O dado vira decisao: ajustar campanha, argumento, pagina, filtro, atendimento ou verba.",
   },
 ];
 
@@ -64,7 +64,7 @@ export const fluxoPlans = [
     icp: "R$30-50k/mes",
     highlight: false,
     summary:
-      "Para negocio com uma oferta principal e um canal dominante que precisa estruturar o caminho basico entre campanha, pagina, lead e conversa.",
+      "Para negocio com uma oferta principal que precisa fazer campanha, pagina e atendimento conversarem melhor.",
     bestFor: [
       "Trafego ainda nao testado de forma estruturada",
       "Uma oferta clara, sem campanha consistente",
@@ -85,7 +85,7 @@ export const fluxoPlans = [
     icp: "R$40-100k/mes",
     highlight: true,
     summary:
-      "O plano default da casa. Para operacoes com oferta validada que precisam conectar canal, criativo, pagina, qualificacao e decisao.",
+      "O plano default da casa. Para operacoes que ja recebem demanda e precisam transformar mais leads em oportunidades reais.",
     bestFor: [
       "Ja tem trafego, mas sem resultado consistente",
       "Sabe que perde venda na pagina ou na conversa",
@@ -106,7 +106,7 @@ export const fluxoPlans = [
     icp: "R$80-200k/mes",
     highlight: false,
     summary:
-      "Para operacao madura: dois canais, duas ofertas ou necessidade de handoff comercial estruturado.",
+      "Para operacao madura: dois canais, duas ofertas ou time comercial que precisa receber lead com contexto.",
     bestFor: [
       "Opera Meta + Google ou duas ofertas simultaneas",
       "Tem closer, atendimento ou time comercial",
@@ -177,7 +177,7 @@ export const proofSignals = [
   ["R$2M+", "investidos em midia"],
   ["R$10M+", "em resultados gerados"],
   ["40+", "operacoes atendidas"],
-  ["R$350k", "faturamento em um unico mes"],
+  ["7x", "melhora de conversao em case real"],
 ];
 
 export const caseStudies = [
@@ -192,6 +192,11 @@ export const caseStudies = [
     ],
     description:
       "Operacao ativa desde 2023. Com R$10k investidos em midia, chegamos a R$350k de faturamento em um unico mes.",
+    breakdown: [
+      ["Problema", "Escalar aquisicao sem perder leitura de funil."],
+      ["Ajuste", "Campanhas, paginas e acompanhamento por ciclo de conversao."],
+      ["Resultado", "R$350k em um unico mes com R$10k de midia."],
+    ],
   },
   {
     name: "Dra. Ana Carla",
@@ -203,6 +208,11 @@ export const caseStudies = [
     ],
     description:
       "Clinica saiu de R$15k para R$50k/mes em 2 meses, criando novo recorde historico com aquisicao local.",
+    breakdown: [
+      ["Problema", "Demanda local existia, mas a captacao nao sustentava crescimento."],
+      ["Ajuste", "Campanha local, promessa alinhada e caminho direto para atendimento."],
+      ["Resultado", "R$50k/mes em 2 meses, novo recorde da clinica."],
+    ],
   },
   {
     name: "Clube Carvao",
@@ -214,7 +224,12 @@ export const caseStudies = [
       ["30 dias", "sem aumentar verba"],
     ],
     description:
-      "Negocio real de eventos premium. Ajustamos caminho de campanha, lead e qualificacao para transformar demanda em oportunidade comercial.",
+      "Negocio real de eventos premium. Ajustamos estrutura de campanha, foco e qualificacao para transformar demanda em oportunidade comercial.",
+    breakdown: [
+      ["Problema", "Lead chegava, mas a conversao comercial estava abaixo do potencial."],
+      ["Ajuste", "Reestrutura de campanha, foco em intencao e filtro de qualificacao."],
+      ["Resultado", "Conversao saiu de 1% para 7% sem aumentar verba."],
+    ],
   },
   {
     name: "Colegio Sophos",
@@ -226,6 +241,11 @@ export const caseStudies = [
     ],
     description:
       "Maior volume de matriculas da historia da instituicao em fase de pre-matricula, com captacao local estruturada.",
+    breakdown: [
+      ["Problema", "Periodo de pre-matricula precisava de volume e previsibilidade."],
+      ["Ajuste", "Captacao local com promessa clara e rotina de acompanhamento."],
+      ["Resultado", "450 matriculas em 60 dias."],
+    ],
   },
   {
     name: "Dicas do Padrinho",
@@ -237,6 +257,11 @@ export const caseStudies = [
     ],
     description:
       "Captacao high ticket para mentoria de R$10k, com ROI de 20x por transacao fechada.",
+    breakdown: [
+      ["Problema", "Atrair lead com capacidade para mentoria high ticket."],
+      ["Ajuste", "Campanha e qualificacao orientadas para intencao de compra."],
+      ["Resultado", "R$500 de custo por venda para ticket de R$10k."],
+    ],
   },
   {
     name: "BR360",
@@ -248,6 +273,11 @@ export const caseStudies = [
     ],
     description:
       "Campanha para empreendimento de alto padrao, captando leads qualificados para imoveis na faixa de R$500k.",
+    breakdown: [
+      ["Problema", "Gerar interessados reais para ticket imobiliario alto."],
+      ["Ajuste", "Criativos e segmentacao para lead com perfil de compra."],
+      ["Resultado", "CPL medio de R$15 para imovel de R$500k."],
+    ],
   },
   {
     name: "Leonardo Hunt",
@@ -260,6 +290,11 @@ export const caseStudies = [
     ],
     description:
       "Captacao para escola de opcoes e investimentos, com retorno medio de 10x sobre custo de aquisicao por venda.",
+    breakdown: [
+      ["Problema", "Diferenciar lead curioso de lead pronto para mentoria."],
+      ["Ajuste", "Campanhas de captacao com leitura de fit e intencao."],
+      ["Resultado", "Retorno medio de 10x sobre aquisicao por venda."],
+    ],
   },
   {
     name: "Esquematiza Ai",
@@ -271,6 +306,11 @@ export const caseStudies = [
     ],
     description:
       "Estruturacao de direct response e otimizacao de landing page para venda previsivel, sem depender apenas de pico.",
+    breakdown: [
+      ["Problema", "Venda direta precisava de argumento mais claro."],
+      ["Ajuste", "Landing page, direct response e leitura de conversao."],
+      ["Resultado", "ROI medio 2x em venda direta."],
+    ],
   },
   {
     name: "Guto Ziani",
@@ -283,6 +323,11 @@ export const caseStudies = [
     ],
     description:
       "Autoridade pratica em gastronomia transformada em produto educacional, com operacao de aquisicao, campanha e leitura de conversao.",
+    breakdown: [
+      ["Problema", "Transformar reputacao e audiencia em produto educacional."],
+      ["Ajuste", "Oferta, campanha, pagina e leitura de conversao do lancamento."],
+      ["Resultado", "Operacao educacional em construcao a partir de autoridade real."],
+    ],
   },
 ];
 

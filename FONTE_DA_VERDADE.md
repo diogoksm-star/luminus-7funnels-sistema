@@ -1,105 +1,191 @@
-# Fonte da Verdade — Conteúdo & Terminologia luminus
+# Fonte da Verdade - Conteudo & Terminologia luminus
 
-> Documento de referência obrigatória antes de escrever **qualquer** conteúdo no ecossistema (páginas, mocks, copy, dados, documentos renderizados). Evita reintroduzir nomenclatura aposentada.
+Documento obrigatorio antes de escrever qualquer conteudo no ecossistema: paginas, mocks, copy, dados, documentos renderizados, relatorios e posts.
+
+Objetivo: impedir que a luminus volte para linguagem antiga de agencia, expert generico ou conteudo teorico demais.
 
 ---
 
-## ⛔ Termos APOSENTADOS — nunca usar
+## Termos aposentados
 
-A arquitetura de oferta v1 usava o modelo **SCAN / BUILD / RUN** (RUN Core, RUN Growth) e **STACK**. **Esse modelo não existe mais.** Misturava projeto pontual com operação recorrente e gerava nomenclatura bifurcada (público vs interno).
-
-| ❌ Aposentado | ✅ Usar agora |
+| Aposentado | Usar agora |
 |---|---|
-| SCAN | **Diagnóstico** (call gratuita pós-aplicação) ou **Diagnóstico das 5 camadas do FLUXO™** |
-| BUILD | **Projetos de Implementação** (Oferta, Landing Page, Tracking, Automação) |
-| RUN / RUN Core / RUN Growth | **FLUXO Essencial / FLUXO Core / FLUXO Scale** (serviço recorrente) |
-| STACK | (não tem equivalente — era o pacote completo; hoje é FLUXO Scale + projetos) |
-| 7Funnels / 7FUNNELS | **luminus** (sempre caixa baixa) |
-| Accent azul `#3B82F6` | Dourado **`#C9A227`** |
-
-Se encontrar qualquer um desses termos em conteúdo, mock ou copy: **corrigir**.
-
----
-
-## ✅ Arquitetura de Oferta atual (v2.0 — maio 2026)
-
-### Serviços recorrentes — Sistema FLUXO™
-| Plano | Investimento | ICP |
-|---|---|---|
-| FLUXO Essencial | R$2.500/mês | R$30–50k/mês |
-| FLUXO Core | R$3.500/mês | R$40–100k/mês |
-| FLUXO Scale | R$4.800/mês | R$80–200k/mês |
-
-Contrato inicial 90 dias · renovação mensal automática · cancelamento 15 dias · mídia fora do fee.
-
-### Projetos de Implementação (sob demanda, escopo separado)
-| Projeto | Investimento | Prazo |
-|---|---|---|
-| Projeto de Oferta | R$2.500–4.000 | 10 dias úteis |
-| Projeto de Landing Page | R$1.800–3.000 | 7 dias úteis |
-| Projeto de Tracking | R$1.200–1.800 | 5 dias úteis |
-| Projeto de Automação | R$2.000–3.000 | 10 dias úteis |
-
-### Fluxo de entrada
-`Aplicação luminus → Score interno → Diagnóstico (call 30–45min, gratuita) → Proposta → Onboarding em 7 dias`
+| SCAN | Diagnostico |
+| BUILD | Projetos de Implementacao |
+| RUN / RUN Core / RUN Growth | FLUXO Essencial / FLUXO Core / FLUXO Scale |
+| STACK | FLUXO Scale + projetos sob demanda |
+| 7Funnels / 7FUNNELS | luminus |
+| Agencia de trafego | Arquitetura de Receita |
+| Expert como eixo central | Autoridade pratica / negocio real com demanda |
+| Creator como eixo central | Negocio de autoridade pratica |
+| Infoprodutor generico | Produto educacional, experiencia vendavel ou operacao hibrida |
 
 ---
 
-## Vocabulário proprietário (usar exatamente assim)
+## Posicionamento atual
 
-- **Sistema FLUXO™** — a metodologia. Nunca "método", "processo", "framework".
-- **Arquitetura de Receita** — a categoria. Nunca "agência", "consultoria".
-- **Autoridade prática** — pessoa ou marca que vende a partir de um ofício, reputação, experiência real ou conhecimento aplicado. Preferir este termo a "expert".
-- **Negócio real com demanda** — operação que já vende serviço premium, experiência, produto educacional, evento, mentoria ou consultoria. Usar quando o ICP não se identifica como "expert".
-- **Aplicação luminus** — entrada seletiva. Nunca "formulário de contato".
-- **Diagnóstico** — a call gratuita. Nunca "reunião", "call de vendas".
-- **FLUXO Essencial / Core / Scale** — sempre com "FLUXO".
-- **Projetos de Implementação** — escopo único, separado do recorrente.
+A luminus nao e uma agencia de trafego.
+
+A luminus constroi arquitetura de receita para negocios reais com autoridade pratica.
+
+Tese:
+
+> Negocio real nao precisa apenas aparecer mais. Precisa transformar atencao, lead e conversa em venda com previsibilidade.
+
+Versao direta:
+
+> O lead chega. A venda precisa acompanhar.
 
 ---
 
-## ICP atual — junho 2026
+## ICP atual - junho 2026
 
-O ICP central não deve ser descrito como "expert de internet" por padrão.
+O ICP central nao deve ser descrito como "expert de internet" por padrao.
 
 Usar esta leitura:
 
-> Donos de negócios com autoridade prática, produto validado, audiência ou reputação forte, que vendem conhecimento, experiência, serviço premium ou educacional, mas ainda dependem demais de improviso para gerar demanda, qualificar leads e converter.
+> Donos de negocios com autoridade pratica, produto validado, audiencia ou reputacao forte, que vendem conhecimento, experiencia, servico premium ou educacional, mas ainda dependem demais de improviso para gerar demanda, qualificar leads e converter.
 
-Exemplos de referência:
+Exemplos:
 
 - Chef, mestre parrillero ou profissional reconhecido que transforma conhecimento em curso, evento, comunidade ou mentoria.
-- Negócio de experiência premium, como eventos gastronômicos, casamentos, imersões, escolas e serviços locais de alto valor.
-- Clínica, escola, consultoria, mentoria ou operação híbrida com demanda, mas sem sistema claro entre anúncio, página, lead, atendimento e fechamento.
-
-Evitar como linguagem central:
-
-- "para experts"
-- "para creators"
-- "para infoprodutores"
-- "negócio digital genérico"
+- Negocio de experiencia premium: alta gastronomia, casamentos, imersoes, escolas, eventos e servicos locais de alto valor.
+- Clinica, escola, consultoria, mentoria ou operacao hibrida com demanda, mas sem sistema claro entre anuncio, pagina, lead, atendimento e fechamento.
 
 Usar como linguagem central:
 
-- "negócios de autoridade prática"
-- "negócios reais com produto educacional ou experiência vendável"
-- "operações com oferta validada, demanda e caminho de venda ainda frágil"
-- "serviços premium, experiências, educacional e operações híbridas"
+- negocios de autoridade pratica
+- negocios reais com produto educacional ou experiencia vendavel
+- servicos premium, experiencias, educacional e operacoes hibridas
+- operacoes com oferta validada, demanda e caminho de venda ainda fragil
+- caminho entre atencao, lead, qualificacao, atendimento e venda
+
+Evitar como linguagem central:
+
+- para experts
+- para creators
+- para infoprodutores
+- negocio digital generico
+- escala sem contexto
+- funil como palavra bonita sem mostrar etapa real
 
 ---
 
-## Arquivos autoritativos (fonte de conteúdo)
+## Regra editorial principal
+
+**Prova antes de tese.**
+
+Sempre que possivel, mostrar:
+
+- campanha alterada
+- criativo testado
+- pagina ajustada
+- formulario ou qualificacao
+- lead real ou resposta agregada
+- CRM ou motivo de perda
+- relatorio e decisao
+- antes/depois de metrica
+- proximo teste definido
+
+Estrutura preferida:
+
+1. Problema inicial
+2. Dado antes
+3. Decisao tomada
+4. Ajuste feito
+5. Resultado ou aprendizado
+6. Leitura para o ICP
+7. CTA para Aplicacao luminus
+
+---
+
+## Vocabulario proprietario
+
+- **Sistema FLUXO(TM)** - metodologia operacional da luminus.
+- **Arquitetura de Receita** - categoria da empresa.
+- **Autoridade pratica** - reputacao, oficio, experiencia real ou conhecimento aplicado que pode virar demanda e venda.
+- **Negocio real com demanda** - operacao que ja vende ou tem procura comprovada.
+- **Aplicacao luminus** - entrada seletiva.
+- **Diagnostico** - leitura inicial da operacao apos aplicacao aprovada.
+- **Projetos de Implementacao** - escopos unicos para oferta, landing page, tracking ou automacao.
+- **Zonas de Conversao** - pontos onde o lead toma ou abandona uma decisao.
+
+---
+
+## Oferta atual
+
+### Servicos recorrentes - Sistema FLUXO(TM)
+
+| Plano | Investimento | ICP |
+|---|---|---|
+| FLUXO Essencial | R$2.500/mes | R$30-50k/mes |
+| FLUXO Core | R$3.500/mes | R$40-100k/mes |
+| FLUXO Scale | R$4.800/mes | R$80-200k/mes |
+
+Contrato inicial de 90 dias. Midia fora do fee.
+
+### Projetos de Implementacao
+
+| Projeto | Investimento | Prazo |
+|---|---|---|
+| Projeto de Oferta | R$2.500-4.000 | 10 dias uteis |
+| Projeto de Landing Page | R$1.800-3.000 | 7 dias uteis |
+| Projeto de Tracking | R$1.200-1.800 | 5 dias uteis |
+| Projeto de Automacao | R$2.000-3.000 | 10 dias uteis |
+
+Fluxo de entrada:
+
+`Aplicacao luminus -> Score interno -> Diagnostico -> Proposta -> Onboarding`
+
+---
+
+## Frases aprovadas
+
+> O lead chega. A venda precisa acompanhar.
+
+> Autoridade pratica sem caminho de venda vira conteudo.
+
+> Trafego sem sistema acelera vazamento.
+
+> Lead barato que nao vira conversa custa caro.
+
+> Relatorio bom nao e o que tem mais numero. E o que mostra a proxima decisao.
+
+> Negocio real nao precisa so de mais lead. Precisa de lead certo, pagina certa e proximo passo claro.
+
+---
+
+## Tom de voz
+
+Frases curtas. Peso por palavra. Afirma antes de explicar. Diagnostica antes de prescrever.
+
+Evitar:
+
+- "vamos juntos transformar"
+- "estrategias inovadoras"
+- "solucoes completas"
+- "alta performance" sem prova
+- motivacao vazia
+- urgencia falsa
+
+Preferir:
+
+- dado
+- decisao
+- gargalo
+- caminho
+- prova
+- ajuste
+- proximo teste
+
+---
+
+## Arquivos autoritativos
 
 | Tema | Arquivo |
 |---|---|
-| Marca / design tokens | `marca/luminus/luminus_brand_guide.md` |
-| Oferta | `comercial/7_funnels_produtos_entregaveis.md` |
-| Terminologia / decisão de oferta | memória `project-offer-architecture` |
-
-> ⚠️ Arquivos antigos com `entregaveis/` (SCAN/BUILD/RUN/STACK) estão **vazios/aposentados** — não usar como fonte. O PRD original (`PRD_ecossistema_luminus.md`) ainda contém referências a esses entregáveis; tratá-las como obsoletas.
-
----
-
-## Tom de voz (resumo)
-
-Frases curtas, peso por palavra. Afirmações, não promessas. Diagnostica antes de prescrever. Nunca "vamos juntos transformar", nunca "confira abaixo", nunca lista de dicas. Exemplos da marca: *"Autoridade sem sistema vira conteúdo." · "A diferença é sistema."*
+| Contexto de marketing | `.agents/product-marketing.md` |
+| Oferta e copy comercial | `content/docs/comercial/7_funnels_direcao_icp_servicos.md` |
+| Conteudo Instagram | `content/docs/conteudo/7_funnels_instagram_operacional.md` |
+| Posts base | `content/docs/conteudo/7_funnels_posts_prontos.md` e `content/docs/conteudo/7_funnels_posts_lote2.md` |
+| Marca | `content/docs/marca/luminus/luminus_brand_guide.md` |

@@ -3,10 +3,10 @@ import { ArrowUpRight } from "lucide-react";
 import { Badge, Card, Checklist, Eyebrow, Metric, PageHeader, Table } from "@/components/ui";
 
 const contentSources = [
-  ["Instagram operacional", "Pilares, cadencia, regras e banco de ideias", "/documentos/instagram-operacional"],
-  ["Posts prontos - Lote 1", "Posts 01 a 05 com visual, slides e legenda", "/documentos/posts-prontos"],
-  ["Posts prontos - Lote 2", "Posts 06 a 10 com visual, slides e legenda", "/documentos/posts-lote-2"],
-  ["YouTube Strategy", "Series, cadencia, CTA e 20 videos prontos", "/documentos/youtube-strategy"],
+  ["Instagram operacional", "Pilares, cadencia, regras e banco de provas", "/documentos/instagram-operacional"],
+  ["Posts prontos - Lote 1", "Posts de prova, bastidor e diagnostico", "/documentos/posts-prontos"],
+  ["Posts prontos - Lote 2", "Posts sobre campanha, pagina, lead e decisao", "/documentos/posts-lote-2"],
+  ["YouTube Strategy", "Analises, tela aberta e provas de raciocinio", "/documentos/youtube-strategy"],
 ];
 
 const pillars = [
@@ -41,16 +41,16 @@ const pipeline = [
 ];
 
 const readyPosts = [
-  ["01", "Market Signal", "Voce provavelmente ja tem atencao suficiente para faturar o dobro.", "Post unico"],
-  ["02", "The Shift", "O criativo nao e o problema.", "Carrossel"],
-  ["03", "Pattern Signal", "O padrao que aparece em toda operacao com crescimento travado.", "Carrossel"],
-  ["04", "Market Signal", "Lancamento como unico modelo de receita e um risco subestimado.", "Post unico"],
-  ["05", "Inside Look", "Uma operacao de R$180k/mes travada ha 6 meses.", "Carrossel"],
-  ["06", "Market Signal", "O problema raramente esta no trafego.", "Post unico"],
-  ["07", "The Shift", "Por que trocar de canal raramente resolve.", "Carrossel"],
-  ["08", "Pattern Signal", "3 padroes de operacoes que investem em anuncio sem aprender nada.", "Carrossel"],
-  ["09", "Inside Look", "Uma operacao de R$42k/mes com R$8k/mes em midia.", "Carrossel"],
-  ["10", "Operational Thinking", "Escalar antes de diagnosticar e a forma mais cara de aprender.", "Post unico"],
+  ["01", "Case Comentado", "Clube Carvao: de 1% para 7% de conversao sem aumentar verba.", "Carrossel"],
+  ["02", "Decisao de Campanha", "O ajuste de posicionamento que reduziu custo de MQL.", "Carrossel"],
+  ["03", "Funil Construido", "Como criamos qualificacao propria sem Respondi, Forms ou Typeform.", "Reel"],
+  ["04", "Relatorio Aberto", "O que um relatorio de Meta Ads mostra alem de CPL e CTR.", "Carrossel"],
+  ["05", "Negocio Real", "Por que alta gastronomia vende diferente de infoproduto generico.", "Post unico"],
+  ["06", "Antes/Depois", "A pagina prometia processo. O criativo prometia resultado. A venda travava ali.", "Carrossel"],
+  ["07", "Lead Quality", "Lead barato que nao responde no WhatsApp nao e lead barato.", "Post unico"],
+  ["08", "Bastidor CRM", "Como registrar motivo de perda muda o proximo teste da campanha.", "Reel"],
+  ["09", "Oferta e Intencao", "Quando mudar o foco da campanha vale mais que aumentar budget.", "Carrossel"],
+  ["10", "Prova Social", "O que Guto Ziani ensina sobre transformar oficio em educacional.", "Post unico"],
 ];
 
 const youtubeSeries = [
@@ -90,9 +90,9 @@ export default function ConteudoPage() {
       />
 
       <section className="mb-10 grid grid-cols-4 gap-4 max-xl:grid-cols-2 max-sm:grid-cols-1">
-        <Metric label="Posts prontos" value="10" hint="Lotes 1 e 2" />
-        <Metric label="Ideias Instagram" value="30" hint="Banco para briefar" />
-        <Metric label="Videos YouTube" value="20" hint="Pauta pronta" />
+        <Metric label="Posts base" value="10" hint="Prova antes de tese" />
+        <Metric label="Ideias Instagram" value="30" hint="Banco de provas" />
+        <Metric label="Videos YouTube" value="20" hint="Tela aberta" />
         <Metric label="CTA" value="Aplicacao" hint="Entrada unica" />
       </section>
 
@@ -102,7 +102,7 @@ export default function ConteudoPage() {
           <h2 className="mt-4 text-2xl">Nada nasce solto do documento master.</h2>
           <p className="mt-3 text-sm leading-relaxed text-[var(--muted)]">
             A producao deve sair dos documentos abaixo. Ideias novas entram no pipeline,
-            mas precisam virar brief com pilar, tese, CTA e fonte antes de ir para design.
+            mas precisam virar brief com caso, dado, decisao, CTA e fonte antes de ir para design.
           </p>
           <div className="mt-6 grid grid-cols-2 gap-3 max-md:grid-cols-1">
             {contentSources.map(([title, description, href]) => (
@@ -124,7 +124,7 @@ export default function ConteudoPage() {
         <Card>
           <Eyebrow>Regra editorial</Eyebrow>
           <p className="mt-4 border-l-2 border-[var(--gold)] pl-4 font-display text-3xl font-semibold leading-tight">
-            O post certo faz o ICP reconhecer o problema antes de receber a explicacao.
+            O post certo mostra uma decisao real antes de tentar ensinar uma tese.
           </p>
           <div className="mt-6 border-t border-white/10 pt-5">
             <Checklist items={rules} />
@@ -151,10 +151,10 @@ export default function ConteudoPage() {
       <section className="mb-12 grid grid-cols-[.9fr_1.1fr] gap-8 max-xl:grid-cols-1">
         <div>
           <Eyebrow>Pipeline</Eyebrow>
-          <h2 className="mt-4 text-2xl">Do sinal bruto ao post publicado.</h2>
+            <h2 className="mt-4 text-2xl">Do sinal bruto ao post publicado.</h2>
           <p className="mt-3 text-sm leading-relaxed text-[var(--muted)]">
             Essa e a estrutura minima para a area virar operacao: cada conteudo tem
-            dono, etapa e decisao de proximo movimento.
+            dono, fonte, prova e decisao de proximo movimento.
           </p>
         </div>
         <Table head={["Etapa", "Criterio de saida", "Dono"]} rows={pipeline} />
@@ -164,7 +164,7 @@ export default function ConteudoPage() {
         <div className="mb-6 flex flex-wrap items-end justify-between gap-4">
           <div>
             <Eyebrow>Backlog pronto</Eyebrow>
-            <h2 className="mt-4 text-2xl">10 posts prontos para design e publicacao.</h2>
+            <h2 className="mt-4 text-2xl">10 posts-base para transformar em publicacao.</h2>
           </div>
           <Badge tone="positive">Prontos para brief</Badge>
         </div>

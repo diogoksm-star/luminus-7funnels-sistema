@@ -6,7 +6,7 @@ import { Card, Cta, Eyebrow } from "@/components/ui";
 export const metadata: Metadata = {
   title: "Trabalhos e Provas",
   description:
-    "Portfolio de operacoes, provas sociais e trabalhos conduzidos por Diogo Kaleo antes e dentro da luminus.",
+    "Provas reais da luminus: campanhas, funis, paginas e ajustes que transformaram demanda em venda.",
 };
 
 const skills = [
@@ -43,18 +43,17 @@ export default function TrabalhosPage() {
         <div className="mx-auto max-w-6xl px-6 pb-24 pt-40 max-md:px-5 max-md:pb-16 max-md:pt-32">
           <Eyebrow>Trabalhos e provas sociais</Eyebrow>
           <h1 className="mt-6 max-w-4xl text-balance">
-            Operacoes que mostram o que acontece quando aquisicao, funil e dados
-            trabalham juntos.
+            Provas reais de onde a venda vazava e o que foi ajustado.
           </h1>
           <p className="mt-6 max-w-2xl text-lg leading-relaxed text-[var(--muted)]">
-            Esta pagina nao e a oferta da luminus. E o registro dos trabalhos,
-              nichos e provas que sustentam a tese: autoridade pratica e demanda
-              precisam de sistema para virar receita previsivel.
+            Campanhas, funis, paginas, leads e operacoes que mostram a mesma
+            tese na pratica: quando o caminho entre atencao e venda melhora, a
+            mesma demanda passa a valer mais.
           </p>
           <div className="mt-10 flex flex-wrap gap-3">
             <Cta href="#provas">Ver provas</Cta>
             <Cta href="/" variant="ghost">
-              Ver operacao luminus
+              Ver servicos
             </Cta>
           </div>
         </div>
@@ -86,24 +85,25 @@ export default function TrabalhosPage() {
       <section className="mx-auto max-w-6xl px-6 py-20 max-md:px-5">
         <div className="grid grid-cols-[0.8fr_1.2fr] gap-12 max-lg:grid-cols-1">
           <div>
-            <Eyebrow>Trajetoria</Eyebrow>
-            <h2 className="mt-4">Da operacao local a arquitetura de receita.</h2>
+          <Eyebrow>Trajetoria</Eyebrow>
+            <h2 className="mt-4">Aprendi no ponto onde o dinheiro some.</h2>
           </div>
           <div className="space-y-5 text-lg leading-relaxed text-[var(--muted)]">
             <p>
               Comecei em 2022 operando Meta Ads para negocios locais em Belem:
-              clinicas, imobiliarias, escolas e servicos. Ali aprendi o ciclo
-              completo na pratica: criativo, lead, conversao, venda e o ponto
-              onde tudo quebra.
+              clinicas, imobiliarias, escolas e servicos. Ali ficou claro que o
+              anuncio raramente era o unico problema. O dinheiro sumia entre
+              promessa, pagina, lead, atendimento e fechamento.
             </p>
             <p>
-              Depois migrei para mentorias, produtos educacionais, experiencias,
-              direct response, nutra e SaaS. Em cada projeto, o padrao se
-              repetia: o problema raramente era produto ou audiencia. Era falta
-              de sistema entre atencao, qualificacao e venda.
+              Depois vieram mentorias, produtos educacionais, experiencias,
+              direct response, nutra e SaaS. O padrao se repetia: quem ja tinha
+              algo real para vender nao precisava apenas aparecer mais. Precisava
+              parar de desperdiçar demanda.
             </p>
             <p className="border-l-2 border-[var(--gold)] pl-4 font-display text-2xl font-semibold leading-snug text-[var(--text)]">
-              O problema nunca era o produto. Era a ausencia de sistema.
+              O dado mais util quase nunca era o maior numero do relatorio. Era
+              o ponto exato onde a venda vazava.
             </p>
           </div>
         </div>
@@ -116,7 +116,7 @@ export default function TrabalhosPage() {
         <div className="mx-auto max-w-6xl px-6 py-20 max-md:px-5">
           <Eyebrow>Provas principais</Eyebrow>
           <h2 className="mt-4 max-w-3xl">
-            Uma amostra das operacoes que passaram pela minha mesa.
+            Cases com problema, ajuste e resultado.
           </h2>
           <div className="mt-10 grid grid-cols-3 gap-5 max-lg:grid-cols-2 max-md:grid-cols-1">
             {caseStudies.map((item) => (
@@ -155,6 +155,18 @@ export default function TrabalhosPage() {
                   <p className="mt-4 text-sm leading-relaxed text-[var(--muted)]">
                     {item.description}
                   </p>
+                  <div className="mt-5 space-y-3 border-t border-white/10 pt-4">
+                    {item.breakdown.map(([label, value]) => (
+                      <div key={`${item.name}-${label}`}>
+                        <div className="font-mono text-[0.62rem] uppercase tracking-[0.14em] text-[var(--gold-light)]">
+                          {label}
+                        </div>
+                        <p className="mt-1 text-xs leading-relaxed text-[var(--muted)]">
+                          {value}
+                        </p>
+                      </div>
+                    ))}
+                  </div>
                 </div>
               </Card>
             ))}
@@ -164,7 +176,9 @@ export default function TrabalhosPage() {
 
       <section className="mx-auto max-w-6xl px-6 py-20 max-md:px-5">
         <Eyebrow>Operacoes por categoria</Eyebrow>
-        <h2 className="mt-4 max-w-2xl">Mais que cases soltos.</h2>
+        <h2 className="mt-4 max-w-2xl">
+          A mesma logica aplicada em mercados diferentes.
+        </h2>
         <div className="mt-10 grid grid-cols-3 gap-5 max-lg:grid-cols-1">
           {operationGroups.map((group) => (
             <Card key={group.title}>
@@ -192,7 +206,7 @@ export default function TrabalhosPage() {
       <section className="border-y border-[var(--border)] bg-[var(--surface)]">
         <div className="mx-auto max-w-6xl px-6 py-20 max-md:px-5">
           <Eyebrow>Ferramentas</Eyebrow>
-          <h2 className="mt-4 max-w-2xl">O que uso para construir.</h2>
+          <h2 className="mt-4 max-w-2xl">O que entra na construcao.</h2>
           <div className="mt-10 grid grid-cols-3 gap-5 max-lg:grid-cols-2 max-md:grid-cols-1">
             {skills.map((skill, index) => (
               <Card key={skill.title} className="bg-[var(--bg)]">
@@ -213,17 +227,16 @@ export default function TrabalhosPage() {
         <div className="mx-auto max-w-6xl px-6 py-24 text-center max-md:px-5">
           <Eyebrow>luminus</Eyebrow>
           <h2 className="mx-auto mt-4 max-w-2xl text-balance">
-            Esses trabalhos viraram uma empresa: arquitetura de receita para
-            negocios de autoridade pratica.
+            Quer que a gente encontre o vazamento da sua operacao?
           </h2>
           <p className="mx-auto mt-4 max-w-xl text-sm leading-relaxed text-[var(--muted)]">
-            Se voce quer entender a operacao comercial da luminus, ela esta na
-            pagina principal. Aqui ficam os trabalhos que sustentam a tese.
+            Se voce ja tem oferta, demanda e sente que a venda nao acompanha o
+            potencial, o proximo passo e aplicar para diagnostico.
           </p>
           <div className="mt-8 flex justify-center gap-3 max-sm:flex-col">
             <Cta href="/">Ver servicos</Cta>
             <Cta href="/aplicar" variant="ghost">
-              Aplicar para diagnostico
+              Diagnosticar meu vazamento
             </Cta>
           </div>
         </div>
