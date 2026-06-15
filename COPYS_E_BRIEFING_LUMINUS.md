@@ -251,11 +251,15 @@ Eyebrow:
 
 Headline:
 
-> Para negocios de autoridade pratica que ja tem algo real para vender.
+> Para quem ja tem oferta, reputacao e demanda, mas ainda perde venda no caminho.
 
 Body:
 
-> Negocios que ja possuem reputacao, audiencia, indicacao, base propria ou demanda ativa, mas sentem que a venda nao acompanha o potencial da operacao.
+> Se voce vende um servico premium, experiencia, evento, mentoria, escola, comunidade ou produto educacional e sente que o interesse existe, mas a conversao nao acompanha, e aqui que a luminus entra.
+
+Nota de copy:
+
+> "Autoridade pratica" e uma definicao interna. Na pagina publica, preferir descrever o momento do cliente: oferta validada, reputacao, demanda ativa, interesse chegando e venda vazando.
 
 Formatos:
 

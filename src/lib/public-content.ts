@@ -1,5 +1,5 @@
 export const brandBeliefs = [
-  "Autoridade pratica sem caminho de venda vira conteudo.",
+  "Reputacao sem caminho de venda vira conteudo.",
   "Trafego sem sistema acelera vazamento.",
   "Crescimento sem infraestrutura gera caos.",
   "Lead barato que nao vira conversa custa caro.",
@@ -9,7 +9,7 @@ export const brandBeliefs = [
 export const fitSignals = [
   "Receita acima de R$30 mil/mes ou demanda consistente.",
   "Oferta validada com vendas recentes.",
-  "Autoridade pratica, reputacao ou audiencia em torno de um conhecimento vendavel.",
+  "Reputacao, audiencia ou demanda em torno de um conhecimento vendavel.",
   "Canal ativo: organico, pago, indicacao ou base propria.",
   "Disposicao para organizar processo comercial.",
   "Orcamento para fee + midia por 90 dias.",
@@ -323,7 +323,7 @@ export const caseStudies = [
       ["253k", "seguidores"],
     ],
     description:
-      "Autoridade pratica em gastronomia transformada em produto educacional, com operacao de aquisicao, campanha e leitura de conversao.",
+      "Reputacao em gastronomia transformada em produto educacional, com operacao de aquisicao, campanha e leitura de conversao.",
     breakdown: [
       ["Problema", "Transformar reputacao e audiencia em produto educacional."],
       ["Ajuste", "Oferta, campanha, pagina e leitura de conversao do lancamento."],
@@ -334,7 +334,7 @@ export const caseStudies = [
 
 export const operationGroups = [
   {
-    title: "Autoridade pratica e educacional",
+    title: "Reputacao e educacional",
     items: [
       ["Rafael Yorik", "Meta Ads, captacao de leads qualificados, funil completo e suporte estrategico ao fundador."],
       ["Raniere Oliveira", "Funis de captacao, automacao de comunicacao e roteiro estrategico."],
@@ -358,7 +358,7 @@ export const operationGroups = [
       ["Vital Health", "Operacao internacional de nutraceuticos com site, pixel e checkout construidos do zero."],
       ["Athena", "Aquisicao para SaaS e funil de conversao."],
       ["Esquematiza Ai", "DR com branding, landing page e configuracoes completas de campanha."],
-      ["Guto Ziani", "Produto educacional a partir de autoridade pratica em alta gastronomia."],
+      ["Guto Ziani", "Produto educacional a partir de reputacao real em alta gastronomia."],
     ],
   },
 ];
