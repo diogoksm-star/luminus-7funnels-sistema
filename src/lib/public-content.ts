@@ -24,35 +24,35 @@ export const disqualifiers = [
 ];
 
 export const painPoints = [
-  "O lead chega, pergunta preco e desaparece.",
-  "A campanha ate gera volume, mas o atendimento recebe gente sem contexto.",
-  "A pagina promete uma coisa, o WhatsApp precisa explicar tudo de novo.",
-  "Ninguem sabe quais criativos trazem oportunidade real e quais trazem curiosos.",
-  "O formulario coleta contato, mas nao separa quem tem fit de quem so estava olhando.",
-  "O relatorio mostra numero, mas nao mostra qual ajuste fazer no proximo ciclo.",
+  "O lead clica, mas a pagina nao prepara a conversa.",
+  "O formulario coleta contato, mas nao filtra intencao.",
+  "O WhatsApp comeca do zero e precisa reconstruir a venda inteira.",
+  "O atendimento perde contexto entre uma etapa e outra.",
+  "A campanha gera volume, mas nao separa curioso de oportunidade real.",
+  "Voce ve CPL, CTR, alcance e leads, mas continua sem saber o que ajustar.",
   "Mais verba entra antes da operacao provar que consegue converter melhor.",
 ];
 
 export const operationMap = [
   {
-    title: "Aquisicao",
-    body: "Meta, Google, orcamento, publico e intencao. A campanha precisa trazer a pessoa certa para a conversa certa.",
+    title: "Atrair intencao",
+    body: "Campanhas e criativos testam publicos, promessas e angulos para trazer gente com chance real de comprar.",
   },
   {
-    title: "Criativo",
-    body: "Pecas testam promessas e argumentos, nao apenas formatos. O criativo ja qualifica antes do clique.",
+    title: "Preparar a conversa",
+    body: "A pagina continua a promessa do anuncio, entrega contexto, prova valor e conduz para o proximo passo.",
   },
   {
-    title: "Pagina",
-    body: "A promessa do anuncio vira explicacao, prova, filtro e proximo passo claro.",
+    title: "Filtrar oportunidade",
+    body: "Formularios e fluxos ajudam a separar curiosidade de intencao comercial.",
   },
   {
-    title: "Tracking",
-    body: "Pixel, eventos, GA4 e funil mostram onde o resultado nasce, trava ou morre.",
+    title: "Medir o caminho",
+    body: "Pixel, eventos, GA4, CRM e funil mostram onde o resultado nasce, trava ou morre.",
   },
   {
-    title: "Proximo teste",
-    body: "O dado vira decisao: ajustar campanha, argumento, pagina, filtro, atendimento ou verba.",
+    title: "Decidir o proximo teste",
+    body: "O dado vira decisao: ajustar campanha, criativo, pagina, filtro, atendimento, follow-up ou verba.",
   },
 ];
 
@@ -64,11 +64,11 @@ export const fluxoPlans = [
     icp: "R$30-50k/mes",
     highlight: false,
     summary:
-      "Para negocio com uma oferta principal que precisa fazer campanha, pagina e atendimento conversarem melhor.",
+      "Para quem tem uma oferta principal e precisa descobrir qual promessa, publico e pagina conseguem gerar conversas comerciais de verdade.",
     bestFor: [
-      "Trafego ainda nao testado de forma estruturada",
-      "Uma oferta clara, sem campanha consistente",
-      "Primeira operacao recorrente com leitura real",
+      "Trafego ainda nao testado de forma estruturada.",
+      "Uma oferta clara, mas sem campanha consistente.",
+      "Primeira operacao recorrente com leitura real.",
     ],
     deliverables: [
       ["Aquisicao", "Gestao de 1 canal dominante"],
@@ -85,11 +85,11 @@ export const fluxoPlans = [
     icp: "R$40-100k/mes",
     highlight: true,
     summary:
-      "O plano default da casa. Para operacoes que ja recebem demanda e precisam transformar mais leads em oportunidades reais.",
+      "Para operacoes que ja recebem leads, mas precisam separar oportunidade real de curioso e transformar dados em decisao comercial.",
     bestFor: [
-      "Ja tem trafego, mas sem resultado consistente",
-      "Sabe que perde venda na pagina ou na conversa",
-      "Precisa parar de decidir no feeling",
+      "Quem ja tem trafego, mas nao tem resultado consistente.",
+      "Quem sabe que perde venda na pagina ou na conversa.",
+      "Quem precisa parar de decidir no feeling.",
     ],
     deliverables: [
       ["Aquisicao", "Gestao de 1 canal dominante"],
@@ -106,11 +106,12 @@ export const fluxoPlans = [
     icp: "R$80-200k/mes",
     highlight: false,
     summary:
-      "Para operacao madura: dois canais, duas ofertas ou time comercial que precisa receber lead com contexto.",
+      "Para operacoes com mais volume, mais canais ou time comercial, onde perder contexto entre anuncio e atendimento comeca a custar caro.",
     bestFor: [
-      "Opera Meta + Google ou duas ofertas simultaneas",
-      "Tem closer, atendimento ou time comercial",
-      "Precisa medir por canal, oferta e etapa",
+      "Quem opera Meta + Google.",
+      "Quem tem duas ofertas simultaneas.",
+      "Quem possui closer, atendimento ou time comercial.",
+      "Quem precisa medir por canal, oferta e etapa.",
     ],
     deliverables: [
       ["Aquisicao", "2 canais ou 2 ofertas em 1 canal"],
@@ -160,15 +161,15 @@ export const entrySteps = [
   },
   {
     title: "Diagnostico da operacao",
-    description: "Leitura de oferta, pagina, conta, criativos, dados e caminho de conversao.",
+    description: "Analisamos onde a venda pode estar escapando: anuncio, pagina, formulario, WhatsApp, CRM, follow-up ou dados.",
   },
   {
     title: "Proposta e escopo",
-    description: "FLUXO Essencial, Core ou Scale, definido pelo que precisa ser operado agora.",
+    description: "Indicamos o plano mais adequado: FLUXO Essencial, Core ou Scale.",
   },
   {
     title: "Onboarding e operacao",
-    description: "Acessos, briefing, setup de medicao, contas, paginas e primeiros ciclos de teste.",
+    description: "Entram acessos, briefing, setup de medicao, contas, paginas e primeiros ciclos de teste.",
   },
 ];
 

@@ -22,25 +22,37 @@ import {
 export const metadata: Metadata = {
   title: "Servicos",
   description:
-    "O lead chega. A venda precisa acompanhar. A luminus organiza campanha, pagina, qualificacao, atendimento e dados para negocios de autoridade pratica.",
+    "A luminus encontra onde sua venda esta vazando e organiza o caminho entre anuncio, pagina, formulario, WhatsApp, atendimento e decisao de compra.",
 };
 
 const bento = [
   {
-    label: "01 / Aquisicao",
-    title: "Campanhas que procuram intencao, nao apenas volume.",
-    body: "Meta e Google entram para descobrir qual publico, promessa e oferta trazem gente com chance real de comprar.",
+    label: "01 / Atrair intencao",
+    title: "Campanhas e criativos testam quem tem chance real de comprar.",
+    body: "Publicos, promessas e angulos sao testados para trazer gente com intencao, nao apenas volume.",
   },
   {
-    label: "02 / Conversao",
-    title: "Paginas que continuam a promessa do anuncio.",
-    body: "O clique nao pode cair em uma pagina generica. A promessa, a prova e o proximo passo precisam conversar.",
+    label: "02 / Preparar conversa",
+    title: "A pagina continua a promessa do anuncio.",
+    body: "Ela entrega contexto, prova valor, reduz duvida e conduz para um proximo passo claro.",
   },
   {
-    label: "03 / Inteligencia",
-    title: "Dados que mostram onde mexer no proximo ciclo.",
-    body: "Relatorio bom nao termina em print. Termina em decisao: pausar, ajustar, testar, escalar ou reconstruir.",
+    label: "03 / Decidir ajuste",
+    title: "O dado mostra o que corrigir no proximo ciclo.",
+    body: "O relatorio precisa dizer se o ajuste esta na campanha, pagina, filtro, atendimento, follow-up ou verba.",
   },
+];
+
+const audienceFormats = [
+  "Servicos premium.",
+  "Experiencias.",
+  "Eventos.",
+  "Consultorias.",
+  "Mentorias.",
+  "Escolas.",
+  "Comunidades.",
+  "Produtos educacionais.",
+  "Operacoes hibridas.",
 ];
 
 export default function ServicosPage() {
@@ -54,16 +66,26 @@ export default function ServicosPage() {
               O lead chega. A venda precisa acompanhar.
             </h1>
             <p className="mt-6 max-w-2xl text-lg leading-relaxed text-[var(--muted)]">
-              A luminus organiza campanha, pagina, qualificacao, WhatsApp e
-              dados para negocios de autoridade pratica pararem de perder
-              oportunidades no caminho.
+              Voce ja tem oferta, reputacao e gente demonstrando interesse. O
+              problema e que parte dessa demanda se perde entre o anuncio, a
+              pagina, o formulario, o WhatsApp, o atendimento e a decisao de
+              compra.
+            </p>
+            <p className="mt-4 max-w-2xl text-base leading-relaxed text-[var(--muted)]">
+              A luminus encontra onde sua venda esta vazando e organiza o
+              caminho para transformar atencao em conversa comercial com mais
+              clareza, contexto e previsibilidade.
             </p>
             <div className="mt-10 flex flex-wrap gap-3">
               <Cta href="/aplicar">Diagnosticar meu vazamento</Cta>
               <Cta href="#dor" variant="ghost">
-                Ver se minha operacao tem fit
+                Ver se meu gargalo e esse
               </Cta>
             </div>
+            <p className="mt-5 max-w-2xl text-xs leading-relaxed text-[var(--faint)]">
+              Para negocios com oferta validada, demanda ativa e operacao pronta
+              para ajustar aquisicao e conversao pelos proximos 90 dias.
+            </p>
             <div className="mt-8 flex flex-wrap gap-2">
               {[
                 "Oferta validada",
@@ -143,9 +165,29 @@ export default function ServicosPage() {
       <section id="dor" className="mx-auto max-w-6xl px-6 py-20 max-md:px-5">
         <Eyebrow>O problema real</Eyebrow>
         <h2 className="mt-4 max-w-3xl">
-          Se o lead chega e a venda nao acompanha, mais trafego pode so acelerar
-          o desperdicio.
+          Mais trafego nao resolve uma venda que vaza no caminho.
         </h2>
+        <div className="mt-8 grid grid-cols-6 gap-3 text-sm text-[var(--muted)] max-lg:grid-cols-2 max-sm:grid-cols-1">
+          {[
+            "O lead clica.",
+            "A pagina nao prepara.",
+            "O formulario nao filtra.",
+            "O WhatsApp comeca do zero.",
+            "O atendimento perde contexto.",
+            "O relatorio mostra numero, mas nao mostra decisao.",
+          ].map((step, index) => (
+            <Card key={step} className="bg-[var(--surface)] p-4">
+              <div className="font-mono text-[0.62rem] text-[var(--gold-light)]">
+                0{index + 1}
+              </div>
+              <div className="mt-3 leading-relaxed">{step}</div>
+            </Card>
+          ))}
+        </div>
+        <p className="mt-8 max-w-2xl text-sm leading-relaxed text-[var(--muted)]">
+          No fim, parece problema de trafego. Mas o dinheiro esta escapando
+          entre uma etapa e outra.
+        </p>
         <div className="mt-10 grid grid-cols-[1.2fr_0.8fr] gap-10 max-lg:grid-cols-1">
           <div className="space-y-3">
             {painPoints.map((pain, index) => (
@@ -162,11 +204,12 @@ export default function ServicosPage() {
           </div>
           <Card>
             <p className="text-lg leading-relaxed text-[var(--text)]">
-              A pergunta nao e apenas quanto custa o lead.
+              O lead chega sem intencao.
             </p>
             <p className="mt-4 text-sm leading-relaxed text-[var(--muted)]">
-              E se esse lead tinha intencao, entendeu a promessa, chegou no
-              atendimento com contexto e recebeu um proximo passo claro.
+              A campanha gera volume, mas nao separa curioso de oportunidade
+              real. A conversa comeca fria porque a pagina nao entrega contexto
+              suficiente e o WhatsApp precisa reconstruir a venda inteira.
             </p>
             <p className="mt-6 border-l-2 border-[var(--gold)] pl-4 font-display text-xl font-semibold leading-snug">
               Trafego sem sistema acelera vazamento. Lead sem qualificacao vira
@@ -177,21 +220,67 @@ export default function ServicosPage() {
       </section>
 
       <section className="border-y border-[var(--border)] bg-[var(--surface)]">
+        <div className="mx-auto grid max-w-6xl grid-cols-[0.8fr_1.2fr] gap-12 px-6 py-20 max-lg:grid-cols-1 max-md:px-5">
+          <div>
+            <Eyebrow>Para quem e</Eyebrow>
+            <h2 className="mt-4">
+              Para negocios de autoridade pratica que ja tem algo real para
+              vender.
+            </h2>
+            <p className="mt-5 text-sm leading-relaxed text-[var(--muted)]">
+              Negocios que ja possuem reputacao, audiencia, indicacao, base
+              propria ou demanda ativa, mas sentem que a venda nao acompanha o
+              potencial da operacao.
+            </p>
+          </div>
+          <div>
+            <div className="grid grid-cols-3 gap-3 max-md:grid-cols-1">
+              {audienceFormats.map((format) => (
+                <Card key={format} className="bg-[var(--bg)] p-4">
+                  <div className="text-sm font-semibold">{format}</div>
+                </Card>
+              ))}
+            </div>
+            <Card className="mt-5 bg-[var(--bg)]">
+              <div className="font-display text-xl font-semibold">
+                Voce pode estar nesse ponto se:
+              </div>
+              <div className="mt-5">
+                <Checklist
+                  items={[
+                    "O lead chega, pergunta preco e some.",
+                    "A campanha gera volume, mas o comercial recebe gente sem contexto.",
+                    "A pagina promete uma coisa e o atendimento precisa explicar tudo de novo.",
+                    "O formulario coleta contato, mas nao filtra intencao.",
+                    "O relatorio mostra numeros, mas nao mostra o proximo ajuste.",
+                    "Mais verba entra antes da operacao provar que consegue converter melhor.",
+                  ]}
+                />
+              </div>
+            </Card>
+          </div>
+        </div>
+      </section>
+
+      <section>
         <div className="mx-auto max-w-6xl px-6 py-20 max-md:px-5">
-          <Eyebrow>Como a luminus atua</Eyebrow>
+          <Eyebrow>O que a luminus faz</Eyebrow>
           <div className="grid grid-cols-[0.8fr_1.2fr] gap-12 max-lg:grid-cols-1">
             <div>
               <h2 className="mt-4">
-                A gente organiza o caminho que transforma interesse em conversa
-                comercial.
+                A gente ajusta o caminho inteiro da venda.
               </h2>
               <p className="mt-5 text-sm leading-relaxed text-[var(--muted)]">
-                Campanha, criativo, pagina, formulario, WhatsApp, CRM e
-                tracking precisam contar a mesma historia. Cada ciclo mostra o
-                que atraiu, o que travou e o que testar depois.
+                Nao e so gestao de anuncio. A luminus organiza campanha,
+                criativo, pagina, formulario, WhatsApp, CRM, tracking,
+                relatorio e proximo teste para que tudo conte a mesma historia.
+              </p>
+              <p className="mt-4 border-l-2 border-[var(--gold)] pl-4 text-sm leading-relaxed text-[var(--text)]">
+                Quando essas partes nao conversam, a venda vaza. Quando elas
+                trabalham juntas, a mesma demanda comeca a valer mais.
               </p>
             </div>
-            <div className="grid grid-cols-5 gap-3 max-lg:grid-cols-1">
+            <div className="grid grid-cols-5 gap-3 max-xl:grid-cols-1">
               {operationMap.map((step, index) => (
                 <Card key={step.title} className="bg-[var(--bg)] p-4">
                   <span className="font-mono text-[0.65rem] text-[var(--gold-light)]">
@@ -211,9 +300,15 @@ export default function ServicosPage() {
       <section className="mx-auto max-w-6xl px-6 py-20 max-md:px-5">
         <Eyebrow>Sistema FLUXO(TM)</Eyebrow>
         <h2 className="mt-4 max-w-3xl">
-          Antes de aumentar a verba, fazemos a operacao aprender quem vale a
-          pena procurar.
+          O FLUXO mostra quem vale buscar, onde a venda trava e o que ajustar
+          depois.
         </h2>
+        <p className="mt-5 max-w-2xl text-sm leading-relaxed text-[var(--muted)]">
+          Antes de aumentar verba, a operacao precisa aprender. O Sistema
+          FLUXO(TM) conecta campanha, criativo, pagina, formulario, WhatsApp,
+          CRM e dados para responder tres perguntas todo mes: quem veio, onde
+          travou e o que precisa mudar.
+        </p>
         <div className="mt-10 grid grid-cols-3 gap-5 max-lg:grid-cols-1">
           {bento.map((item) => (
             <Card key={item.label} interactive>
@@ -233,8 +328,9 @@ export default function ServicosPage() {
               Menos lead perdido. Mais decisao.
             </div>
             <p className="mt-2 text-sm text-black/70">
-              Canal, criativo, pagina, formulario, WhatsApp, CRM, relatorio e
-              proximo teste operando como um caminho unico.
+              A luminus nao entra para inflar lista de tarefas. Entra para
+              organizar um ciclo de aquisicao e conversao que mostre o que esta
+              atraindo, travando e precisando ser corrigido.
             </p>
           </div>
           <Cta href="/aplicar" variant="ghost" className="border-black/20 text-black hover:text-black">
@@ -318,9 +414,10 @@ export default function ServicosPage() {
           O plano certo depende do tamanho do vazamento.
         </h2>
         <p className="mt-4 max-w-2xl text-sm leading-relaxed text-[var(--muted)]">
-          Meta, Google, criativos, paginas e tracking sao partes da operacao. O
-          escopo certo depende do estagio, da oferta e da quantidade de frentes
-          que precisam rodar sem virar improviso.
+          Meta, Google, criativos, paginas, tracking e CRM sao partes da
+          operacao. Mas o escopo certo depende do estagio do negocio, da oferta,
+          do volume de demanda e da quantidade de frentes que precisam rodar sem
+          virar improviso.
         </p>
         <div className="mt-10 grid grid-cols-3 gap-5 max-lg:grid-cols-1">
           {fluxoPlans.map((plan) => (
@@ -382,9 +479,9 @@ export default function ServicosPage() {
               Projetos de Implementacao
             </div>
             <p className="mt-2 text-sm text-[var(--muted)]">
-              Quando o diagnostico revela que algo precisa ser construido -
-              oferta, landing page, tracking ou automacao - isso vira escopo
-              separado, com prazo e valor definidos.
+              Quando o vazamento exige construcao, vira projeto separado. As
+              vezes, o diagnostico mostra que algo precisa ser construido antes:
+              oferta, landing page, tracking ou automacao.
             </p>
             <div className="mt-5 grid grid-cols-4 gap-3 max-lg:grid-cols-2 max-md:grid-cols-1">
               {implementationProjects.map((project) => (
@@ -408,9 +505,10 @@ export default function ServicosPage() {
           <Eyebrow>Como funciona</Eyebrow>
           <h2 className="mt-4">Primeiro a gente entende o vazamento. Depois vem a proposta.</h2>
           <p className="mt-4 text-sm leading-relaxed text-[var(--muted)]">
-            Voce envia contexto, a luminus avalia fit e o diagnostico le oferta,
-            pagina, conta, criativos, dados e caminho comercial. A proposta vem
-            depois da leitura do gargalo.
+            Voce envia o contexto da operacao. A luminus avalia oferta, pagina,
+            conta, criativos, dados, atendimento e caminho comercial. Depois
+            disso, definimos se existe fit e qual escopo faz sentido para o
+            momento do negocio.
           </p>
           <Cta href="/aplicar" className="mt-8">
             Diagnosticar meu vazamento
@@ -425,9 +523,9 @@ export default function ServicosPage() {
             <Eyebrow>Compromisso</Eyebrow>
             <h2 className="mt-4">O que voce pode esperar da operacao.</h2>
             <p className="mt-4 text-sm leading-relaxed text-[var(--muted)]">
-              Nao e para quem esta comecando do zero. E para negocio com oferta
-              validada, demanda ativa e vontade real de parar de perder venda
-              por falta de processo.
+              A luminus nao e para quem esta comecando do zero. E para negocios
+              com oferta validada, demanda ativa e vontade real de parar de
+              perder venda por falta de processo.
             </p>
           </div>
           <div className="grid grid-cols-2 gap-5 max-md:grid-cols-1">
@@ -454,12 +552,17 @@ export default function ServicosPage() {
           <h2 className="mx-auto mt-4 max-w-2xl text-balance">
             Quer descobrir onde sua venda esta escapando?
           </h2>
+          <p className="mx-auto mt-4 max-w-2xl text-sm leading-relaxed text-[var(--muted)]">
+            Se voce ja tem oferta validada, demanda ativa e sente que a venda
+            nao acompanha o potencial da operacao, o proximo passo e aplicar
+            para diagnostico.
+          </p>
           <div className="mt-8 flex justify-center">
             <Cta href="/aplicar">Diagnosticar meu vazamento</Cta>
           </div>
           <p className="mt-4 text-xs text-[var(--faint)]">
-            Para negocios com oferta validada, R$30k-200k/mes e orcamento para
-            operar aquisicao por 90 dias.
+            Para negocios com oferta validada, faturamento entre R$30k e
+            R$200k/mes e orcamento para operar aquisicao com consistencia.
           </p>
         </div>
       </section>
