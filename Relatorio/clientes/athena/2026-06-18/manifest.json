@@ -1,0 +1,14 @@
+{
+  "slug": "athena-2026-06-18",
+  "client": "Athena",
+  "title": "Relatorio Athena - 2026-06-18",
+  "period": "16/06/2026 a 18/06/2026",
+  "reportDate": "2026-06-18",
+  "primaryReport": "relatorio/index.html",
+  "publication": {
+    "status": "interno",
+    "domain": "",
+    "suggestedDomain": "athena-2026-06-18.luminus.app"
+  },
+  "notes": "Relatorio gerado pela IA Luminus a partir dos arquivos brutos em fontes/."
+}
