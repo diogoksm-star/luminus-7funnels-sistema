@@ -1,0 +1,32 @@
+{
+  "slug": "guto-ziani-webinario-lancamento-2026-06-22",
+  "client": "Guto Ziani",
+  "title": "Relatorio Webinario e Lancamento Guto Ziani - 22/06/2026",
+  "period": "16/04/2026 a 22/06/2026",
+  "reportDate": "2026-06-22",
+  "primaryReport": "relatorio/index.html",
+  "publication": {
+    "status": "publicado",
+    "domain": "grupoluminus.com.br",
+    "suggestedDomain": "grupoluminus.com.br"
+  },
+  "notes": "Relatorio operacional para analisar webinario pago como captacao do lancamento de 23/06/2026. Imposto Meta considerado em 12,5% sobre o investimento exportado.",
+  "metrics": {
+    "spendWithoutTax": 25654.31,
+    "metaTaxRate": 0.125,
+    "metaTax": 3206.79,
+    "spendWithTax": 28861.1,
+    "entryProductSales": 179,
+    "entryProductRevenue": 15453.15,
+    "averageTicket": 86.33,
+    "currentResultWithTax": -13407.95,
+    "roasWithTax": 0.54,
+    "costPerEntrySaleWithTax": 161.24,
+    "launchDayOneTicket": 1997,
+    "launchFullTicket": 2997,
+    "dayOneBreakEvenSales": 7,
+    "fullTicketBreakEvenSales": 5,
+    "conservativeDayOneSales": 15,
+    "conservativeFullTicketSales": 10
+  }
+}
