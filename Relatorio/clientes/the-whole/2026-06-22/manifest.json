@@ -1,0 +1,36 @@
+{
+  "slug": "the-whole-2026-06-22",
+  "client": "The Whole",
+  "title": "Relatorio The Whole - 15/06 a 22/06/2026",
+  "period": "15/06/2026 a 22/06/2026",
+  "reportDate": "2026-06-22",
+  "primaryReport": "relatorio/index.html",
+  "publication": {
+    "status": "publicado",
+    "domain": "grupoluminus.com.br",
+    "suggestedDomain": "grupoluminus.com.br"
+  },
+  "notes": "Relatorio gerado pela IA Luminus a partir de campanhas, conjuntos e anuncios Meta Ads enviados pelo cliente.",
+  "tax": {
+    "provider": "Meta Ads Brasil",
+    "rate": 0.125,
+    "label": "Imposto Meta estimado",
+    "calculation": "spend_with_tax = spend_without_tax * 1.125",
+    "estimated": true
+  },
+  "metrics": {
+    "spend": 611.6,
+    "tax": 76.45,
+    "spendWithTax": 688.05,
+    "leads": 10,
+    "cpl": 61.16,
+    "cplWithTax": 68.81,
+    "impressions": 8124,
+    "reach": 6341,
+    "frequency": 1.28,
+    "cpm": 75.28,
+    "campaigns": 3,
+    "adsets": 3,
+    "ads": 36
+  }
+}
