@@ -1,0 +1,37 @@
+{
+  "slug": "clube-carvao-2026-06-23",
+  "client": "Clube Carvao",
+  "title": "Relatorio Clube Carvao - 15/06 a 22/06/2026",
+  "period": "15/06/2026 a 22/06/2026",
+  "reportDate": "2026-06-23",
+  "primaryReport": "relatorio/index.html",
+  "publication": {
+    "status": "publicado",
+    "domain": "grupoluminus.com.br",
+    "suggestedDomain": "grupoluminus.com.br"
+  },
+  "notes": "Relatorio gerado pela IA Luminus a partir de campanhas, conjuntos e anuncios Meta Ads em fontes/. Linha agregada sem nome no arquivo de anuncios foi removida dos rankings.",
+  "tax": {
+    "provider": "Meta Ads Brasil",
+    "rate": 0.125,
+    "label": "Imposto Meta estimado",
+    "calculation": "spend_with_tax = spend_without_tax * 1.125",
+    "estimated": true
+  },
+  "metrics": {
+    "spend": 1250.96,
+    "tax": 156.37,
+    "spendWithTax": 1407.33,
+    "results": 68,
+    "costPerResult": 18.4,
+    "linkClicks": 523,
+    "cpc": 2.39,
+    "impressions": 44744,
+    "reach": 26438,
+    "ctr": 1.17,
+    "cpm": 27.96,
+    "leadgenResults": 36,
+    "whatsappResults": 32,
+    "noResultSpend": 174.99
+  }
+}
