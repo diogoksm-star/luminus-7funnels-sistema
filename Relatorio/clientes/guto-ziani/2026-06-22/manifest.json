@@ -34,8 +34,6 @@
     "launchDayOneTicket": 1997,
     "launchFullTicket": 2997,
     "dayOneBreakEvenSales": 7,
-    "fullTicketBreakEvenSales": 5,
-    "conservativeDayOneSales": 17,
-    "conservativeFullTicketSales": 11
+    "fullTicketBreakEvenSales": 5
   }
 }
