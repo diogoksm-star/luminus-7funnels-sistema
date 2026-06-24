@@ -1,0 +1,29 @@
+{
+  "slug": "highclass-2026-06-24",
+  "client": "Highclass",
+  "title": "Relatorio Highclass - 15/06 a 23/06/2026",
+  "period": "15/06/2026 a 23/06/2026",
+  "reportDate": "2026-06-24",
+  "primaryReport": "relatorio/index.html",
+  "publication": {
+    "status": "publicado",
+    "domain": "grupoluminus.com.br",
+    "suggestedDomain": "grupoluminus.com.br"
+  },
+  "notes": "Relatorio gerado pela IA Luminus a partir de Meta Ads e aplicacoes em fontes/. Pontuacao de formulario veio zerada; foi criada leitura de prioridade aparente para triagem operacional.",
+  "metrics": {
+    "spend": 664.78,
+    "results": 1643,
+    "followers": 62,
+    "costPerResult": 0.4,
+    "costPerFollower": 10.72,
+    "formsConversions": 10,
+    "formsSpend": 456.71,
+    "formsCPA": 45.67,
+    "applications": 37,
+    "completeApplications": 15,
+    "priorityHigh": 7,
+    "priorityMedium": 2,
+    "alerts": 26
+  }
+}
