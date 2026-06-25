@@ -357,7 +357,7 @@ export default function ServicosPage() {
                     src={item.image}
                     alt={item.name}
                     fill
-                    className="object-cover object-top"
+                    className="object-cover object-[center_12%]"
                     sizes="(max-width: 768px) 100vw, (max-width: 1024px) 50vw, 33vw"
                   />
                   {item.status && (
