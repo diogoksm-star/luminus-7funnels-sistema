@@ -343,7 +343,7 @@ export default function ServicosPage() {
         <div className="mx-auto max-w-6xl px-6 py-20 max-md:px-5">
           <Eyebrow>Provas sociais</Eyebrow>
           <h2 className="mt-4 max-w-3xl">
-            Provas de negocios que ja tinham algo real para vender.
+            Resultados de operacoes que precisavam converter melhor a demanda.
           </h2>
           <p className="mt-4 max-w-2xl text-sm leading-relaxed text-[var(--muted)]">
             O trabalho muda conforme o vazamento: campanha, promessa, pagina,
@@ -351,25 +351,22 @@ export default function ServicosPage() {
           </p>
           <div className="mt-10 grid grid-cols-3 gap-5 max-lg:grid-cols-2 max-md:grid-cols-1">
             {caseStudies.slice(0, 6).map((item) => (
-              <Card key={item.name} className="overflow-hidden p-0">
-                <div className="relative aspect-[4/3]">
+              <Card key={item.name} className="flex h-full flex-col overflow-hidden p-0">
+                <div className="relative aspect-[16/10] overflow-hidden border-b border-white/10 bg-black">
                   <Image
                     src={item.image}
                     alt={item.name}
                     fill
-                    className="object-cover"
-                    sizes="(max-width: 768px) 100vw, 33vw"
+                    className="object-contain p-2"
+                    sizes="(max-width: 768px) 100vw, (max-width: 1024px) 50vw, 33vw"
                   />
                   {item.status && (
                     <span className="absolute right-3 top-3 rounded-full border border-emerald-400/30 bg-emerald-400/10 px-3 py-1 text-[0.65rem] font-semibold uppercase tracking-[0.12em] text-emerald-300 backdrop-blur">
                       {item.status}
                     </span>
                   )}
-                  <span className="absolute bottom-3 left-3 rounded-md border border-[var(--border)] bg-black/80 px-2 py-1 font-mono text-[0.6rem] uppercase tracking-[0.18em] text-[var(--muted)]">
-                    Instagram
-                  </span>
                 </div>
-                <div className="p-5">
+                <div className="flex flex-1 flex-col p-5">
                   <div className="text-xs uppercase tracking-[0.16em] text-[var(--muted)]">
                     {item.segment}
                   </div>
