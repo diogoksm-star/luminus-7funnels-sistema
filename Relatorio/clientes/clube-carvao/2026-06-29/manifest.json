@@ -1,0 +1,14 @@
+{
+  "slug": "clube-carvao-2026-06-29",
+  "client": "Clube Carvão",
+  "title": "Relatorio Clube Carvão - 2026-06-29",
+  "period": "15/06/2026 a 29/06/2026",
+  "reportDate": "2026-06-29",
+  "primaryReport": "relatorio/index.html",
+  "publication": {
+    "status": "interno",
+    "domain": "",
+    "suggestedDomain": "clube-carvao-2026-06-29.luminus.app"
+  },
+  "notes": "Relatorio gerado pela IA Luminus a partir dos arquivos brutos em fontes/."
+}
