@@ -10,6 +10,10 @@ const contentTypes: Record<string, string> = {
   ".tsv": "text/tab-separated-values; charset=utf-8",
   ".xls": "application/vnd.ms-excel",
   ".xlsx": "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
+  ".jpg": "image/jpeg",
+  ".jpeg": "image/jpeg",
+  ".png": "image/png",
+  ".webp": "image/webp",
 };
 
 export async function GET(
