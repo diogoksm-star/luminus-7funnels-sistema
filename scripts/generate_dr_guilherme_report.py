@@ -315,24 +315,59 @@ def table(headers: list[str], rows: list[list[str]], classes: list[str] | None =
     return f"<div class='table-wrap'><table><thead><tr>{head}</tr></thead><tbody>{''.join(body)}</tbody></table></div>"
 
 
+def donut(label: str, value: float, total: float, center: str, note: str, color: str = "#b58a32") -> str:
+    degrees = 0 if not total else value / total * 360
+    return (
+        "<div class='donut-card'>"
+        f"<div class='donut' style='background:conic-gradient({color} 0 {degrees:.1f}deg,#eadcc9 {degrees:.1f}deg 360deg)'>"
+        f"<span>{html.escape(center)}</span></div>"
+        f"<strong>{html.escape(label)}</strong><small>{html.escape(note)}</small>"
+        "</div>"
+    )
+
+
+def split_bar(items: list[tuple[str, float, str]]) -> str:
+    total = sum(value for _, value, _ in items) or 1
+    segments = "".join(
+        f"<i style='width:{value / total * 100:.2f}%;background:{color}' title='{html.escape(label)}'></i>"
+        for label, value, color in items
+    )
+    legend = "".join(
+        f"<span><b style='background:{color}'></b>{html.escape(label)}: {br_money(value)}</span>"
+        for label, value, color in items
+    )
+    return f"<div class='split-bar'>{segments}</div><div class='legend'>{legend}</div>"
+
+
 def build_report() -> str:
     pre = summarize_ads(read_xlsx("pre"))
     post = summarize_ads(read_xlsx("post"))
     campaigns = summarize_campaigns(read_xlsx("campaigns"))
     google = read_google_report()
     videos = prepare_videos(pre, post)
+    conversion_videos = [video for video in videos if video["results"] > 0]
 
     meta_lead = campaigns["lead_campaign"]
     meta_eng = campaigns["engagement_campaign"]
     combined_investment = campaigns["spend"] + google["investment"]
     combined_actions = (meta_lead["results"] if meta_lead else 0) + google["conversions"]
     blended_cpa = combined_investment / combined_actions if combined_actions else None
+    meta_test_spend = meta_lead["spend"] if meta_lead else 0
+    meta_eng_spend = meta_eng["spend"] if meta_eng else 0
+    pre_share = pre["spend"] / meta_test_spend * 100 if meta_test_spend else 0
+    post_share = post["spend"] / meta_test_spend * 100 if meta_test_spend else 0
+    google_share = google["investment"] / combined_investment * 100 if combined_investment else 0
+    meta_share = campaigns["spend"] / combined_investment * 100 if combined_investment else 0
 
     pre_post_rows = [
-        ["Pre ajuste de publico", br_money(pre["spend"]), br_int(pre["results"]), br_money(pre["cpl"]), br_int(pre["clicks"]), br_pct(pre["ctr"]), br_int(pre["lp"])],
-        ["Pos ajuste de publico", br_money(post["spend"]), br_int(post["results"]), br_money(post["cpl"]), br_int(post["clicks"]), br_pct(post["ctr"]), br_int(post["lp"])],
+        ["Pre ajuste de publico", br_money(pre["spend"]), br_pct(pre_share), br_int(pre["results"]), br_money(pre["cpl"]), br_int(pre["clicks"]), br_pct(pre["ctr"]), br_int(pre["lp"]), br_pct(pre["results"] / pre["lp"] * 100 if pre["lp"] else None)],
+        ["Pos ajuste de publico", br_money(post["spend"]), br_pct(post_share), br_int(post["results"]), br_money(post["cpl"]), br_int(post["clicks"]), br_pct(post["ctr"]), br_int(post["lp"]), br_pct(post["results"] / post["lp"] * 100 if post["lp"] else None)],
     ]
     pre_post_classes = ["good" if pre["results"] > post["results"] else "", "warn"]
+    meta_spend_rows = [
+        ["[TESTE DE CRIATIVOS] [LV01]", br_money(meta_test_spend), br_pct(meta_test_spend / campaigns["spend"] * 100 if campaigns["spend"] else None), "Conversao / lead pixel", br_int(meta_lead["results"] if meta_lead else 0), br_money(meta_lead["cpr"] if meta_lead else None)],
+        ["[AQUECIMENTO]", br_money(meta_eng_spend), br_pct(meta_eng_spend / campaigns["spend"] * 100 if campaigns["spend"] else None), "Engajamento / aquecimento", br_int(meta_eng["results"] if meta_eng else 0), br_money(meta_eng["cpr"] if meta_eng else None)],
+    ]
 
     campaign_rows = []
     for row in campaigns["rows"]:
@@ -383,9 +418,9 @@ def build_report() -> str:
             br_pct(row["ctr"]),
         ])
 
-    max_video_leads = max([v["results"] for v in videos] + [1])
+    max_video_leads = max([v["results"] for v in conversion_videos] + [1])
     video_cards = []
-    for video in videos:
+    for video in conversion_videos:
         state = "good" if video["results"] else ("warn" if video["spend"] else "bad")
         status = "Gerou lead" if video["results"] else ("Rodou sem lead" if video["spend"] else "Sem gasto identificado")
         video_cards.append(
@@ -407,6 +442,33 @@ def build_report() -> str:
     aggregated_rank = sorted(aggregated_ads.items(), key=lambda item: item[1], reverse=True)[:8]
     max_meta_ads = max([value for _, value in aggregated_rank] + [1])
     meta_bars = "".join(bar(value, max_meta_ads, name, "#d5b453") for name, value in aggregated_rank)
+    channel_donuts = (
+        donut("Meta Ads", campaigns["spend"], combined_investment, br_pct(meta_share), f"{br_money(campaigns['spend'])} do total", "#b58a32")
+        + donut("Google Ads", google["investment"], combined_investment, br_pct(google_share), f"{br_money(google['investment'])} do total", "#1d4ed8")
+    )
+    meta_spend_split = split_bar([
+        ("Teste de criativos", meta_test_spend, "#b58a32"),
+        ("Aquecimento", meta_eng_spend, "#f4d98d"),
+    ])
+    meta_phase_split = split_bar([
+        ("Pre ajuste", pre["spend"], "#0e8f62"),
+        ("Pos ajuste", post["spend"], "#1d4ed8"),
+    ])
+    google_spend_split = split_bar([
+        ("Protese procedimento", 256.75, "#8a6a2a"),
+        ("Protese DE pausado", 170.97, "#b42318"),
+        ("Preenchimento estetico", 150.33, "#d5b453"),
+        ("Preenchimento tecnica", 66.63, "#0e8f62"),
+        ("Marca", 20.35, "#1d4ed8"),
+    ])
+    meta_funnel = (
+        "<div class='funnel'>"
+        f"<div><span>Impressoes</span><strong>{br_int(meta_lead['impressions'] if meta_lead else 0)}</strong></div>"
+        f"<div><span>Cliques</span><strong>{br_int(meta_lead['clicks'] if meta_lead else 0)}</strong></div>"
+        f"<div><span>LP views</span><strong>{br_int(meta_lead['lp'] if meta_lead else 0)}</strong></div>"
+        f"<div><span>Leads</span><strong>{br_int(meta_lead['results'] if meta_lead else 0)}</strong></div>"
+        "</div>"
+    )
 
     html_doc = f"""<!doctype html>
 <html lang="pt-BR">
@@ -416,86 +478,93 @@ def build_report() -> str:
 <title>Relatorio Dr. Guilherme Braga - Performance Multicanal</title>
 <style>
 :root{{--bg:#f4efe7;--paper:#fffaf2;--ink:#17120d;--muted:#756a5d;--line:#e2d4bd;--gold:#b58a32;--gold2:#f4d98d;--green:#0e8f62;--red:#b42318;--blue:#1d4ed8;--dark:#15110d}}
-*{{box-sizing:border-box}}body{{margin:0;background:var(--bg);font-family:Inter,Segoe UI,Arial,sans-serif;color:var(--ink);font-size:14px;line-height:1.55}}.hero{{min-height:440px;padding:58px 52px;background:radial-gradient(circle at 72% 18%,rgba(244,217,141,.42),transparent 28%),linear-gradient(135deg,#100d0a,#2e2116 54%,#78522b);color:#fff;position:relative;overflow:hidden}}.hero:after{{content:"";position:absolute;inset:0;background-image:linear-gradient(rgba(255,255,255,.04) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.04) 1px,transparent 1px);background-size:54px 54px;opacity:.55}}.hero>*{{position:relative;z-index:1}}.badge{{display:inline-block;background:var(--gold2);color:#17120d;font-size:10px;font-weight:900;letter-spacing:.16em;text-transform:uppercase;padding:7px 12px;border-radius:999px;margin-bottom:22px}}h1{{font-size:64px;max-width:980px;line-height:.92;letter-spacing:-.06em;margin:0 0 20px}}h1 span{{color:var(--gold2)}}.hero p{{max-width:860px;color:rgba(255,255,255,.74);font-size:17px;margin:0 0 28px}}.hero-grid{{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;max-width:1050px}}.hero-card{{background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.16);backdrop-filter:blur(16px);border-radius:22px;padding:16px}}.hero-card span{{display:block;color:rgba(255,255,255,.48);font-size:10px;text-transform:uppercase;letter-spacing:.13em;font-weight:900}}.hero-card strong{{display:block;color:var(--gold2);font-size:26px;letter-spacing:-.04em}}main{{max-width:1280px;margin:auto;padding:34px 24px}}section{{margin-bottom:38px}}.head{{display:flex;gap:12px;align-items:flex-start;border-bottom:2px solid var(--line);padding-bottom:14px;margin-bottom:18px}}.num{{width:34px;height:34px;border-radius:11px;background:#17120d;color:white;display:grid;place-items:center;font-weight:950;flex:0 0 auto}}.title{{font-size:22px;font-weight:950;letter-spacing:-.03em}}.sub{{font-size:12px;color:var(--muted);max-width:840px}}.grid{{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}}.two{{display:grid;grid-template-columns:1fr 1fr;gap:16px}}.kpi,.panel{{background:var(--paper);border:1px solid var(--line);border-radius:20px;padding:18px;box-shadow:0 1px 7px rgba(0,0,0,.04)}}.kpi{{border-top:4px solid var(--gold)}}.kpi.good{{border-top-color:var(--green)}}.kpi.bad{{border-top-color:var(--red)}}.kpi.blue{{border-top-color:var(--blue)}}.kpi span{{display:block;color:var(--muted);font-size:10px;text-transform:uppercase;letter-spacing:.1em;font-weight:950;margin-bottom:6px}}.kpi strong{{display:block;font-size:28px;letter-spacing:-.045em}}.kpi small{{color:var(--muted)}}.callout{{background:#17120d;color:rgba(255,255,255,.75);border-radius:24px;padding:22px;border:1px solid rgba(255,255,255,.1)}}.callout strong{{color:var(--gold2)}}.table-wrap{{overflow:auto;background:var(--paper);border:1px solid var(--line);border-radius:18px}}table{{width:100%;border-collapse:collapse;min-width:860px}}th{{background:#17120d;color:rgba(255,255,255,.78);font-size:10px;letter-spacing:.07em;text-transform:uppercase;text-align:left;padding:10px}}td{{padding:10px;border-bottom:1px solid #eadcc8;vertical-align:top;color:#42372e}}td small{{display:block;color:var(--muted);font-size:10px;text-transform:uppercase;letter-spacing:.08em}}tr.good td{{background:#ecfdf5}}tr.warn td{{background:#fff8e5}}tr.bad td{{background:#fff0f0}}.bar-row{{display:grid;grid-template-columns:210px 1fr 70px;gap:12px;align-items:center;margin:10px 0}}.bar-row span{{font-weight:800;font-size:12px}}.bar-row div{{height:12px;background:#ede0cf;border-radius:999px;overflow:hidden}}.bar-row i{{display:block;height:100%;border-radius:999px}}.bar-row b{{text-align:right}}.creative-grid{{display:grid;grid-template-columns:repeat(5,1fr);gap:16px}}.creative{{background:var(--paper);border:1px solid var(--line);border-radius:20px;overflow:hidden;box-shadow:0 1px 7px rgba(0,0,0,.05)}}.creative video{{width:100%;aspect-ratio:9/16;object-fit:cover;background:#111;display:block}}.creative-body{{padding:12px}}.creative-body strong{{display:block;font-size:13px}}.creative-body small{{display:block;color:var(--muted);font-size:10px;margin:4px 0 9px;line-height:1.35}}.creative-meta{{display:flex;flex-wrap:wrap;gap:5px}}.creative-meta span,.creative-meta b{{font-size:10px;border:1px solid #eadcc9;border-radius:999px;padding:3px 7px;background:#fff6e9;color:#4a3927}}.creative-meta b.good{{background:#ecfdf5;border-color:#bbf7d0;color:#065f46}}.creative-meta b.warn{{background:#fff8e5;border-color:#f5d98a;color:#7c4a03}}.creative-meta b.bad{{background:#fff0f0;border-color:#ffd1d1;color:#9f1239}}.mini-meter{{height:7px;background:#eadcc9;border-radius:99px;overflow:hidden;margin-bottom:9px}}.mini-meter i{{display:block;height:100%;background:linear-gradient(90deg,#b58a32,#f4d98d)}}.timeline{{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}}.step{{background:var(--paper);border:1px solid var(--line);border-radius:20px;padding:18px}}.step b{{display:inline-grid;place-items:center;width:32px;height:32px;border-radius:99px;background:#17120d;color:var(--gold2);margin-bottom:10px}}footer{{background:#17120d;color:rgba(255,255,255,.58);text-align:center;padding:18px;font-size:11px}}@media(max-width:1100px){{.grid,.hero-grid{{grid-template-columns:repeat(2,1fr)}}.two,.timeline{{grid-template-columns:1fr}}.creative-grid{{grid-template-columns:repeat(2,1fr)}}h1{{font-size:48px}}}}@media(max-width:640px){{.hero{{padding:42px 20px}}main{{padding:22px 12px}}.grid,.hero-grid,.creative-grid{{grid-template-columns:1fr}}h1{{font-size:38px}}.bar-row{{grid-template-columns:1fr}}}}
+*{{box-sizing:border-box}}body{{margin:0;background:var(--bg);font-family:Inter,Segoe UI,Arial,sans-serif;color:var(--ink);font-size:14px;line-height:1.55}}.hero{{min-height:440px;padding:58px 52px;background:radial-gradient(circle at 72% 18%,rgba(244,217,141,.42),transparent 28%),linear-gradient(135deg,#100d0a,#2e2116 54%,#78522b);color:#fff;position:relative;overflow:hidden}}.hero:after{{content:"";position:absolute;inset:0;background-image:linear-gradient(rgba(255,255,255,.04) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.04) 1px,transparent 1px);background-size:54px 54px;opacity:.55}}.hero>*{{position:relative;z-index:1}}.badge{{display:inline-block;background:var(--gold2);color:#17120d;font-size:10px;font-weight:900;letter-spacing:.16em;text-transform:uppercase;padding:7px 12px;border-radius:999px;margin-bottom:22px}}h1{{font-size:64px;max-width:980px;line-height:.92;letter-spacing:-.06em;margin:0 0 20px}}h1 span{{color:var(--gold2)}}.hero p{{max-width:860px;color:rgba(255,255,255,.74);font-size:17px;margin:0 0 28px}}.hero-grid{{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;max-width:1050px}}.hero-card{{background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.16);backdrop-filter:blur(16px);border-radius:22px;padding:16px}}.hero-card span{{display:block;color:rgba(255,255,255,.48);font-size:10px;text-transform:uppercase;letter-spacing:.13em;font-weight:900}}.hero-card strong{{display:block;color:var(--gold2);font-size:26px;letter-spacing:-.04em}}main{{max-width:1280px;margin:auto;padding:34px 24px}}section{{margin-bottom:38px}}.head{{display:flex;gap:12px;align-items:flex-start;border-bottom:2px solid var(--line);padding-bottom:14px;margin-bottom:18px}}.num{{width:34px;height:34px;border-radius:11px;background:#17120d;color:white;display:grid;place-items:center;font-weight:950;flex:0 0 auto}}.title{{font-size:22px;font-weight:950;letter-spacing:-.03em}}.sub{{font-size:12px;color:var(--muted);max-width:840px}}.grid{{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}}.two{{display:grid;grid-template-columns:1fr 1fr;gap:16px}}.kpi,.panel,.donut-card{{background:var(--paper);border:1px solid var(--line);border-radius:20px;padding:18px;box-shadow:0 1px 7px rgba(0,0,0,.04)}}.kpi{{border-top:4px solid var(--gold)}}.kpi.good{{border-top-color:var(--green)}}.kpi.bad{{border-top-color:var(--red)}}.kpi.blue{{border-top-color:var(--blue)}}.kpi span{{display:block;color:var(--muted);font-size:10px;text-transform:uppercase;letter-spacing:.1em;font-weight:950;margin-bottom:6px}}.kpi strong{{display:block;font-size:28px;letter-spacing:-.045em}}.kpi small{{color:var(--muted)}}.callout{{background:#17120d;color:rgba(255,255,255,.75);border-radius:24px;padding:22px;border:1px solid rgba(255,255,255,.1)}}.callout strong{{color:var(--gold2)}}.chart-row{{display:grid;grid-template-columns:280px 1fr;gap:16px;align-items:stretch}}.donut-wrap{{display:grid;grid-template-columns:1fr 1fr;gap:14px}}.donut-card strong{{display:block;margin-top:10px}}.donut-card small{{color:var(--muted)}}.donut{{width:132px;height:132px;border-radius:50%;display:grid;place-items:center;position:relative;margin:auto}}.donut:after{{content:"";position:absolute;width:76px;height:76px;border-radius:50%;background:var(--paper)}}.donut span{{position:relative;z-index:1;font-weight:950;font-size:18px}}.split-bar{{height:24px;border-radius:999px;overflow:hidden;background:#eadcc9;display:flex;margin:12px 0}}.split-bar i{{display:block;height:100%}}.legend{{display:flex;gap:8px;flex-wrap:wrap;color:var(--muted);font-size:11px}}.legend span{{display:flex;gap:5px;align-items:center}}.legend b{{width:9px;height:9px;border-radius:99px;display:inline-block}}.funnel{{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}}.funnel div{{background:#17120d;color:white;border-radius:16px;padding:14px;position:relative}}.funnel div:after{{content:"";position:absolute;right:-13px;top:50%;width:18px;height:2px;background:#c8a24a}}.funnel div:last-child:after{{display:none}}.funnel span{{display:block;color:rgba(255,255,255,.52);font-size:10px;text-transform:uppercase;letter-spacing:.1em}}.funnel strong{{font-size:24px;color:var(--gold2)}}.table-wrap{{overflow:auto;background:var(--paper);border:1px solid var(--line);border-radius:18px}}table{{width:100%;border-collapse:collapse;min-width:860px}}th{{background:#17120d;color:rgba(255,255,255,.78);font-size:10px;letter-spacing:.07em;text-transform:uppercase;text-align:left;padding:10px}}td{{padding:10px;border-bottom:1px solid #eadcc8;vertical-align:top;color:#42372e}}td small{{display:block;color:var(--muted);font-size:10px;text-transform:uppercase;letter-spacing:.08em}}tr.good td{{background:#ecfdf5}}tr.warn td{{background:#fff8e5}}tr.bad td{{background:#fff0f0}}.bar-row{{display:grid;grid-template-columns:210px 1fr 70px;gap:12px;align-items:center;margin:10px 0}}.bar-row span{{font-weight:800;font-size:12px}}.bar-row div{{height:12px;background:#ede0cf;border-radius:999px;overflow:hidden}}.bar-row i{{display:block;height:100%;border-radius:999px}}.bar-row b{{text-align:right}}.creative-grid{{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}}.creative{{background:var(--paper);border:1px solid var(--line);border-radius:20px;overflow:hidden;box-shadow:0 1px 7px rgba(0,0,0,.05)}}.creative video{{width:100%;aspect-ratio:9/16;object-fit:cover;background:#111;display:block}}.creative-body{{padding:12px}}.creative-body strong{{display:block;font-size:13px}}.creative-body small{{display:block;color:var(--muted);font-size:10px;margin:4px 0 9px;line-height:1.35}}.creative-meta{{display:flex;flex-wrap:wrap;gap:5px}}.creative-meta span,.creative-meta b{{font-size:10px;border:1px solid #eadcc9;border-radius:999px;padding:3px 7px;background:#fff6e9;color:#4a3927}}.creative-meta b.good{{background:#ecfdf5;border-color:#bbf7d0;color:#065f46}}.creative-meta b.warn{{background:#fff8e5;border-color:#f5d98a;color:#7c4a03}}.creative-meta b.bad{{background:#fff0f0;border-color:#ffd1d1;color:#9f1239}}.mini-meter{{height:7px;background:#eadcc9;border-radius:99px;overflow:hidden;margin-bottom:9px}}.mini-meter i{{display:block;height:100%;background:linear-gradient(90deg,#b58a32,#f4d98d)}}.timeline{{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}}.step{{background:var(--paper);border:1px solid var(--line);border-radius:20px;padding:18px}}.step b{{display:inline-grid;place-items:center;width:32px;height:32px;border-radius:99px;background:#17120d;color:var(--gold2);margin-bottom:10px}}footer{{background:#17120d;color:rgba(255,255,255,.58);text-align:center;padding:18px;font-size:11px}}@media(max-width:1100px){{.grid,.hero-grid,.donut-wrap{{grid-template-columns:repeat(2,1fr)}}.two,.timeline,.chart-row{{grid-template-columns:1fr}}.creative-grid{{grid-template-columns:repeat(2,1fr)}}h1{{font-size:48px}}}}@media(max-width:640px){{.hero{{padding:42px 20px}}main{{padding:22px 12px}}.grid,.hero-grid,.creative-grid,.donut-wrap,.funnel{{grid-template-columns:1fr}}h1{{font-size:38px}}.bar-row{{grid-template-columns:1fr}}.funnel div:after{{display:none}}}}
 </style>
 </head>
 <body>
 <header class="hero">
   <span class="badge">Luminus Reports</span>
-  <h1>Dr. Guilherme Braga <span>performance multicanal</span></h1>
-  <p>Relatorio de apresentação com Facebook Ads em duas fases de criativos/publico e leitura complementar de Google Ads Search para procedimentos de urologia e andrologia.</p>
+  <h1>Dr. Guilherme Braga <span>performance por canal</span></h1>
+  <p>Relatorio de apresentacao separado por canal: primeiro Facebook/Meta Ads com pre e pos ajuste de publico, depois Google Ads Search com leitura de demanda ativa e WhatsApp.</p>
   <div class="hero-grid">
     <div class="hero-card"><span>Investimento total lido</span><strong>{br_money(combined_investment)}</strong></div>
-    <div class="hero-card"><span>Acoes rastreadas</span><strong>{br_int(combined_actions)}</strong></div>
-    <div class="hero-card"><span>CPA blended</span><strong>{br_money(blended_cpa)}</strong></div>
-    <div class="hero-card"><span>Criativos em video</span><strong>{len(videos)}</strong></div>
+    <div class="hero-card"><span>Meta Ads</span><strong>{br_money(campaigns["spend"])}</strong></div>
+    <div class="hero-card"><span>Google Ads</span><strong>{br_money(google["investment"])}</strong></div>
+    <div class="hero-card"><span>Videos com conversao</span><strong>{len(conversion_videos)}</strong></div>
   </div>
 </header>
 <main>
   <section>
-    <div class="head"><div class="num">1</div><div><div class="title">Visao geral</div><div class="sub">Separando objetivos: Meta gerou leads via pixel e engajamento; Google Search gerou cliques em WhatsApp a partir de demanda ativa.</div></div></div>
-    <div class="grid">
-      {kpi("Meta Ads - investimento", br_money(campaigns["spend"]), "R$ 320,40 em teste de criativos + R$ 34,07 aquecimento")}
-      {kpi("Meta Ads - leads", br_int(meta_lead["results"] if meta_lead else 0), f"CPL {br_money(meta_lead['cpr'] if meta_lead else None)}", "good")}
-      {kpi("Google Ads - investimento", br_money(google["investment"]), "Search 25/06 a 02/07")}
-      {kpi("Google Ads - WhatsApp", br_int(google["conversions"]), f"CPA {br_money(google['cost_per_conversion'])}", "blue")}
-      {kpi("Cliques pagos", br_int((meta_lead['clicks'] if meta_lead else 0) + google['clicks']), "Meta link + Google Search")}
-      {kpi("Landing page views Meta", br_int(meta_lead["lp"] if meta_lead else 0), "451 visualizacoes")}
-      {kpi("CTR Google", br_pct(google["ctr"]), f"CPC {br_money(google['cpc'])}")}
-      {kpi("Score Google", br_pct(google["optimization_score"]), "potencial de melhoria via orcamento/lances")}
+    <div class="head"><div class="num">1</div><div><div class="title">Separacao de investimento por canal</div><div class="sub">A leitura fica separada porque Meta e Google medem eventos diferentes: Meta mede leads/pixel e engajamento; Google mede clique no WhatsApp em Search.</div></div></div>
+    <div class="chart-row">
+      <div class="donut-wrap">{channel_donuts}</div>
+      <div class="panel">
+        <h3>Resumo financeiro</h3>
+        {split_bar([("Meta Ads", campaigns["spend"], "#b58a32"), ("Google Ads", google["investment"], "#1d4ed8")])}
+        <div class="grid" style="grid-template-columns:repeat(3,1fr);margin-top:16px">
+          {kpi("Meta Ads", br_money(campaigns["spend"]), f"{br_int(meta_lead['results'] if meta_lead else 0)} leads + aquecimento")}
+          {kpi("Google Ads", br_money(google["investment"]), f"{br_int(google['conversions'])} cliques WhatsApp")}
+          {kpi("Total rastreado", br_money(combined_investment), f"{br_int(combined_actions)} acoes totais")}
+        </div>
+      </div>
     </div>
   </section>
 
   <section>
-    <div class="head"><div class="num">2</div><div><div class="title">Leitura executiva</div><div class="sub">O que a combinacao dos canais mostra neste inicio de campanha.</div></div></div>
+    <div class="head"><div class="num">2</div><div><div class="title">Meta Ads: leitura executiva</div><div class="sub">Facebook/Instagram separado do Google. Aqui a leitura e sobre teste de criativos, pixel lead e aquecimento.</div></div></div>
     <div class="two">
-      <div class="callout"><strong>Facebook Ads:</strong> a campanha de teste de criativos conseguiu gerar volume barato de leads. O criativo PNCH - 05 foi o maior responsavel pelo volume no pre-ajuste, com 45 leads. No pos-ajuste, o gasto migrou para PROT - 02, que entregou 12 leads com CPL inicial competitivo.</div>
-      <div class="callout"><strong>Google Ads:</strong> Search trouxe demanda de fundo de funil. A marca e preenchimento tecnica puxam os melhores CPAs, enquanto "Disfuncao Eretil" consome verba sem conversao e precisa de reestrutura ou negativa mais agressiva.</div>
+      <div class="callout"><strong>Pre-ajuste de publico:</strong> concentrou verba e volume em PNCH - 05. Foram {br_int(pre["results"])} leads com {br_money(pre["spend"])} investidos, CPL de {br_money(pre["cpl"])} e {br_int(pre["lp"])} visualizacoes de pagina. O ponto forte foi volume rapido; o risco era depender de um unico criativo.</div>
+      <div class="callout"><strong>Pos-ajuste de publico:</strong> a verba migrou para PROT - 02. Foram {br_int(post["results"])} leads com {br_money(post["spend"])} investidos e CPL de {br_money(post["cpl"])}. Ainda e uma janela curta, entao a leitura correta e maturacao inicial, nao veredito final.</div>
     </div>
   </section>
 
   <section>
-    <div class="head"><div class="num">3</div><div><div class="title">Meta Ads: pre x pos ajuste de publico</div><div class="sub">Comparacao direta entre a planilha pre ajuste e a planilha pos ajuste. O pos-ajuste ainda tem menor janela de dados, entao a leitura aqui e de direcao inicial, nao decisao final.</div></div></div>
-    {table(["Fase", "Gasto", "Leads", "CPL", "Cliques link", "CTR link", "LP views"], pre_post_rows, pre_post_classes)}
+    <div class="head"><div class="num">3</div><div><div class="title">Meta Ads: gasto detalhado</div><div class="sub">Separacao do gasto dentro do Meta e depois quebra especifica do teste de criativos entre pre e pos ajuste.</div></div></div>
+    <div class="two">
+      <div class="panel"><h3>Por campanha</h3>{meta_spend_split}{table(["Campanha", "Gasto", "% Meta", "Papel", "Resultados", "Custo/resultado"], meta_spend_rows)}</div>
+      <div class="panel"><h3>Dentro do teste de criativos</h3>{meta_phase_split}{table(["Fase", "Gasto", "% teste", "Leads", "CPL", "Cliques link", "CTR link", "LP views", "Lead/LP"], pre_post_rows, pre_post_classes)}</div>
+    </div>
   </section>
 
   <section>
-    <div class="head"><div class="num">4</div><div><div class="title">Campanhas Meta</div><div class="sub">Separacao entre campanha de aquecimento e campanha de conversao/teste criativo.</div></div></div>
-    {table(["Campanha", "Objetivo/resultado", "Gasto", "Resultados", "Custo/resultado", "Cliques", "CTR", "LP views"], campaign_rows)}
+    <div class="head"><div class="num">4</div><div><div class="title">Meta Ads: funil e campanhas</div><div class="sub">O funil abaixo usa apenas a campanha de conversao/teste de criativos. Aquecimento fica separado porque o objetivo e engajamento.</div></div></div>
+    <div class="two"><div class="panel">{meta_funnel}</div><div>{table(["Campanha", "Objetivo/resultado", "Gasto", "Resultados", "Custo/resultado", "Cliques", "CTR", "LP views"], campaign_rows)}</div></div>
   </section>
 
   <section>
-    <div class="head"><div class="num">5</div><div><div class="title">Criativos Meta: ranking por leads</div><div class="sub">Os principais anuncios e a distribuicao de resultado. O destaque absoluto do pre-ajuste foi PNCH - 05; o destaque do pos-ajuste foi PROT - 02.</div></div></div>
-    <div class="two"><div class="panel">{meta_bars}</div><div>{table(["Anuncio", "Gasto", "Leads", "CPL", "Cliques", "CTR", "LP views"], ad_rows[:12])}</div></div>
+    <div class="head"><div class="num">5</div><div><div class="title">Meta Ads: criativos e conversoes</div><div class="sub">Grafico agregado por anuncio. A tabela ao lado ainda mostra a fase para explicar o que veio antes e depois do ajuste.</div></div></div>
+    <div class="two"><div class="panel"><h3>Leads por criativo agregado</h3>{meta_bars}</div><div>{table(["Anuncio", "Gasto", "Leads", "CPL", "Cliques", "CTR", "LP views"], ad_rows[:12])}</div></div>
   </section>
 
   <section>
-    <div class="head"><div class="num">6</div><div><div class="title">Galeria de videos criativos</div><div class="sub">Videos da pasta fontes/Videos convertidos para web e cruzados com os nomes dos anuncios no Facebook.</div></div></div>
+    <div class="head"><div class="num">6</div><div><div class="title">Galeria de videos com conversao</div><div class="sub">Apenas criativos que tiveram leads/conversoes no Meta. Os videos sem conversao sairam da visualizacao para manter foco no que respondeu.</div></div></div>
+    <div class="callout" style="margin-bottom:16px"><strong>Filtro aplicado:</strong> exibindo somente {len(conversion_videos)} videos com conversao. Os demais continuam processados no pacote, mas nao entram na apresentacao principal.</div>
     <div class="creative-grid">{''.join(video_cards)}</div>
   </section>
 
   <section>
-    <div class="head"><div class="num">7</div><div><div class="title">Google Ads Search</div><div class="sub">Resumo do relatorio escrito em TXT. Conversao aqui significa clique no WhatsApp, nao lead pixel do Meta.</div></div></div>
+    <div class="head"><div class="num">7</div><div><div class="title">Google Ads Search: separado do Meta</div><div class="sub">Resumo do relatorio escrito em TXT. Conversao aqui significa clique no WhatsApp, nao lead pixel do Meta.</div></div></div>
     <div class="grid">
       {kpi("Investimento Search", br_money(google["investment"]))}
       {kpi("Cliques", br_int(google["clicks"]))}
       {kpi("Conversoes WhatsApp", br_int(google["conversions"]), f"Taxa {br_pct(google['conv_rate'])}", "good")}
       {kpi("Custo por conversa", br_money(google["cost_per_conversion"]), "Clique no WhatsApp")}
     </div>
-    <div class="two" style="margin-top:16px"><div class="panel">{google_bars}</div><div>{table(["Campanha", "Gasto", "Cliques", "CTR", "CPC", "Conv.", "CPA"], google_rows)}</div></div>
+    <div class="two" style="margin-top:16px"><div class="panel"><h3>Gasto por campanha</h3>{google_spend_split}{google_bars}</div><div>{table(["Campanha", "Gasto", "Cliques", "CTR", "CPC", "Conv.", "CPA"], google_rows, ["", "bad", "good", "", "good"])}</div></div>
+    <div class="callout" style="margin-top:16px"><strong>Disfuncao Eretil pausado:</strong> a campanha foi pausada. A leitura sustenta a decisao: foram {br_money(170.97)} investidos, {br_int(53)} cliques e zero conversoes no periodo. Antes de reativar, precisa voltar com nova estrutura de termos, copy e pagina.</div>
   </section>
 
   <section>
-    <div class="head"><div class="num">8</div><div><div class="title">Palavras-chave e alertas</div><div class="sub">Termos com potencial e pontos de desperdicio no Search.</div></div></div>
+    <div class="head"><div class="num">8</div><div><div class="title">Google Ads: palavras-chave e alertas</div><div class="sub">Termos com potencial e pontos de desperdicio no Search. Esta secao continua 100% Google, sem misturar com Meta.</div></div></div>
     {table(["Palavra-chave", "Gasto", "Cliques", "Conversoes", "CTR"], keyword_rows, ["good", "good", "good", "good", "bad"])}
   </section>
 
   <section>
-    <div class="head"><div class="num">9</div><div><div class="title">Proximos passos</div><div class="sub">Acoes recomendadas para a proxima rodada sem extrapolar alem dos dados.</div></div></div>
+    <div class="head"><div class="num">9</div><div><div class="title">Proximos passos</div><div class="sub">Acoes recomendadas para a proxima rodada, separando decisao de Meta e decisao de Google.</div></div></div>
     <div class="timeline">
-      <div class="step"><b>01</b><h3>Manter teste em PROT - 02</h3><p>O pos-ajuste concentrou verba nele e ja trouxe 12 leads. Precisa de mais janela antes de escalar, mas merece continuidade controlada.</p></div>
-      <div class="step"><b>02</b><h3>Resgatar aprendizado de PNCH - 05</h3><p>Foi o maior gerador do pre-ajuste. Usar o angulo/copy como base para novas variacoes, sem simplesmente duplicar o mesmo criativo.</p></div>
-      <div class="step"><b>03</b><h3>Revisar Search de Disfuncao Eretil</h3><p>No Google, esta campanha teve gasto relevante sem conversao. Revisar termos, intencao, pagina e negativas antes de aumentar verba.</p></div>
+      <div class="step"><b>01</b><h3>Meta: manter PROT - 02 em observacao</h3><p>O pos-ajuste concentrou verba nele e trouxe 12 leads. Precisa de mais janela antes de escalar, mas merece continuidade controlada.</p></div>
+      <div class="step"><b>02</b><h3>Meta: reaproveitar PNCH - 05</h3><p>Foi o maior gerador do pre-ajuste. Usar o angulo/copy como base para novas variacoes, sem simplesmente duplicar o mesmo criativo.</p></div>
+      <div class="step"><b>03</b><h3>Google: voltar Disfuncao so reestruturado</h3><p>Como foi pausado por gasto sem conversao, a volta deve acontecer apenas com termos, anuncios e pagina revisados.</p></div>
     </div>
   </section>
 </main>
