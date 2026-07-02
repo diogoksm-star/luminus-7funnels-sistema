@@ -417,6 +417,8 @@ def build_report() -> str:
             br_int(row["conv"]),
             br_pct(row["ctr"]),
         ])
+    keyword_visible_conversions = sum(row["conv"] for row in google["keywords"])
+    keyword_hidden_conversions = google["conversions"] - keyword_visible_conversions
 
     max_video_leads = max([v["results"] for v in conversion_videos] + [1])
     video_cards = []
@@ -565,6 +567,7 @@ def build_report() -> str:
 
   <section>
     <div class="head"><div class="num">8</div><div><div class="title">Google Ads: palavras-chave e alertas</div><div class="sub">Termos com potencial e pontos de desperdicio no Search. Esta secao continua 100% Google, sem misturar com Meta.</div></div></div>
+    <div class="callout" style="margin-bottom:16px"><strong>Nota de leitura:</strong> o total do Google Ads e {br_int(google["conversions"])} conversoes no periodo. A tabela abaixo mostra apenas os termos destacados no relatorio escrito: eles somam {br_int(keyword_visible_conversions)} conversoes. As outras {br_int(keyword_hidden_conversions)} conversoes existem no total da conta, mas nao vieram abertas nesse recorte de palavras-chave/termos.</div>
     {table(["Palavra-chave", "Gasto", "Cliques", "Conversoes", "CTR"], keyword_rows, ["good", "good", "good", "good", "bad"])}
   </section>
 
