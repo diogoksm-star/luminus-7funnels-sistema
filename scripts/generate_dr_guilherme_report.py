@@ -187,21 +187,21 @@ def read_google_report() -> dict:
     text = clean_mojibake(raw)
     return {
         "text": text,
-        "investment": 677.00,
-        "clicks": 238,
-        "impressions": 3310,
-        "ctr": 7.19,
-        "cpc": 2.83,
+        "investment": 697.66,
+        "clicks": 246,
+        "impressions": 3387,
+        "ctr": 7.26,
+        "cpc": 2.84,
         "conversions": 10,
         "conv_rate": 4.20,
-        "cost_per_conversion": 67.68,
+        "cost_per_conversion": 69.77,
         "optimization_score": 82.8,
         "campaigns": [
-            {"name": "[S] Protese (Procedimento)", "clicks": 62, "impressions": 580, "ctr": 10.69, "cpc": 4.14, "spend": 256.75, "conv": 3, "cpa": 85.58},
-            {"name": "[S] Protese - Disfuncao Eretil", "clicks": 53, "impressions": 817, "ctr": 6.49, "cpc": 3.23, "spend": 170.97, "conv": 0, "cpa": None},
-            {"name": "[S] Preenchimento - Tecnica", "clicks": 45, "impressions": 653, "ctr": 6.89, "cpc": 1.48, "spend": 66.63, "conv": 3, "cpa": 22.21},
-            {"name": "[S] Preenchimento - Estetico", "clicks": 55, "impressions": 589, "ctr": 9.34, "cpc": 2.73, "spend": 150.33, "conv": 2, "cpa": 75.17},
-            {"name": "[S] Marca", "clicks": 20, "impressions": 634, "ctr": 3.15, "cpc": 1.02, "spend": 20.35, "conv": 2, "cpa": 10.17},
+            {"name": "[S] Protese - Procedimento", "clicks": 66, "impressions": 592, "ctr": 11.15, "cpc": 4.10, "spend": 270.61, "conv": 3, "cpa": 90.20},
+            {"name": "[S] Protese - Disfuncao Eretil", "clicks": 55, "impressions": 879, "ctr": 6.26, "cpc": 3.25, "spend": 178.57, "conv": 0, "cpa": None},
+            {"name": "[S] Preenchimento - Tecnica", "clicks": 46, "impressions": 678, "ctr": 6.78, "cpc": 1.46, "spend": 67.32, "conv": 3, "cpa": 22.44},
+            {"name": "[S] Preenchimento - Estetico", "clicks": 58, "impressions": 600, "ctr": 9.67, "cpc": 2.74, "spend": 159.11, "conv": 2, "cpa": 79.55},
+            {"name": "[S] Marca", "clicks": 21, "impressions": 638, "ctr": 3.29, "cpc": 1.05, "spend": 22.06, "conv": 2, "cpa": 11.03},
         ],
         "keywords": [
             {"name": '"protese peniana valor"', "clicks": 12, "spend": 53.08, "conv": 2, "ctr": 19.35},
@@ -457,11 +457,11 @@ def build_report() -> str:
         ("Pos ajuste", post["spend"], "#1d4ed8"),
     ])
     google_spend_split = split_bar([
-        ("Protese procedimento", 256.75, "#8a6a2a"),
-        ("Protese DE pausado", 170.97, "#b42318"),
-        ("Preenchimento estetico", 150.33, "#d5b453"),
-        ("Preenchimento tecnica", 66.63, "#0e8f62"),
-        ("Marca", 20.35, "#1d4ed8"),
+        ("Protese procedimento", 270.61, "#8a6a2a"),
+        ("Protese DE pausado", 178.57, "#b42318"),
+        ("Preenchimento estetico", 159.11, "#d5b453"),
+        ("Preenchimento tecnica", 67.32, "#0e8f62"),
+        ("Marca", 22.06, "#1d4ed8"),
     ])
     meta_funnel = (
         "<div class='funnel'>"
@@ -562,7 +562,7 @@ def build_report() -> str:
     </div>
     <div class="panel" style="margin-top:16px">{google_funnel}</div>
     <div class="two" style="margin-top:16px"><div class="panel"><h3>Gasto por campanha</h3>{google_spend_split}{google_bars}</div><div>{table(["Campanha", "Gasto", "Cliques", "CTR", "CPC", "Conv.", "CPA"], google_rows, ["", "bad", "good", "", "good"])}</div></div>
-    <div class="callout" style="margin-top:16px"><strong>Disfuncao Eretil pausado:</strong> a campanha foi pausada. A leitura sustenta a decisao: foram {br_money(170.97)} investidos, {br_int(53)} cliques e zero conversoes no periodo. Antes de reativar, precisa voltar com nova estrutura de termos, copy e pagina.</div>
+    <div class="callout" style="margin-top:16px"><strong>Disfuncao Eretil pausado:</strong> a campanha foi pausada. A leitura sustenta a decisao: foram {br_money(178.57)} investidos, {br_int(55)} cliques e zero conversoes no periodo. Antes de reativar, precisa voltar com nova estrutura de termos, copy e pagina.</div>
   </section>
 
   <section>
