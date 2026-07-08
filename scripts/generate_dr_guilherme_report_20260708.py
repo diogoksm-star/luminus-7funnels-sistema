@@ -515,6 +515,7 @@ footer{{background:#17120d;color:rgba(255,255,255,.58);text-align:center;padding
     <div class="tag"><i></i> Luminus Reports / Google + Meta</div>
     <h1>Dr. Guilherme Braga <span>julho em leitura completa</span></h1>
     <p class="lead">Relatorio consolidado a partir dos TXTs do Google Ads por data, das planilhas da Meta e do TXT de ajustes de publico. A leitura separa canal de demanda ativa, criativo, segmentacao e proximas decisoes.</p>
+    <p style="margin:18px 0 0"><a href="./palavras-chave.html" style="display:inline-flex;background:#f4d98d;color:#17120d;text-decoration:none;font-weight:900;font-size:12px;letter-spacing:.08em;text-transform:uppercase;border-radius:999px;padding:10px 14px">Abrir aparte de palavras-chave</a></p>
   </div>
   <div class="hero-panel">
     <div class="hero-grid">
