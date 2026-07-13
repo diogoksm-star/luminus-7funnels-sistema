@@ -1,0 +1,13 @@
+{
+  "slug": "the-whole-2026-07-13",
+  "client": "The Whole",
+  "title": "Relatorio The Whole - Lancamento 10 a 13/07/2026",
+  "period": "10/07/2026 a 13/07/2026",
+  "reportDate": "2026-07-13",
+  "primaryReport": "relatorio/index.html",
+  "publication": {
+    "status": "local",
+    "domain": "https://grupoluminus.com.br/r/the-whole-2026-07-13"
+  },
+  "notes": "Relatorio parcial de lancamento. Compras zeradas no export; IC como metrica principal. Estaticos ainda com baixa entrega."
+}
