@@ -1,0 +1,164 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Relatorio The Whole - Testes 23-24/07/2026</title>
+<style>
+:root{--bg:#f5f0e7;--ink:#15120f;--muted:#75685a;--line:#dfd1bf;--gold:#b8872d;--gold2:#f2d391;--green:#0f8f5f;--red:#b42318;--blue:#1d4ed8;--purple:#6d28d9}*{box-sizing:border-box}body{margin:0;background:var(--bg);font-family:Inter,Segoe UI,Arial,sans-serif;color:var(--ink);font-size:13px;line-height:1.55}.hero{padding:56px 48px 40px;background:radial-gradient(circle at 18% 0%,#6d28d9,transparent 30%),linear-gradient(135deg,#15120f,#2a1b13 52%,#7a4318);color:white}.badge{display:inline-block;background:var(--gold2);color:#15120f;font-size:10px;font-weight:900;letter-spacing:.16em;text-transform:uppercase;padding:6px 12px;border-radius:999px;margin-bottom:18px}h1{font-size:48px;line-height:.98;letter-spacing:-.055em;margin:0 0 14px}h1 span{color:var(--gold2)}.hero p{max-width:980px;color:rgba(255,255,255,.74);font-size:15px;margin:0 0 24px}.meta{display:flex;gap:30px;flex-wrap:wrap;border-top:1px solid rgba(255,255,255,.16);padding-top:18px}.meta label{display:block;text-transform:uppercase;letter-spacing:.12em;font-size:10px;color:rgba(255,255,255,.48)}.meta strong{color:var(--gold2);font-size:17px}main{max-width:1220px;margin:auto;padding:32px 24px}section{margin-bottom:34px}.head{display:flex;gap:10px;align-items:center;border-bottom:2px solid var(--line);padding-bottom:12px;margin-bottom:16px}.num{width:31px;height:31px;border-radius:9px;background:#17120c;color:white;display:grid;place-items:center;font-weight:950}.title{font-size:19px;font-weight:950}.sub{font-size:12px;color:var(--muted)}.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:13px}.kpi{background:white;border:1px solid var(--line);border-top:3px solid var(--gold);border-radius:14px;padding:16px;box-shadow:0 1px 5px rgba(0,0,0,.04)}.kpi span{display:block;color:var(--muted);font-weight:900;text-transform:uppercase;letter-spacing:.08em;font-size:10px;margin-bottom:6px}.kpi strong{display:block;font-size:23px;letter-spacing:-.035em}.kpi small{color:var(--muted)}.kpi.good{border-top-color:var(--green)}.kpi.bad{border-top-color:var(--red)}.kpi.blue{border-top-color:var(--blue)}.kpi.purple{border-top-color:var(--purple)}.alert{background:white;border-left:4px solid var(--gold);border-radius:10px;padding:12px 14px;margin:10px 0;color:#44382e}.alert.good{border-color:var(--green);background:#ecfdf5;color:#065f46}.alert.bad{border-color:var(--red);background:#fff0f0;color:#991b1b}.alert.blue{border-color:var(--blue);background:#eff6ff;color:#1e40af}.cols{display:grid;grid-template-columns:repeat(3,1fr);gap:15px}.card{background:white;border:1px solid var(--line);border-radius:14px;padding:16px}.card h3{margin:0 0 10px;font-size:15px}.table-wrap{overflow:auto;background:white;border:1px solid var(--line);border-radius:14px}table{width:100%;border-collapse:collapse;min-width:900px}th{background:#17120c;color:rgba(255,255,255,.75);font-size:10px;letter-spacing:.06em;text-transform:uppercase;text-align:left;padding:9px}td{padding:8px 9px;border-bottom:1px solid #eee2d3;vertical-align:top;color:#473b31}tr:nth-child(even) td{background:#fdfaf6}tr.good td{background:#ecfdf5}tr.bad td{background:#fff0f0}tr.cold td{background:#eff6ff}tr.launch td{background:#f3e8ff}.td-name{font-weight:900;color:#17120c}.td-r{text-align:right;white-space:nowrap}.attn-row{display:flex;align-items:center;gap:10px;padding:4px 0}.attn-label{width:38px;font-weight:800;font-size:11px;color:var(--muted)}.attn-track{flex:1;background:#f0e6d3;border-radius:6px;height:12px;overflow:hidden}.attn-fill{height:100%;background:linear-gradient(90deg,var(--gold),var(--purple))}.attn-val{width:110px;text-align:right;font-size:11px;color:var(--muted)}footer{background:#17120c;color:rgba(255,255,255,.55);text-align:center;padding:18px;font-size:11px}@media(max-width:900px){.grid,.cols{grid-template-columns:1fr 1fr}h1{font-size:36px}}@media(max-width:620px){.hero{padding:40px 22px}main{padding:22px 12px}.grid,.cols{grid-template-columns:1fr}.attn-val{width:80px}}
+
+.tax-section{margin:0 0 32px;}
+.tax-eyebrow{font-size:11px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:var(--gold,#B8860B);margin-bottom:8px;}
+.tax-title{font-size:22px;font-weight:900;color:var(--black,#0A0A0A);margin:0 0 6px;}
+.tax-sub{font-size:13px;color:var(--g600,#525252);margin:0 0 18px;line-height:1.5;}
+.tax-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;}
+.tax-card{background:var(--white,#FFFFFF);border:1px solid var(--border,#E5E5E5);border-radius:18px;padding:18px;box-shadow:0 14px 40px rgba(0,0,0,.06);}
+.tax-card.tax-total{border-color:rgba(184,134,11,.35);box-shadow:0 16px 50px rgba(184,134,11,.12);}
+.tax-label{font-size:11px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--g500,#737373);margin-bottom:10px;}
+.tax-value{font-size:26px;font-weight:900;color:var(--black,#0A0A0A);letter-spacing:-.03em;}
+.tax-card.tax-total .tax-value{color:var(--gold-dark,#8B6508);}
+.tax-note{margin-top:12px;border-radius:14px;background:rgba(184,134,11,.08);border:1px solid rgba(184,134,11,.18);padding:12px 14px;color:var(--g700,#404040);font-size:12px;line-height:1.55;}
+@media(max-width:800px){.tax-grid{grid-template-columns:1fr}.tax-value{font-size:24px}}
+</style>
+</head>
+<body>
+<section class="section tax-section" data-luminus-meta-tax="12.15">
+  <div class="tax-eyebrow">Tributacao Meta Ads Brasil</div>
+  <h2 class="tax-title">Investimento com e sem imposto</h2>
+  <p class="tax-sub">Camada operacional para leitura financeira do trafego pago. O gasto principal segue como valor de midia sem imposto; abaixo fica o impacto estimado da taxa informada.</p>
+  <div class="tax-grid">
+    <div class="tax-card">
+      <div class="tax-label">Gasto sem imposto</div>
+      <div class="tax-value">R$ 304,51</div>
+    </div>
+    <div class="tax-card">
+      <div class="tax-label">Imposto estimado 12,15%</div>
+      <div class="tax-value">R$ 37,00</div>
+    </div>
+    <div class="tax-card tax-total">
+      <div class="tax-label">Gasto com imposto</div>
+      <div class="tax-value">R$ 341,51</div>
+    </div>
+  </div>
+  <div class="tax-note">Calculo aplicado: gasto com imposto = gasto de midia x 1,1215. Composicao usada: PIS/COFINS 9,25% + ISS 2,9%. Conferir sempre com a cobranca/fatura oficial da conta de anuncios.</div>
+</section>
+
+<header class="hero"><span class="badge">Luminus Reports</span><h1>The Whole <span>Lancamento</span></h1><p>Relatorio de trafego pago do periodo 23 a 24/07/2026. Nao ha campanha de lancamento ativa nesta janela: o investimento se concentra no teste de criativos estaticos (Grupo 3) e numa campanha paralela de leadgen com depoimento (VD API). Ainda nao ha compra reportada no export do Meta; <strong>IC</strong> segue como metrica principal. Complementamos com dados de comportamento na LP via Microsoft Clarity (22 a 24/07).</p><div class="meta"><div><label>Cliente</label><strong>The Whole</strong></div><div><label>Periodo Meta</label><strong>23 a 24/07/2026</strong></div><div><label>Foco</label><strong>IC e teste de criativo</strong></div><div><label>Slug</label><strong>the-whole-2026-07-24</strong></div></div></header>
+<main>
+<section><div class="head"><div class="num">1</div><div><div class="title">Resumo do periodo</div><div class="sub">Sem campanha de lancamento ativa; leitura concentrada em Estaticos - Grupo 3 e leadgen VD API.</div></div></div>
+<div class="grid">
+<div class="kpi"><span>Investimento total</span><strong>R$ 304,51</strong><small>estaticos + leadgen VD API</small></div>
+<div class="kpi bad"><span>Compras</span><strong>-</strong><small>sem coluna de compra no export</small></div>
+<div class="kpi purple"><span>IC (Estaticos)</span><strong>7</strong><small>R$ 38,80 por IC</small></div>
+<div class="kpi purple"><span>Gasto Estaticos - Grupo 3</span><strong>R$ 271,57</strong><small>7 IC no periodo</small></div>
+<div class="kpi"><span>Leadgen VD API</span><strong>R$ 32,94</strong><small>2 resultados, R$ 16,47 cada</small></div>
+<div class="kpi"><span>Cliques no link</span><strong>58</strong><small>CPC R$ 4,68</small></div>
+<div class="kpi"><span>LP views</span><strong>29</strong><small>50,00% dos cliques</small></div>
+<div class="kpi blue"><span>CTR link</span><strong>1,03%</strong><small>Estaticos - Grupo 3</small></div>
+</div>
+<div class="alert blue"><strong>Leitura principal:</strong> nesta janela nao existe campanha de "Lancamento" rodando — o investimento esta todo em teste de criativo (Estaticos - Grupo 3) e numa campanha de leadgen com depoimento (VD API). A campanha <strong>22/07 - Estaticos - Grupo 3</strong> concentrou R$ 271,57, gerou 7 IC, 58 cliques no link e 29 visualizacoes de pagina. Ainda nao ha compra registrada no export do Meta.</div>
+<div class="alert"><strong>Leadgen (VD API):</strong> campanha separada, objetivo de leadgen com depoimento — R$ 32,94 de gasto, 2 resultados (actions:leadgen.other) a R$ 16,47 cada. Mantida fora da leitura de IC/compra porque tem objetivo diferente do teste de criativo.</div>
+</section>
+
+<section><div class="head"><div class="num">2</div><div><div class="title">Funil - Estaticos Grupo 3</div><div class="sub">Do clique ate o IC. Compra ainda sem sinal no export.</div></div></div>
+<div class="cols">
+<div class="card"><h3>1. Trafego</h3><p>58 cliques no link com CPC medio de R$ 4,68 e CTR link de 1,03%.</p></div>
+<div class="card"><h3>2. Pagina</h3><p>29 visualizacoes de pagina, 50,00% dos cliques no link. Taxa clique -&gt; pagina estavel frente ao periodo anterior.</p></div>
+<div class="card"><h3>3. Checkout</h3><p>7 IC, custo de R$ 38,80 por IC e 24,14% de LP view para IC. Compras: sem coluna no export.</p></div>
+</div>
+<div class="alert bad"><strong>Ponto de decisao:</strong> segue o mesmo gargalo do periodo anterior — ha sinal consistente de IC mas nenhuma compra aparece no export do Meta. Cruzar com Hotmart/checkout para confirmar se o evento Purchase esta disparando; sem essa confirmacao nao da para saber se o problema e tracking ou oferta/checkout.</div>
+</section>
+
+<section><div class="head"><div class="num">3</div><div><div class="title">Campanhas</div><div class="sub">As 2 campanhas ativas na janela de 23 a 24/07.</div></div></div>
+<div class="table-wrap"><table><thead><tr><th>Campanha</th><th>Status</th><th>Gasto</th><th>IC</th><th>Custo/IC</th><th>Cliques</th><th>LP views</th><th>CTR</th><th>CPC</th></tr></thead><tbody>
+<tr class='launch'><td class='td-name'>22/07 - Estaticos - Grupo 3</td><td>active</td><td class='td-r'>R$ 271,57</td><td class='td-r'>7</td><td class='td-r'>R$ 38,80</td><td class='td-r'>58</td><td class='td-r'>29</td><td class='td-r'>1,03%</td><td class='td-r'>R$ 4,68</td></tr>
+<tr class='cold'><td class='td-name'>15/07 [VD API]</td><td>active</td><td class='td-r'>R$ 32,94</td><td class='td-r'>-</td><td class='td-r'>-</td><td class='td-r'>3</td><td class='td-r'>-</td><td class='td-r'>0,70%</td><td class='td-r'>R$ 10,98</td></tr>
+</tbody></table></div>
+</section>
+
+<section><div class="head"><div class="num">4</div><div><div class="title">Conjuntos - Estaticos Grupo 3</div><div class="sub">4 grupos de teste dentro da campanha de estaticos.</div></div></div>
+<div class="table-wrap"><table><thead><tr><th>Conjunto</th><th>Status</th><th>Gasto</th><th>IC</th><th>Custo/IC</th><th>Cliques</th><th>LP views</th><th>CTR</th><th>CPC</th></tr></thead><tbody>
+<tr class='bad'><td class='td-name'>3</td><td>inactive</td><td class='td-r'>R$ 89,94</td><td class='td-r'>0</td><td class='td-r'>-</td><td class='td-r'>13</td><td class='td-r'>7</td><td class='td-r'>0,70%</td><td class='td-r'>R$ 6,92</td></tr>
+<tr class='bad'><td class='td-name'>1</td><td>inactive</td><td class='td-r'>R$ 69,72</td><td class='td-r'>1</td><td class='td-r'>R$ 69,72</td><td class='td-r'>19</td><td class='td-r'>11</td><td class='td-r'>1,10%</td><td class='td-r'>R$ 3,67</td></tr>
+<tr class='good'><td class='td-name'>2</td><td>active</td><td class='td-r'>R$ 60,41</td><td class='td-r'>2</td><td class='td-r'>R$ 30,21</td><td class='td-r'>16</td><td class='td-r'>8</td><td class='td-r'>1,23%</td><td class='td-r'>R$ 3,78</td></tr>
+<tr class='good'><td class='td-name'>4</td><td>active</td><td class='td-r'>R$ 51,50</td><td class='td-r'>4</td><td class='td-r'>R$ 12,88</td><td class='td-r'>10</td><td class='td-r'>3</td><td class='td-r'>1,37%</td><td class='td-r'>R$ 5,15</td></tr>
+</tbody></table></div>
+<div class="alert bad"><strong>Conjunto 3 (pausado):</strong> maior gasto isolado (R$ 89,94) sem nenhum IC — ja esta inactive, correto manter pausado. <strong>Conjunto 1</strong> tambem inactive e com custo/IC alto (R$ 69,72). Os dois conjuntos ativos (2 e 4) concentram o melhor custo por IC do periodo.</div>
+</section>
+
+<section><div class="head"><div class="num">5</div><div><div class="title">Anuncios - Estaticos Grupo 3</div><div class="sub">20 anuncios testados; 3 com IC, 17 sem IC no periodo.</div></div></div>
+<div class="alert good"><strong>Destaque:</strong> Anuncio 80 gerou 4 IC com apenas R$ 16,44 de gasto — custo por IC de R$ 4,11, o mais eficiente do periodo. Anuncio 69 (R$ 42,20, 2 IC, R$ 21,10/IC) e Anuncio 65 (R$ 30,26, 1 IC, ja not_delivering) completam os anuncios com IC.</div>
+<div class="table-wrap"><table><thead><tr><th>Anuncio</th><th>Status</th><th>Gasto</th><th>IC</th><th>Custo/IC</th><th>Cliques</th><th>LP views</th><th>CTR</th><th>CPC</th></tr></thead><tbody>
+<tr class='good'><td class='td-name'>Anuncio 69</td><td>active</td><td class='td-r'>R$ 42,20</td><td class='td-r'>2</td><td class='td-r'>R$ 21,10</td><td class='td-r'>9</td><td class='td-r'>6</td><td class='td-r'>0,86%</td><td class='td-r'>R$ 4,69</td></tr>
+<tr class='good'><td class='td-name'>Anuncio 65</td><td>not_delivering</td><td class='td-r'>R$ 30,26</td><td class='td-r'>1</td><td class='td-r'>R$ 30,26</td><td class='td-r'>8</td><td class='td-r'>4</td><td class='td-r'>0,94%</td><td class='td-r'>R$ 3,78</td></tr>
+<tr class='bad'><td class='td-name'>Anuncio 76</td><td>not_delivering</td><td class='td-r'>R$ 28,04</td><td class='td-r'>0</td><td class='td-r'>-</td><td class='td-r'>5</td><td class='td-r'>1</td><td class='td-r'>0,94%</td><td class='td-r'>R$ 5,61</td></tr>
+<tr class='bad'><td class='td-name'>Anuncio 74</td><td>not_delivering</td><td class='td-r'>R$ 27,41</td><td class='td-r'>0</td><td class='td-r'>-</td><td class='td-r'>3</td><td class='td-r'>2</td><td class='td-r'>0,42%</td><td class='td-r'>R$ 9,14</td></tr>
+<tr class='bad'><td class='td-name'>Anuncio 79</td><td>active</td><td class='td-r'>R$ 26,82</td><td class='td-r'>0</td><td class='td-r'>-</td><td class='td-r'>5</td><td class='td-r'>2</td><td class='td-r'>1,36%</td><td class='td-r'>R$ 5,36</td></tr>
+<tr class='bad'><td class='td-name'>Anuncio 78 (1)</td><td>not_delivering</td><td class='td-r'>R$ 21,80</td><td class='td-r'>0</td><td class='td-r'>-</td><td class='td-r'>1</td><td class='td-r'>1</td><td class='td-r'>0,26%</td><td class='td-r'>R$ 21,80</td></tr>
+<tr class='good'><td class='td-name'>Anuncio 80</td><td>active</td><td class='td-r'>R$ 16,44</td><td class='td-r'>4</td><td class='td-r'>R$ 4,11</td><td class='td-r'>2</td><td class='td-r'>1</td><td class='td-r'>1,09%</td><td class='td-r'>R$ 8,22</td></tr>
+<tr class='bad'><td class='td-name'>Anuncio 67</td><td>not_delivering</td><td class='td-r'>R$ 12,38</td><td class='td-r'>0</td><td class='td-r'>-</td><td class='td-r'>3</td><td class='td-r'>2</td><td class='td-r'>0,91%</td><td class='td-r'>R$ 4,13</td></tr>
+<tr class='bad'><td class='td-name'>Anuncio 68</td><td>not_delivering</td><td class='td-r'>R$ 9,66</td><td class='td-r'>0</td><td class='td-r'>-</td><td class='td-r'>3</td><td class='td-r'>3</td><td class='td-r'>2,91%</td><td class='td-r'>R$ 3,22</td></tr>
+<tr class='bad'><td class='td-name'>Anuncio 66</td><td>not_delivering</td><td class='td-r'>R$ 9,64</td><td class='td-r'>0</td><td class='td-r'>-</td><td class='td-r'>2</td><td class='td-r'>1</td><td class='td-r'>0,75%</td><td class='td-r'>R$ 4,82</td></tr>
+<tr class='bad'><td class='td-name'>Anuncio 75</td><td>not_delivering</td><td class='td-r'>R$ 9,03</td><td class='td-r'>0</td><td class='td-r'>-</td><td class='td-r'>2</td><td class='td-r'>2</td><td class='td-r'>1,83%</td><td class='td-r'>R$ 4,52</td></tr>
+<tr class='bad'><td class='td-name'>Anuncio 73</td><td>active</td><td class='td-r'>R$ 8,76</td><td class='td-r'>0</td><td class='td-r'>-</td><td class='td-r'>2</td><td class='td-r'>1</td><td class='td-r'>2,99%</td><td class='td-r'>R$ 4,38</td></tr>
+<tr class='bad'><td class='td-name'>Anuncio 74 (1)</td><td>not_delivering</td><td class='td-r'>R$ 7,78</td><td class='td-r'>0</td><td class='td-r'>-</td><td class='td-r'>3</td><td class='td-r'>1</td><td class='td-r'>1,64%</td><td class='td-r'>R$ 2,59</td></tr>
+<tr class='bad'><td class='td-name'>Anuncio 71</td><td>active</td><td class='td-r'>R$ 5,50</td><td class='td-r'>0</td><td class='td-r'>-</td><td class='td-r'>1</td><td class='td-r'>-</td><td class='td-r'>1,41%</td><td class='td-r'>R$ 5,50</td></tr>
+<tr class='bad'><td class='td-name'>Anuncio 78</td><td>active</td><td class='td-r'>R$ 3,68</td><td class='td-r'>0</td><td class='td-r'>-</td><td class='td-r'>1</td><td class='td-r'>-</td><td class='td-r'>1,11%</td><td class='td-r'>R$ 3,68</td></tr>
+<tr class='bad'><td class='td-name'>Anuncio 77</td><td>not_delivering</td><td class='td-r'>R$ 3,66</td><td class='td-r'>0</td><td class='td-r'>-</td><td class='td-r'>2</td><td class='td-r'>1</td><td class='td-r'>1,89%</td><td class='td-r'>R$ 1,83</td></tr>
+<tr class='cold'><td class='td-name'>Anuncio 70</td><td>active</td><td class='td-r'>R$ 2,53</td><td class='td-r'>0</td><td class='td-r'>-</td><td class='td-r'>3</td><td class='td-r'>-</td><td class='td-r'>3,75%</td><td class='td-r'>R$ 0,84</td></tr>
+<tr class='cold'><td class='td-name'>Anuncio 73 (1)</td><td>active</td><td class='td-r'>R$ 2,43</td><td class='td-r'>0</td><td class='td-r'>-</td><td class='td-r'>2</td><td class='td-r'>-</td><td class='td-r'>3,85%</td><td class='td-r'>R$ 1,22</td></tr>
+<tr class='cold'><td class='td-name'>Anuncio 72 (1)</td><td>active</td><td class='td-r'>R$ 2,13</td><td class='td-r'>0</td><td class='td-r'>-</td><td class='td-r'>-</td><td class='td-r'>-</td><td class='td-r'>-</td><td class='td-r'>-</td></tr>
+<tr class='bad'><td class='td-name'>Anuncio 72</td><td>active</td><td class='td-r'>R$ 1,42</td><td class='td-r'>0</td><td class='td-r'>-</td><td class='td-r'>1</td><td class='td-r'>1</td><td class='td-r'>2,70%</td><td class='td-r'>R$ 1,42</td></tr>
+</tbody></table></div>
+</section>
+
+<section><div class="head"><div class="num">6</div><div><div class="title">Comportamento na LP (Microsoft Clarity)</div><div class="sub">lp01/97, janela 22 a 24/07/2026. Nova fonte neste relatorio.</div></div></div>
+<div class="grid">
+<div class="kpi"><span>Sessoes (validas)</span><strong>62</strong><small>66 exibicoes de pagina</small></div>
+<div class="kpi"><span>Usuarios unicos</span><strong>60</strong><small>61 sessoes com novo usuario</small></div>
+<div class="kpi blue"><span>Rolagem media</span><strong>10,68%</strong><small>da pagina</small></div>
+<div class="kpi blue"><span>Tempo ativo</span><strong>17s</strong><small>de 58s de sessao (29%)</small></div>
+</div>
+<div class="cols">
+<div class="card"><h3>Origem do trafego</h3><p>InstagramApp 82,26% · ChromeMobile 9,68% · FacebookApp 3,23% · MobileSafari/Chrome/SamsungInternet 1,61% cada. Referenciador: instagram.com (47), m.facebook.com (5), l.instagram.com (3) — condizente com o trafego pago do Meta.</p></div>
+<div class="card"><h3>Qualidade da sessao</h3><p>2 cliques inativos (3,23%), 0 rage click, 0 rolagem excessiva, 3 cliques de saida (4,84%). 8 sessoes (todas em WebView iOS do Instagram/Facebook) tiveram o erro <code>window.webkit.messageHandlers</code> — comum em in-app browser, monitorar mas sem evidencia de bloqueio de conversao.</p></div>
+<div class="card"><h3>Performance tecnica</h3><p>Pontuacao Clarity 83. LCP 2,348s, INP 224ms, CLS 0,004 — pagina rapida e estavel, nao parece gargalo tecnico.</p></div>
+</div>
+<div class="alert blue"><strong>Atencao por profundidade de rolagem</strong> (tempo medio e % da duracao da sessao em cada faixa de rolagem):</div>
+<div class="table-wrap" style="padding:14px 18px">
+<div class="attn-row"><span class="attn-label">5%</span><div class="attn-track"><div class="attn-fill" style="width:72.2%"></div></div><span class="attn-val">00:00:17 · 12,56%</span></div>
+<div class="attn-row"><span class="attn-label">10%</span><div class="attn-track"><div class="attn-fill" style="width:22.1%"></div></div><span class="attn-val">00:00:05 · 3,85%</span></div>
+<div class="attn-row"><span class="attn-label">15%</span><div class="attn-track"><div class="attn-fill" style="width:52.9%"></div></div><span class="attn-val">00:00:12 · 9,19%</span></div>
+<div class="attn-row"><span class="attn-label">20%</span><div class="attn-track"><div class="attn-fill" style="width:17.9%"></div></div><span class="attn-val">00:00:04 · 3,12%</span></div>
+<div class="attn-row"><span class="attn-label">25%</span><div class="attn-track"><div class="attn-fill" style="width:38.4%"></div></div><span class="attn-val">00:00:09 · 6,68%</span></div>
+<div class="attn-row"><span class="attn-label">30%</span><div class="attn-track"><div class="attn-fill" style="width:33.7%"></div></div><span class="attn-val">00:00:08 · 5,86%</span></div>
+<div class="attn-row"><span class="attn-label">35%</span><div class="attn-track"><div class="attn-fill" style="width:18.2%"></div></div><span class="attn-val">00:00:04 · 3,16%</span></div>
+<div class="attn-row"><span class="attn-label">40%</span><div class="attn-track"><div class="attn-fill" style="width:17.0%"></div></div><span class="attn-val">00:00:04 · 2,96%</span></div>
+<div class="attn-row"><span class="attn-label">45%</span><div class="attn-track"><div class="attn-fill" style="width:24.9%"></div></div><span class="attn-val">00:00:06 · 4,33%</span></div>
+<div class="attn-row"><span class="attn-label">50%</span><div class="attn-track"><div class="attn-fill" style="width:17.5%"></div></div><span class="attn-val">00:00:04 · 3,04%</span></div>
+<div class="attn-row"><span class="attn-label">55%</span><div class="attn-track"><div class="attn-fill" style="width:3.4%"></div></div><span class="attn-val">00:00:00 · 0,60%</span></div>
+<div class="attn-row"><span class="attn-label">60%</span><div class="attn-track"><div class="attn-fill" style="width:49.2%"></div></div><span class="attn-val">00:00:11 · 8,55%</span></div>
+<div class="attn-row"><span class="attn-label">65%</span><div class="attn-track"><div class="attn-fill" style="width:4.3%"></div></div><span class="attn-val">00:00:01 · 0,75%</span></div>
+<div class="attn-row"><span class="attn-label">70%</span><div class="attn-track"><div class="attn-fill" style="width:3.0%"></div></div><span class="attn-val">00:00:00 · 0,53%</span></div>
+<div class="attn-row"><span class="attn-label">75%</span><div class="attn-track"><div class="attn-fill" style="width:39.0%"></div></div><span class="attn-val">00:00:09 · 6,79%</span></div>
+<div class="attn-row"><span class="attn-label">80%</span><div class="attn-track"><div class="attn-fill" style="width:18.7%"></div></div><span class="attn-val">00:00:04 · 3,26%</span></div>
+<div class="attn-row"><span class="attn-label">85%</span><div class="attn-track"><div class="attn-fill" style="width:26.4%"></div></div><span class="attn-val">00:00:06 · 4,59%</span></div>
+<div class="attn-row"><span class="attn-label">90%</span><div class="attn-track"><div class="attn-fill" style="width:15.5%"></div></div><span class="attn-val">00:00:03 · 2,69%</span></div>
+<div class="attn-row"><span class="attn-label">95%</span><div class="attn-track"><div class="attn-fill" style="width:0.5%"></div></div><span class="attn-val">00:00:00 · 0,09%</span></div>
+<div class="attn-row"><span class="attn-label">100%</span><div class="attn-track"><div class="attn-fill" style="width:100%"></div></div><span class="attn-val">00:00:24 · 17,39%</span></div>
+</div>
+<div class="alert"><strong>Leitura da atencao:</strong> ha dois picos claros — logo no topo da pagina (5%: 12,56% do tempo) e bem no final (100%: 17,39% do tempo, o maior de todos). No meio da pagina, entre 55% e 70% de rolagem, a atencao praticamente some (0,53% a 0,75%). Ou seja, quem chega ate o fim provavelmente esta lendo a oferta/fechamento, mas o bloco intermediario da pagina (normalmente prova social e argumentos) esta sendo pulado por boa parte de quem rola.</div>
+<div class="alert bad"><strong>Nota de qualidade de dado:</strong> o Clarity registrou separadamente 81 sessoes suspeitas de rede, 71 de dispositivo e 40 de interacao classificadas como possivel bot, ja excluidas das 62 sessoes contadas acima. Como o volume de sinal suspeito e maior que o volume valido, vale acompanhar se isso e trafego real de baixa qualidade (in-app browser) ou ruido de deteccao do proprio Clarity.</div>
+</section>
+
+<section><div class="head"><div class="num">7</div><div><div class="title">Leitura executiva</div><div class="sub">O que os dados de Meta Ads e Clarity indicam agora.</div></div></div>
+<div class="grid">
+<div class="kpi good"><span>Escalar</span><strong>Anuncio 80</strong><small>R$ 4,11 por IC</small></div>
+<div class="kpi"><span>Validar checkout</span><strong>Urgente</strong><small>Hotmart/pixel/evento purchase</small></div>
+<div class="kpi purple"><span>Revisar meio da LP</span><strong>Investigar</strong><small>atencao quase zero entre 55-70%</small></div>
+<div class="kpi"><span>Proxima decisao</span><strong>24-48h</strong><small>com compra ou IC acumulado</small></div>
+</div>
+<div class="alert"><strong>Proximo passo recomendado:</strong> priorizar orcamento para o Anuncio 80 e o Conjunto 4 (melhor custo por IC do periodo), pausar/realocar o que ja esta caro sem IC (Conjunto 3, Anuncios 76/74/79/78(1)), e confirmar com o Diogo se o evento Purchase esta disparando no checkout — sem essa confirmacao nao da para saber se falta compra por tracking ou por oferta. Em paralelo, revisar o trecho entre 55% e 70% de rolagem da LP (lp01/97), onde a atencao cai quase a zero: pode ser um bloco de prova social/argumento sendo ignorado, o que ajudaria a explicar IC sem compra.</div>
+</section>
+</main><footer>Relatorio gerado pela Luminus - The Whole / Karen Abreu - 24/07/2026. Sem deploy.</footer>
+</body></html>

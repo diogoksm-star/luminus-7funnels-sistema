@@ -1,0 +1,23 @@
+{
+  "slug": "the-whole-2026-07-24",
+  "client": "The Whole",
+  "title": "Relatorio The Whole - Testes de criativo 23-24/07/2026",
+  "period": "23/07/2026 a 24/07/2026 (Meta Ads) + Clarity 22 a 24/07/2026",
+  "reportDate": "2026-07-24",
+  "primaryReport": "relatorio/index.html",
+  "publication": {
+    "status": "local",
+    "domain": "https://grupoluminus.com.br/r/the-whole-2026-07-24"
+  },
+  "notes": "Sem campanha de lancamento ativa no periodo; foco em teste de criativo (Estaticos - Grupo 3, 7 IC) e leadgen VD API. Compras seguem sem coluna no export. Primeira vez com dados de comportamento na LP via Microsoft Clarity (atencao por rolagem, origem de trafego, performance tecnica).",
+  "tax": {
+    "provider": "Meta Ads Brasil",
+    "rate": 0.1215,
+    "components": {
+      "pisCofins": 0.0925,
+      "iss": 0.029
+    },
+    "label": "PIS/COFINS 9,25% + ISS 2,9%",
+    "calculation": "spend_with_tax = spend_without_tax * 1.1215"
+  }
+}
