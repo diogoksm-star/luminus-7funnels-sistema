@@ -9,7 +9,7 @@
     "status": "local",
     "domain": "https://grupoluminus.com.br/r/the-whole-2026-07-27"
   },
-  "notes": "Relatorio cruzando Meta Ads (17 IC, zero Compras no export) com Microsoft Clarity (129 sessoes validas, 145 sessoes de bot excluidas, 26,36% das sessoes com erro de JS por in-app browser do Instagram). Diogo confirmou que a ausencia de vendas e real (nao e falha de tracking/pixel) - a leitura foi atualizada pra apontar a causa no funil real: engajamento raso na LP (rolagem media 9,85%), arquitetura que esconde respostas de logistica/objecao no FAQ final, e ausencia de CTA sticky. O erro de JS do WebView segue como problema tecnico real a corrigir, mas nao explica a falta de venda. Inclui secao de recomendacoes de atualizacao de pagina priorizadas com seletores DOM reais para o time de dev do movimento7dias.vercel.app.",
+  "notes": "Relatorio focado nas 3 campanhas de venda (Estaticos Grupo 3, IPAD, Karen-Individual - R$634,91, 17 IC, zero Compras no export); campanha de leadgen (VD API) excluida do escopo a pedido do Diogo. Cruzado com Microsoft Clarity (129 sessoes validas, 145 sessoes de bot excluidas, 26,36% das sessoes com erro de JS por in-app browser do Instagram). Diogo confirmou que a ausencia de vendas e real (nao e falha de tracking/pixel) - a leitura aponta pra causa no funil real: engajamento raso na LP (rolagem media 9,85%), arquitetura que esconde respostas de logistica/objecao no FAQ final, e ausencia de CTA sticky. O erro de JS do WebView segue como problema tecnico real a corrigir, mas nao explica a falta de venda. Inclui secao de recomendacoes de atualizacao de pagina priorizadas com seletores DOM reais para o time de dev do movimento7dias.vercel.app.",
   "tax": {
     "provider": "Meta Ads Brasil",
     "rate": 0.1215,
