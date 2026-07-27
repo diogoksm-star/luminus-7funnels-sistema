@@ -1,0 +1,23 @@
+{
+  "slug": "the-whole-2026-07-27",
+  "client": "The Whole",
+  "title": "Relatorio The Whole - Diagnostico trafego x pagina 24-27/07/2026",
+  "period": "24/07/2026 a 27/07/2026 (Meta Ads) + Clarity 20 a 27/07/2026",
+  "reportDate": "2026-07-27",
+  "primaryReport": "relatorio/index.html",
+  "publication": {
+    "status": "local",
+    "domain": "https://grupoluminus.com.br/r/the-whole-2026-07-27"
+  },
+  "notes": "Relatorio cruzando Meta Ads (17 IC, zero Compras no export pelo 2o periodo seguido) com Microsoft Clarity (129 sessoes validas, 145 sessoes de bot excluidas, 26,36% das sessoes com erro de JS por in-app browser do Instagram). Duas analises especializadas em paralelo (midia + pagina) convergem na hipotese de falha de tracking do evento Purchase dentro do WebView do Instagram, somada a arquitetura de pagina que esconde respostas de logistica/objecao no FAQ final, quase nunca visto (rolagem media 9,85%). Inclui secao de recomendacoes de atualizacao de pagina priorizadas com seletores DOM reais para o time de dev do movimento7dias.vercel.app.",
+  "tax": {
+    "provider": "Meta Ads Brasil",
+    "rate": 0.1215,
+    "components": {
+      "pisCofins": 0.0925,
+      "iss": 0.029
+    },
+    "label": "PIS/COFINS 9,25% + ISS 2,9%",
+    "calculation": "spend_with_tax = spend_without_tax * 1.1215"
+  }
+}
