@@ -35,5 +35,15 @@
     "launchFullTicket": 2997,
     "dayOneBreakEvenSales": 7,
     "fullTicketBreakEvenSales": 5
+  },
+  "tax": {
+    "provider": "Meta Ads Brasil",
+    "rate": 0.1215,
+    "components": {
+      "pisCofins": 0.0925,
+      "iss": 0.029
+    },
+    "label": "PIS/COFINS 9,25% + ISS 2,9%",
+    "calculation": "spend_with_tax = spend_without_tax * 1.1215"
   }
 }

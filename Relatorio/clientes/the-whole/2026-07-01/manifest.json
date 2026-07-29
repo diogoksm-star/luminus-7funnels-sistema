@@ -10,5 +10,15 @@
     "domain": "",
     "suggestedDomain": "the-whole-2026-07-01.luminus.app"
   },
-  "notes": "Relatorio de Meta Ads com galeria de criativos otimizada a partir de fontes/criativos."
+  "notes": "Relatorio de Meta Ads com galeria de criativos otimizada a partir de fontes/criativos.",
+  "tax": {
+    "provider": "Meta Ads Brasil",
+    "rate": 0.1215,
+    "components": {
+      "pisCofins": 0.0925,
+      "iss": 0.029
+    },
+    "label": "PIS/COFINS 9,25% + ISS 2,9%",
+    "calculation": "spend_with_tax = spend_without_tax * 1.1215"
+  }
 }

@@ -1,0 +1,23 @@
+{
+  "slug": "clube-carvao-2026-07-20",
+  "client": "Clube Carvao",
+  "title": "Relatorio Clube Carvao - Meta + Aplicacao - 20/07/2026",
+  "period": "01/07/2026 a 20/07/2026",
+  "reportDate": "2026-07-20",
+  "primaryReport": "relatorio/index.html",
+  "publication": {
+    "status": "local",
+    "domain": "https://grupoluminus.com.br/r/clube-carvao-2026-07-20"
+  },
+  "notes": "Relatorio cruzando trafego da Meta Ads com leads reais da aplicacao do site. Testes Diogo/Kaleo/Claude/debug/pixel removidos.",
+  "tax": {
+    "provider": "Meta Ads Brasil",
+    "rate": 0.1215,
+    "components": {
+      "pisCofins": 0.0925,
+      "iss": 0.029
+    },
+    "label": "PIS/COFINS 9,25% + ISS 2,9%",
+    "calculation": "spend_with_tax = spend_without_tax * 1.1215"
+  }
+}

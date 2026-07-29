@@ -75,9 +75,47 @@ tr.bad td{background:#fff0f0}
 footer{background:#17120d;color:rgba(255,255,255,.58);text-align:center;padding:18px;font-size:11px;border:0;font-family:Inter,Segoe UI,Arial,sans-serif;text-transform:none;letter-spacing:0}
 @media(max-width:1100px){.grid-4,.hero-grid{grid-template-columns:repeat(2,1fr)}.grid-2,.timeline{grid-template-columns:1fr}h1{font-size:48px}}
 @media(max-width:640px){header{padding:42px 20px}main{padding:22px 12px}.grid-4,.hero-grid,.sources{grid-template-columns:1fr}h1{font-size:38px}.bar-row{grid-template-columns:1fr}}
+
+
+
+
+
+.tax-section{margin:0 0 32px;}
+.tax-eyebrow{font-size:11px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:var(--gold,#B8860B);margin-bottom:8px;}
+.tax-title{font-size:22px;font-weight:900;color:var(--black,#0A0A0A);margin:0 0 6px;}
+.tax-sub{font-size:13px;color:var(--g600,#525252);margin:0 0 18px;line-height:1.5;}
+.tax-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;}
+.tax-card{background:var(--white,#FFFFFF);border:1px solid var(--border,#E5E5E5);border-radius:18px;padding:18px;box-shadow:0 14px 40px rgba(0,0,0,.06);}
+.tax-card.tax-total{border-color:rgba(184,134,11,.35);box-shadow:0 16px 50px rgba(184,134,11,.12);}
+.tax-label{font-size:11px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--g500,#737373);margin-bottom:10px;}
+.tax-value{font-size:26px;font-weight:900;color:var(--black,#0A0A0A);letter-spacing:-.03em;}
+.tax-card.tax-total .tax-value{color:var(--gold-dark,#8B6508);}
+.tax-note{margin-top:12px;border-radius:14px;background:rgba(184,134,11,.08);border:1px solid rgba(184,134,11,.18);padding:12px 14px;color:var(--g700,#404040);font-size:12px;line-height:1.55;}
+@media(max-width:800px){.tax-grid{grid-template-columns:1fr}.tax-value{font-size:24px}}
 </style>
 </head>
 <body>
+<section class="section tax-section" data-luminus-meta-tax="12.15">
+  <div class="tax-eyebrow">Tributacao Meta Ads Brasil</div>
+  <h2 class="tax-title">Investimento com e sem imposto</h2>
+  <p class="tax-sub">Camada operacional para leitura financeira do trafego pago. O gasto principal segue como valor de midia sem imposto; abaixo fica o impacto estimado da taxa informada.</p>
+  <div class="tax-grid">
+    <div class="tax-card">
+      <div class="tax-label">Gasto sem imposto</div>
+      <div class="tax-value">R$ 1.393,13</div>
+    </div>
+    <div class="tax-card">
+      <div class="tax-label">Imposto estimado 12,15%</div>
+      <div class="tax-value">R$ 169,27</div>
+    </div>
+    <div class="tax-card tax-total">
+      <div class="tax-label">Gasto com imposto</div>
+      <div class="tax-value">R$ 1.562,40</div>
+    </div>
+  </div>
+  <div class="tax-note">Calculo aplicado: gasto com imposto = gasto de midia x 1,1215. Composicao usada: PIS/COFINS 9,25% + ISS 2,9%. Conferir sempre com a cobranca/fatura oficial da conta de anuncios.</div>
+</section>
+
 <div class="shell">
 <header>
   <div>

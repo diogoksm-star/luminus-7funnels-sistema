@@ -19,8 +19,7 @@
       "iss": 0.029
     },
     "label": "PIS/COFINS 9,25% + ISS 2,9%",
-    "calculation": "spend_with_tax = spend_without_tax * 1.1215",
-    "estimated": true
+    "calculation": "spend_with_tax = spend_without_tax * 1.1215"
   },
   "metrics": {
     "spend": 2563.56,
@@ -43,8 +42,8 @@
     "ads": 39,
     "activeCampaigns": 4,
     "activeAds": 23,
-    "ticketValue": 86.0,
-    "potentialReturn": 2064.0,
+    "ticketValue": 86,
+    "potentialReturn": 2064,
     "potentialRoas": 0.8051,
     "potentialRoasWithEstimatedTax": 0.7179,
     "potentialReturnMinusSpend": -499.56,

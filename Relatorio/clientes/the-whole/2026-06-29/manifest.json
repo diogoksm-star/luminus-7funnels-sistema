@@ -10,5 +10,15 @@
     "domain": "",
     "suggestedDomain": "the-whole-2026-06-29.luminus.app"
   },
-  "notes": "Relatorio gerado pela IA Luminus a partir dos arquivos brutos em fontes/."
+  "notes": "Relatorio gerado pela IA Luminus a partir dos arquivos brutos em fontes/.",
+  "tax": {
+    "provider": "Meta Ads Brasil",
+    "rate": 0.1215,
+    "components": {
+      "pisCofins": 0.0925,
+      "iss": 0.029
+    },
+    "label": "PIS/COFINS 9,25% + ISS 2,9%",
+    "calculation": "spend_with_tax = spend_without_tax * 1.1215"
+  }
 }

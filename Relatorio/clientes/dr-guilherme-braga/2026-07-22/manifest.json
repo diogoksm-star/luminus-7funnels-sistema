@@ -1,0 +1,23 @@
+{
+  "slug": "dr-guilherme-braga-2026-07-22",
+  "client": "Dr. Guilherme Braga",
+  "title": "Relatorio Dr. Guilherme Braga - Google + Meta - 22/07/2026",
+  "period": "01/07/2026 a 22/07/2026",
+  "reportDate": "2026-07-22",
+  "primaryReport": "relatorio/index.html",
+  "publication": {
+    "status": "local",
+    "domain": "https://grupoluminus.com.br/r/dr-guilherme-braga-2026-07-22"
+  },
+  "notes": "Relatorio consolidado com Google Ads extraido em texto e Meta Ads por planilhas de campanhas/anuncios. Engajamento separado de leads.",
+  "tax": {
+    "provider": "Meta Ads Brasil",
+    "rate": 0.1215,
+    "components": {
+      "pisCofins": 0.0925,
+      "iss": 0.029
+    },
+    "label": "PIS/COFINS 9,25% + ISS 2,9%",
+    "calculation": "spend_with_tax = spend_without_tax * 1.1215"
+  }
+}

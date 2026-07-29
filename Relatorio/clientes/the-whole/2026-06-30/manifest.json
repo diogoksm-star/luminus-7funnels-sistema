@@ -11,5 +11,15 @@
     "CA---Karen-A-reu-Campanhas-22-de-jun-de-2026-30-de-jun-de-2026.xlsx",
     "CA---Karen-A-reu-Conjuntos-de-anúncios-22-de-jun-de-2026-30-de-jun-de-2026.xlsx",
     "Forms 20_05_Leads_2026-06-21_2026-06-29.xls"
-  ]
+  ],
+  "tax": {
+    "provider": "Meta Ads Brasil",
+    "rate": 0.1215,
+    "components": {
+      "pisCofins": 0.0925,
+      "iss": 0.029
+    },
+    "label": "PIS/COFINS 9,25% + ISS 2,9%",
+    "calculation": "spend_with_tax = spend_without_tax * 1.1215"
+  }
 }

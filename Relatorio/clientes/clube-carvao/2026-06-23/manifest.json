@@ -13,10 +13,13 @@
   "notes": "Relatorio gerado pela IA Luminus a partir de campanhas, conjuntos e anuncios Meta Ads em fontes/. Linha agregada sem nome no arquivo de anuncios foi removida dos rankings.",
   "tax": {
     "provider": "Meta Ads Brasil",
-    "rate": 0.125,
-    "label": "Imposto Meta estimado",
-    "calculation": "spend_with_tax = spend_without_tax * 1.125",
-    "estimated": true
+    "rate": 0.1215,
+    "components": {
+      "pisCofins": 0.0925,
+      "iss": 0.029
+    },
+    "label": "PIS/COFINS 9,25% + ISS 2,9%",
+    "calculation": "spend_with_tax = spend_without_tax * 1.1215"
   },
   "metrics": {
     "spend": 1250.96,
