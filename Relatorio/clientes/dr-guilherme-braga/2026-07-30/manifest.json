@@ -1,0 +1,24 @@
+{
+  "slug": "dr-guilherme-braga-2026-07-30",
+  "client": "Dr. Guilherme Braga",
+  "title": "Relatório Dr. Guilherme Braga - Google + Meta - 30/07/2026",
+  "period": "01/07/2026 a 30/07/2026",
+  "reportDate": "2026-07-30",
+  "primaryReport": "relatorio/index.html",
+  "publication": {
+    "status": "local",
+    "domain": "https://grupoluminus.com.br/r/dr-guilherme-braga-2026-07-30",
+    "suggestedDomain": "https://grupoluminus.com.br/r/dr-guilherme-braga-2026-07-30"
+  },
+  "notes": "Relatório de fim de mês consolidado com Google Ads (01/07 a 29/07) e Meta Ads (01/07 a 30/07). 1.288 conversões/leads totais. Análise de bloqueios de criativos no Meta, estrutura de Remarketing pronta e calculadora comercial da call.",
+  "tax": {
+    "provider": "Meta Ads Brasil",
+    "rate": 0.1215,
+    "components": {
+      "pisCofins": 0.0925,
+      "iss": 0.029
+    },
+    "label": "PIS/COFINS 9,25% + ISS 2,9%",
+    "calculation": "spend_with_tax = spend_without_tax * 1.1215"
+  }
+}

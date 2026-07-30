@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, useEffect } from "react";
+import { useState } from "react";
 
 const PASSWORD_CORRECT = "GyNus26";
 
@@ -742,22 +742,16 @@ Escreva um texto curto, direto, sem clichê de marketing, aplicando esse ângulo
 }
 
 export default function ModelagemDeCriativosPage() {
-  const [isAuthenticated, setIsAuthenticated] = useState<boolean | null>(null);
+  const [isAuthenticated, setIsAuthenticated] = useState<boolean | null>(() => {
+    if (typeof window === "undefined") return null;
+    return sessionStorage.getItem("criativos_unlocked") === "true";
+  });
   const [passwordInput, setPasswordInput] = useState("");
   const [passwordError, setPasswordError] = useState(false);
   const [selectedFamilia, setSelectedFamilia] = useState("");
   const [lightboxSrc, setLightboxSrc] = useState<{ src: string; isVideo: boolean } | null>(null);
   const [copiedIndex, setCopiedIndex] = useState<number | null>(null);
   const [openDetails, setOpenDetails] = useState<Record<string, boolean>>({});
-
-  useEffect(() => {
-    const savedAuth = sessionStorage.getItem("criativos_unlocked");
-    if (savedAuth === "true") {
-      setIsAuthenticated(true);
-    } else {
-      setIsAuthenticated(false);
-    }
-  }, []);
 
   const handlePasswordSubmit = (e: React.FormEvent) => {
     e.preventDefault();
