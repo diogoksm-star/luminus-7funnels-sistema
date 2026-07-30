@@ -8,7 +8,7 @@
 :root{--bg:#f4efe7;--paper:#fffaf2;--ink:#17120d;--muted:#756a5d;--line:#e2d4bd;--gold:#b58a32;--gold2:#f4d98d;--green:#0e8f62;--red:#b42318;--blue:#1d4ed8;--dark-card:#1e1813}
 *{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-family:Inter,Segoe UI,Arial,sans-serif;font-size:14px;line-height:1.55}header{min-height:440px;padding:58px 52px;background:radial-gradient(circle at 72% 18%,rgba(244,217,141,.42),transparent 28%),linear-gradient(135deg,#100d0a,#2e2116 54%,#78522b);color:#fff;position:relative;overflow:hidden}header:after{content:"";position:absolute;inset:0;background-image:linear-gradient(rgba(255,255,255,.04) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.04) 1px,transparent 1px);background-size:54px 54px;opacity:.55}header>*{position:relative;z-index:1}.tag{display:inline-block;background:var(--gold2);color:#17120d;border-radius:999px;font-size:10px;font-weight:900;letter-spacing:.16em;text-transform:uppercase;padding:7px 12px;margin-bottom:22px}h1{font-size:clamp(44px,6.5vw,82px);line-height:.92;letter-spacing:-.06em;margin:0 0 20px;max-width:1050px}h1 span{color:var(--gold2)}.lead{max-width:940px;color:rgba(255,255,255,.76);font-size:17px;margin:0 0 28px}main{max-width:1320px;margin:auto;padding:34px 24px}section{margin:0 0 40px}.section-head{display:flex;gap:12px;align-items:flex-start;border-bottom:2px solid var(--line);padding-bottom:14px;margin-bottom:18px}.num{width:34px;height:34px;border-radius:11px;background:#17120d;color:white;display:grid;place-items:center;font-weight:950;flex:0 0 auto}h2{font-size:24px;font-weight:950;letter-spacing:-.035em;margin:0;color:var(--ink)}.sub{font-size:12px;color:var(--muted);max-width:940px}.grid-4{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}.grid-3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}.grid-2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}.kpi,.card{background:var(--paper);border:1px solid var(--line);border-radius:20px;padding:18px;box-shadow:0 1px 7px rgba(0,0,0,.04);min-width:0}header .kpi{background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.16);backdrop-filter:blur(16px);box-shadow:none}.kpi{border-top:4px solid var(--gold)}.kpi.good{border-top-color:var(--green)}.kpi.bad{border-top-color:var(--red)}.kpi.blue{border-top-color:var(--blue)}.kpi span{display:block;color:var(--muted);font-size:10px;text-transform:uppercase;letter-spacing:.1em;font-weight:950;margin-bottom:6px}header .kpi span{color:rgba(255,255,255,.55)}.kpi strong{display:block;font-size:28px;letter-spacing:-.045em;color:var(--ink)}header .kpi strong{color:var(--gold2)}.kpi small{color:var(--muted)}header .kpi small{color:rgba(255,255,255,.66)}.card h3{margin:0 0 12px}.table-wrap{overflow:auto;background:var(--paper);border:1px solid var(--line);border-radius:18px;max-width:100%}table{width:100%;border-collapse:collapse;min-width:920px}th{background:#17120d;color:rgba(255,255,255,.78);font-size:10px;letter-spacing:.07em;text-transform:uppercase;text-align:left;padding:10px}td{padding:10px;border-bottom:1px solid #eadcc8;vertical-align:top;color:#42372e}td small{display:block;color:var(--muted);font-size:10px;text-transform:uppercase;letter-spacing:.08em;margin-top:3px}tr.good td{background:#ecfdf5}tr.bad td{background:#fff0f0}.bar-row{display:grid;grid-template-columns:minmax(190px,290px) 1fr 92px;gap:12px;align-items:center;margin:10px 0}.bar-row span{font-weight:800;font-size:12px;color:var(--ink)}.bar-row div{height:12px;background:#ede0cf;border-radius:999px;overflow:hidden}.bar-row i{display:block;height:100%;border-radius:999px}.bar-row b{text-align:right;color:var(--ink);font-size:12px}.callout{background:#17120d;color:rgba(255,255,255,.78);border-radius:24px;padding:22px;border:1px solid rgba(255,255,255,.1)}.callout strong{color:var(--gold2)}.callout.warning{background:#2a1c12;border:1px solid #b58a32}.timeline{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}.step{background:var(--paper);border:1px solid var(--line);border-radius:20px;padding:18px}.step b{display:inline-grid;place-items:center;width:32px;height:32px;border-radius:99px;background:#17120d;color:var(--gold2);margin-bottom:10px}.step h3{font-size:15px;margin:0 0 8px;color:var(--ink)}.step p{margin:0;color:var(--muted);font-size:13px}
 /* Estilos da Mesa de Alinhamento / Call */
-.call-section{background:#17120d;color:#fff;border-radius:28px;padding:32px;border:1px solid rgba(244,217,141,.2);margin-top:40px}.call-section h2{color:var(--gold2);font-size:28px}.call-grid{display:grid;grid-template-columns:1.1fr 1fr;gap:24px;margin-top:20px}.call-field{margin-bottom:16px}.call-field label{display:block;font-size:11px;text-transform:uppercase;letter-spacing:.1em;color:rgba(255,255,255,.6);margin-bottom:6px;font-weight:700}.call-field input{width:100%;padding:12px 14px;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.2);border-radius:12px;color:#fff;font-size:15px;font-weight:600;outline:none}.call-field input:focus{border-color:var(--gold2);background:rgba(255,255,255,.12)}.call-kpi-card{background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.12);border-radius:18px;padding:18px;margin-bottom:12px}.call-kpi-card span{display:block;font-size:10px;text-transform:uppercase;letter-spacing:.1em;color:rgba(255,255,255,.5);font-weight:800}.call-kpi-card strong{display:block;font-size:26px;color:var(--gold2);font-weight:900;margin-top:4px}.call-btn{background:var(--gold2);color:#17120d;font-weight:900;border:none;padding:14px 28px;border-radius:999px;font-size:13px;letter-spacing:.08em;text-transform:uppercase;cursor:pointer;transition:transform .15s}.call-btn:hover{transform:scale(1.03)}footer{background:#17120d;color:rgba(255,255,255,.58);text-align:center;padding:18px;font-size:11px}@media(max-width:1050px){.grid-4,.grid-3,.grid-2,.timeline,.call-grid{grid-template-columns:1fr 1fr}}@media(max-width:700px){header{padding:42px 20px}main{padding:22px 12px}.grid-4,.grid-3,.grid-2,.timeline,.call-grid{grid-template-columns:1fr}.bar-row{grid-template-columns:1fr}table{min-width:760px}}
+.call-section{background:#17120d;color:#fff;border-radius:28px;padding:32px;border:1px solid rgba(244,217,141,.2);margin-top:40px}.call-section h2{color:var(--gold2);font-size:28px}.call-grid{display:grid;grid-template-columns:1.2fr 1fr;gap:24px;margin-top:20px}.call-block{background:rgba(255,255,255,.03);border:1px solid rgba(255,255,255,.1);border-radius:18px;padding:18px;margin-bottom:16px}.call-block h4{margin:0 0 14px;color:var(--gold2);font-size:14px;text-transform:uppercase;letter-spacing:.08em}.call-field-row{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:12px}.call-field{margin-bottom:12px}.call-field label{display:block;font-size:10px;text-transform:uppercase;letter-spacing:.1em;color:rgba(255,255,255,.6);margin-bottom:4px;font-weight:700}.call-field input{width:100%;padding:10px 12px;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.2);border-radius:10px;color:#fff;font-size:14px;font-weight:600;outline:none}.call-field input:focus{border-color:var(--gold2);background:rgba(255,255,255,.12)}.call-kpi-card{background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.12);border-radius:16px;padding:16px;margin-bottom:10px}.call-kpi-card span{display:block;font-size:10px;text-transform:uppercase;letter-spacing:.1em;color:rgba(255,255,255,.5);font-weight:800}.call-kpi-card strong{display:block;font-size:24px;color:var(--gold2);font-weight:900;margin-top:2px}.call-kpi-card small{color:rgba(255,255,255,.6);font-size:11px}.call-btn{background:var(--gold2);color:#17120d;font-weight:900;border:none;padding:14px 28px;border-radius:999px;font-size:13px;letter-spacing:.08em;text-transform:uppercase;cursor:pointer;transition:transform .15s}.call-btn:hover{transform:scale(1.03)}footer{background:#17120d;color:rgba(255,255,255,.58);text-align:center;padding:18px;font-size:11px}@media(max-width:1050px){.grid-4,.grid-3,.grid-2,.timeline,.call-grid{grid-template-columns:1fr 1fr}}@media(max-width:700px){header{padding:42px 20px}main{padding:22px 12px}.grid-4,.grid-3,.grid-2,.timeline,.call-grid,.call-field-row{grid-template-columns:1fr}.bar-row{grid-template-columns:1fr}table{min-width:760px}}
 </style>
 </head>
 <body>
@@ -158,7 +158,6 @@
     </div>
   </section>
 
-  <!-- NOVA SEÇÃO SOBRE OSCILAÇÃO NOS ÚLTIMOS DIAS E ESTRUTURA DE REMARKETING -->
   <section>
     <div class="section-head"><div class="num">6</div><div><h2>Análise de Ocorrências: Meta Ads & Estrutura de Remarketing</h2><div class="sub">Transparência total na operação: leitura da oscilação nos últimos dias de Julho e status das novas campanhas.</div></div></div>
     <div class="grid-2">
@@ -208,58 +207,120 @@
         <div class="num" style="background:var(--gold2);color:#17120d">8</div>
         <div>
           <h2>Mesa de Alinhamento Comercial & Calculadora da Call de Fim de Mês</h2>
-          <div class="sub" style="color:rgba(255,255,255,.7)">Área interativa para preenchimento ao vivo na reunião. Os dados inseridos são salvos automaticamente para o Dr. Guilherme Braga.</div>
+          <div class="sub" style="color:rgba(255,255,255,.7)">Calculadora dinâmica para preenchimento de agendamentos, valor de consulta e procedimentos individuais por plataforma (com salvamento no navegador).</div>
         </div>
       </div>
 
       <div class="call-grid">
         <div>
-          <h3 style="color:var(--gold2);margin-top:0;font-size:16px">1. Inserir Dados de Agendamentos & Vendas na Call</h3>
-          <div class="call-field">
-            <label>Agendamentos originados do Google PMAX:</label>
-            <input type="number" id="inputPmax" placeholder="Ex: 45" oninput="calculateCallMetrics()" />
+          <!-- BLOCO 1: CONSULTAS E AVALIAÇÕES -->
+          <div class="call-block">
+            <h4>1. Consultas & Avaliações (Agendamentos por Canal)</h4>
+            <div class="call-field-row">
+              <div class="call-field">
+                <label>Consultas Google PMAX (Qtd):</label>
+                <input type="number" id="inputConsultasPmax" placeholder="Ex: 35" oninput="calculateCallMetrics()" />
+              </div>
+              <div class="call-field">
+                <label>Consultas Google Search (Qtd):</label>
+                <input type="number" id="inputConsultasSearch" placeholder="Ex: 10" oninput="calculateCallMetrics()" />
+              </div>
+            </div>
+            <div class="call-field-row">
+              <div class="call-field">
+                <label>Consultas Meta Ads (Qtd):</label>
+                <input type="number" id="inputConsultasMeta" placeholder="Ex: 25" oninput="calculateCallMetrics()" />
+              </div>
+              <div class="call-field">
+                <label>Valor por Consulta (R$):</label>
+                <input type="number" id="inputValorConsulta" placeholder="Ex: 500" oninput="calculateCallMetrics()" />
+              </div>
+            </div>
           </div>
-          <div class="call-field">
-            <label>Agendamentos originados do Google Search:</label>
-            <input type="number" id="inputSearch" placeholder="Ex: 12" oninput="calculateCallMetrics()" />
+
+          <!-- BLOCO 2: PROCEDIMENTOS CASO A CASO POR PLATAFORMA -->
+          <div class="call-block">
+            <h4>2. Conversão em Procedimentos (Por Origem & Valor Real)</h4>
+            <div class="call-field-row">
+              <div class="call-field">
+                <label>PMAX - Qtd Procedimentos:</label>
+                <input type="number" id="inputProcPmaxQtd" placeholder="Ex: 8" oninput="calculateCallMetrics()" />
+              </div>
+              <div class="call-field">
+                <label>PMAX - Faturamento Total (R$):</label>
+                <input type="number" id="inputProcPmaxValor" placeholder="Ex: 28000" oninput="calculateCallMetrics()" />
+              </div>
+            </div>
+
+            <div class="call-field-row">
+              <div class="call-field">
+                <label>Search - Qtd Procedimentos:</label>
+                <input type="number" id="inputProcSearchQtd" placeholder="Ex: 3" oninput="calculateCallMetrics()" />
+              </div>
+              <div class="call-field">
+                <label>Search - Faturamento Total (R$):</label>
+                <input type="number" id="inputProcSearchValor" placeholder="Ex: 15000" oninput="calculateCallMetrics()" />
+              </div>
+            </div>
+
+            <div class="call-field-row">
+              <div class="call-field">
+                <label>Meta - Qtd Procedimentos:</label>
+                <input type="number" id="inputProcMetaQtd" placeholder="Ex: 5" oninput="calculateCallMetrics()" />
+              </div>
+              <div class="call-field">
+                <label>Meta - Faturamento Total (R$):</label>
+                <input type="number" id="inputProcMetaValor" placeholder="Ex: 20000" oninput="calculateCallMetrics()" />
+              </div>
+            </div>
           </div>
-          <div class="call-field">
-            <label>Agendamentos originados do Meta Ads:</label>
-            <input type="number" id="inputMeta" placeholder="Ex: 38" oninput="calculateCallMetrics()" />
-          </div>
-          <div class="call-field">
-            <label>Total de Procedimentos / Consultas Realizadas (Fechados):</label>
-            <input type="number" id="inputProcedimentos" placeholder="Ex: 18" oninput="calculateCallMetrics()" />
-          </div>
-          <div class="call-field">
-            <label>Ticket Médio Estimado por Procedimento (R$):</label>
-            <input type="number" id="inputTicket" placeholder="Ex: 3500" oninput="calculateCallMetrics()" />
-          </div>
+
           <button class="call-btn" onclick="saveCallData()">💾 Salvar Dados da Call no Navegador</button>
           <span id="saveNotice" style="display:block;margin-top:8px;font-size:11px;color:#6ee7b7;font-weight:700"></span>
         </div>
 
         <div>
-          <h3 style="color:var(--gold2);margin-top:0;font-size:16px">2. Resultados & Retorno Calculados em Tempo Real</h3>
+          <!-- BLOCO 3: CARDS DE RETORNO E ROI DETALHADOS -->
+          <h3 style="color:var(--gold2);margin-top:0;font-size:16px">3. Retorno & ROI Calculados por Plataforma</h3>
           
           <div class="call-kpi-card">
-            <span>Total de Agendamentos da Operação</span>
-            <strong id="resAgendamentos">0 agendamentos</strong>
+            <span>Visão de Agendamentos & Consultas</span>
+            <strong id="resConsultasSummary">0 consultas (R$ 0,00)</strong>
+            <small id="resConsultasSub">PMAX: 0 | Search: 0 | Meta: 0</small>
           </div>
 
           <div class="call-kpi-card">
-            <span>Taxa de Conversão da Agenda (Agendamento ➔ Procedimento)</span>
-            <strong id="resTaxaConversao">0.0%</strong>
+            <span>Visão de Procedimentos Realizados</span>
+            <strong id="resProcedimentosSummary">0 procedimentos (R$ 0,00)</strong>
+            <small id="resTaxaGlobal">Taxa de Conversão da Consulta ➔ Procedimento: 0.0%</small>
           </div>
 
-          <div class="call-kpi-card">
-            <span>Faturamento Bruto Estimado Gerado</span>
-            <strong id="resFaturamento">R$ 0,00</strong>
+          <!-- RETORNO PMAX -->
+          <div class="call-kpi-card" style="border-left:4px solid var(--gold2)">
+            <span>🟢 Google PMAX (Investimento: R$ 957,66)</span>
+            <strong id="resRoiPmax" style="color:var(--gold2)">R$ 0,00 (0.0x ROI)</strong>
+            <small id="resSubPmax">Faturamento Consultas + Procedimentos PMAX</small>
           </div>
 
-          <div class="call-kpi-card" style="border-color:var(--gold2);background:rgba(244,217,141,.08)">
-            <span>ROI Real da Mídia Paga (Retorno / Investimento R$ 7.158,79)</span>
-            <strong id="resROI" style="color:#6ee7b7">0.0x ROI</strong>
+          <!-- RETORNO SEARCH -->
+          <div class="call-kpi-card" style="border-left:4px solid #3b82f6">
+            <span>🔵 Google Search (Investimento: R$ 2.914,70)</span>
+            <strong id="resRoiSearch" style="color:#93c5fd">R$ 0,00 (0.0x ROI)</strong>
+            <small id="resSubSearch">Faturamento Consultas + Procedimentos Search</small>
+          </div>
+
+          <!-- RETORNO META ADS -->
+          <div class="call-kpi-card" style="border-left:4px solid #10b981">
+            <span>🟣 Meta Ads (Investimento c/ imposto: R$ 3.286,43)</span>
+            <strong id="resRoiMeta" style="color:#6ee7b7">R$ 0,00 (0.0x ROI)</strong>
+            <small id="resSubMeta">Faturamento Consultas + Procedimentos Meta</small>
+          </div>
+
+          <!-- ROI TOTAL CONSOLIDADO -->
+          <div class="call-kpi-card" style="border:2px solid var(--gold2);background:rgba(244,217,141,.12)">
+            <span>🏆 Faturamento Total Bruto & ROI Geral de Mídia (R$ 7.158,79)</span>
+            <strong id="resFatTotal" style="color:var(--gold2);font-size:28px">R$ 0,00</strong>
+            <small id="resRoiGeral" style="color:#6ee7b7;font-size:14px;font-weight:800">0.0x ROI Consolidado</small>
           </div>
         </div>
       </div>
@@ -270,50 +331,107 @@
 <footer>Relatório gerado pela Luminus em 30/07/2026 - Fontes: Google Ads TXT + Meta Ads XLSX.</footer>
 
 <script>
-const INVESTIMENTO_TOTAL_COM_IMPOSTO = 7158.79;
+const GASTO_PMAX = 957.66;
+const GASTO_SEARCH = 2914.70;
+const GASTO_META_COM_IMPOSTO = 3286.43;
+const GASTO_TOTAL_MIDIA = 7158.79;
 
 function calculateCallMetrics() {
-  const pmax = parseFloat(document.getElementById('inputPmax').value) || 0;
-  const search = parseFloat(document.getElementById('inputSearch').value) || 0;
-  const meta = parseFloat(document.getElementById('inputMeta').value) || 0;
-  const procedimentos = parseFloat(document.getElementById('inputProcedimentos').value) || 0;
-  const ticket = parseFloat(document.getElementById('inputTicket').value) || 0;
+  const cPmax = parseFloat(document.getElementById('inputConsultasPmax').value) || 0;
+  const cSearch = parseFloat(document.getElementById('inputConsultasSearch').value) || 0;
+  const cMeta = parseFloat(document.getElementById('inputConsultasMeta').value) || 0;
+  const valorConsulta = parseFloat(document.getElementById('inputValorConsulta').value) || 0;
 
-  const totalAgendamentos = pmax + search + meta;
-  const taxaConversao = totalAgendamentos > 0 ? ((procedimentos / totalAgendamentos) * 100).toFixed(1) : '0.0';
-  const faturamento = procedimentos * ticket;
-  const roi = INVESTIMENTO_TOTAL_COM_IMPOSTO > 0 ? (faturamento / INVESTIMENTO_TOTAL_COM_IMPOSTO).toFixed(2) : '0.00';
+  const prPmaxQtd = parseFloat(document.getElementById('inputProcPmaxQtd').value) || 0;
+  const prPmaxValor = parseFloat(document.getElementById('inputProcPmaxValor').value) || 0;
 
-  document.getElementById('resAgendamentos').innerText = `${totalAgendamentos} agendamentos`;
-  document.getElementById('resTaxaConversao').innerText = `${taxaConversao}%`;
-  document.getElementById('resFaturamento').innerText = `R$ ${faturamento.toLocaleString('pt-BR', {minimumFractionDigits: 2})}`;
-  document.getElementById('resROI').innerText = `${roi}x ROI (${((faturamento - INVESTIMENTO_TOTAL_COM_IMPOSTO) / INVESTIMENTO_TOTAL_COM_IMPOSTO * 100).toFixed(0)}%)`;
+  const prSearchQtd = parseFloat(document.getElementById('inputProcSearchQtd').value) || 0;
+  const prSearchValor = parseFloat(document.getElementById('inputProcSearchValor').value) || 0;
+
+  const prMetaQtd = parseFloat(document.getElementById('inputProcMetaQtd').value) || 0;
+  const prMetaValor = parseFloat(document.getElementById('inputProcMetaValor').value) || 0;
+
+  const totalConsultas = cPmax + cSearch + cMeta;
+  const fatConsultasPmax = cPmax * valorConsulta;
+  const fatConsultasSearch = cSearch * valorConsulta;
+  const fatConsultasMeta = cMeta * valorConsulta;
+  const fatConsultasTotal = totalConsultas * valorConsulta;
+
+  const totalProcedimentos = prPmaxQtd + prSearchQtd + prMetaQtd;
+  const fatProcedimentosTotal = prPmaxValor + prSearchValor + prMetaValor;
+
+  const fatPmaxTotal = fatConsultasPmax + prPmaxValor;
+  const fatSearchTotal = fatConsultasSearch + prSearchValor;
+  const fatMetaTotal = fatConsultasMeta + prMetaValor;
+  const fatGeralTotal = fatConsultasTotal + fatProcedimentosTotal;
+
+  const roiPmax = GASTO_PMAX > 0 ? (fatPmaxTotal / GASTO_PMAX).toFixed(2) : '0.00';
+  const roiSearch = GASTO_SEARCH > 0 ? (fatSearchTotal / GASTO_SEARCH).toFixed(2) : '0.00';
+  const roiMeta = GASTO_META_COM_IMPOSTO > 0 ? (fatMetaTotal / GASTO_META_COM_IMPOSTO).toFixed(2) : '0.00';
+  const roiGeral = GASTO_TOTAL_MIDIA > 0 ? (fatGeralTotal / GASTO_TOTAL_MIDIA).toFixed(2) : '0.00';
+
+  const taxaGlobal = totalConsultas > 0 ? ((totalProcedimentos / totalConsultas) * 100).toFixed(1) : '0.0';
+
+  document.getElementById('resConsultasSummary').innerText = `${totalConsultas} consultas (R$ ${fatConsultasTotal.toLocaleString('pt-BR', {minimumFractionDigits: 2})})`;
+  document.getElementById('resConsultasSub').innerText = `PMAX: ${cPmax} | Search: ${cSearch} | Meta: ${cMeta}`;
+
+  document.getElementById('resProcedimentosSummary').innerText = `${totalProcedimentos} procedimentos (R$ ${fatProcedimentosTotal.toLocaleString('pt-BR', {minimumFractionDigits: 2})})`;
+  document.getElementById('resTaxaGlobal').innerText = `Taxa de Conversão da Consulta ➔ Procedimento: ${taxaGlobal}%`;
+
+  document.getElementById('resRoiPmax').innerText = `R$ ${fatPmaxTotal.toLocaleString('pt-BR', {minimumFractionDigits: 2})} (${roiPmax}x ROI)`;
+  document.getElementById('resSubPmax').innerText = `Consultas R$ ${fatConsultasPmax.toLocaleString('pt-BR')} + Proc. R$ ${prPmaxValor.toLocaleString('pt-BR')}`;
+
+  document.getElementById('resRoiSearch').innerText = `R$ ${fatSearchTotal.toLocaleString('pt-BR', {minimumFractionDigits: 2})} (${roiSearch}x ROI)`;
+  document.getElementById('resSubSearch').innerText = `Consultas R$ ${fatConsultasSearch.toLocaleString('pt-BR')} + Proc. R$ ${prSearchValor.toLocaleString('pt-BR')}`;
+
+  document.getElementById('resRoiMeta').innerText = `R$ ${fatMetaTotal.toLocaleString('pt-BR', {minimumFractionDigits: 2})} (${roiMeta}x ROI)`;
+  document.getElementById('resSubMeta').innerText = `Consultas R$ ${fatConsultasMeta.toLocaleString('pt-BR')} + Proc. R$ ${prMetaValor.toLocaleString('pt-BR')}`;
+
+  document.getElementById('resFatTotal').innerText = `R$ ${fatGeralTotal.toLocaleString('pt-BR', {minimumFractionDigits: 2})}`;
+  document.getElementById('resRoiGeral').innerText = `${roiGeral}x ROI Consolidado (${((fatGeralTotal - GASTO_TOTAL_MIDIA) / GASTO_TOTAL_MIDIA * 100).toFixed(0)}% de lucro sobre mídia)`;
 }
 
 function saveCallData() {
   const data = {
-    pmax: document.getElementById('inputPmax').value,
-    search: document.getElementById('inputSearch').value,
-    meta: document.getElementById('inputMeta').value,
-    procedimentos: document.getElementById('inputProcedimentos').value,
-    ticket: document.getElementById('inputTicket').value,
+    cPmax: document.getElementById('inputConsultasPmax').value,
+    cSearch: document.getElementById('inputConsultasSearch').value,
+    cMeta: document.getElementById('inputConsultasMeta').value,
+    valorConsulta: document.getElementById('inputValorConsulta').value,
+
+    prPmaxQtd: document.getElementById('inputProcPmaxQtd').value,
+    prPmaxValor: document.getElementById('inputProcPmaxValor').value,
+
+    prSearchQtd: document.getElementById('inputProcSearchQtd').value,
+    prSearchValor: document.getElementById('inputProcSearchValor').value,
+
+    prMetaQtd: document.getElementById('inputProcMetaQtd').value,
+    prMetaValor: document.getElementById('inputProcMetaValor').value,
   };
-  localStorage.setItem('luminus_call_data_dr_guilherme_30072026', JSON.stringify(data));
+  localStorage.setItem('luminus_call_data_dr_guilherme_v2_30072026', JSON.stringify(data));
   const notice = document.getElementById('saveNotice');
   notice.innerText = '✅ Dados da call salvos com sucesso!';
   setTimeout(() => notice.innerText = '', 3000);
 }
 
 function loadCallData() {
-  const saved = localStorage.getItem('luminus_call_data_dr_guilherme_30072026');
+  const saved = localStorage.getItem('luminus_call_data_dr_guilherme_v2_30072026');
   if (saved) {
     try {
       const data = JSON.parse(saved);
-      if (data.pmax) document.getElementById('inputPmax').value = data.pmax;
-      if (data.search) document.getElementById('inputSearch').value = data.search;
-      if (data.meta) document.getElementById('inputMeta').value = data.meta;
-      if (data.procedimentos) document.getElementById('inputProcedimentos').value = data.procedimentos;
-      if (data.ticket) document.getElementById('inputTicket').value = data.ticket;
+      if (data.cPmax) document.getElementById('inputConsultasPmax').value = data.cPmax;
+      if (data.cSearch) document.getElementById('inputConsultasSearch').value = data.cSearch;
+      if (data.cMeta) document.getElementById('inputConsultasMeta').value = data.cMeta;
+      if (data.valorConsulta) document.getElementById('inputValorConsulta').value = data.valorConsulta;
+
+      if (data.prPmaxQtd) document.getElementById('inputProcPmaxQtd').value = data.prPmaxQtd;
+      if (data.prPmaxValor) document.getElementById('inputProcPmaxValor').value = data.prPmaxValor;
+
+      if (data.prSearchQtd) document.getElementById('inputProcSearchQtd').value = data.prSearchQtd;
+      if (data.prSearchValor) document.getElementById('inputProcSearchValor').value = data.prSearchValor;
+
+      if (data.prMetaQtd) document.getElementById('inputProcMetaQtd').value = data.prMetaQtd;
+      if (data.prMetaValor) document.getElementById('inputProcMetaValor').value = data.prMetaValor;
+
       calculateCallMetrics();
     } catch(e) {}
   }
