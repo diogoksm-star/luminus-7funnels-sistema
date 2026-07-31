@@ -2,7 +2,7 @@
 
 import { useState } from "react";
 
-const PASSWORD_CORRECT = "GyNus26";
+const VALID_PASSWORDS = ["guilda", "GyNus26"];
 
 interface Formato {
   id: string;
@@ -755,7 +755,11 @@ export default function ModelagemDeCriativosPage() {
 
   const handlePasswordSubmit = (e: React.FormEvent) => {
     e.preventDefault();
-    if (passwordInput === PASSWORD_CORRECT) {
+    const cleanInput = passwordInput.trim().toLowerCase();
+    const isValid = VALID_PASSWORDS.some(
+      (pw) => pw.toLowerCase() === cleanInput
+    );
+    if (isValid) {
       sessionStorage.setItem("criativos_unlocked", "true");
       setIsAuthenticated(true);
       setPasswordError(false);
