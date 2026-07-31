@@ -869,8 +869,8 @@ export default function ModelagemDeCriativosPage() {
         }
       `}</style>
 
-      {/* Header Sticky */}
-      <header className="sticky top-0 z-40 border-b border-[#1c1c1c] bg-[#0a0a0a]/90 backdrop-blur-md">
+      {/* Header */}
+      <header className="border-b border-[#1c1c1c] bg-[#0a0a0a]">
         <div className="mx-auto max-w-6xl px-6 py-6 max-md:px-4">
           <div className="flex flex-col md:flex-row md:items-center md:justify-between gap-4">
             <div>
