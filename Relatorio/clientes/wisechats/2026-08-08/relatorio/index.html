@@ -1,0 +1,366 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Proposta de Coprodução — WiseChats</title>
+<style>
+  :root {
+    --bg: #0a0b0d;
+    --paper: #141519;
+    --paper-2: #1a1c21;
+    --ink: #f4f2ec;
+    --muted: #97a0ac;
+    --line: #262931;
+    --gold: #e0b843;
+    --gold-2: #f2cd63;
+    --gold-soft: rgba(224, 184, 67, 0.1);
+    --gold-line: rgba(224, 184, 67, 0.35);
+  }
+  * { box-sizing: border-box; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  html, body { margin: 0; padding: 0; }
+  @page { size: A4; margin: 0; }
+  body {
+    background: var(--bg);
+    color: var(--ink);
+    font-family: "Segoe UI", Inter, ui-sans-serif, system-ui, -apple-system, sans-serif;
+    line-height: 1.5;
+    font-size: 13.5px;
+  }
+  .shell { width: min(920px, calc(100% - 56px)); margin: 0 auto; }
+
+  /* HERO */
+  .hero {
+    background:
+      radial-gradient(ellipse 900px 420px at 15% -10%, rgba(224,184,67,0.16), transparent 60%),
+      linear-gradient(180deg, #101114 0%, #0a0b0d 100%);
+    border-bottom: 1px solid var(--line);
+    padding: 40px 0 30px;
+  }
+  .hero .kicker {
+    font-size: 11px;
+    text-transform: uppercase;
+    letter-spacing: 0.22em;
+    color: var(--gold);
+    font-weight: 700;
+    margin-bottom: 12px;
+  }
+  .hero h1 {
+    font-size: 36px;
+    margin: 0 0 8px;
+    letter-spacing: -0.015em;
+    color: var(--ink);
+    font-weight: 800;
+  }
+  .hero .sub {
+    font-size: 16px;
+    color: var(--muted);
+    margin: 0 0 18px;
+  }
+  .hero .rule {
+    width: 64px; height: 3px;
+    background: linear-gradient(90deg, var(--gold), transparent);
+    margin-bottom: 18px;
+  }
+  .hero p.desc {
+    font-size: 14.5px;
+    color: #cfd3da;
+    max-width: 620px;
+    margin: 0 0 22px;
+  }
+  .hero-for {
+    display: inline-flex;
+    align-items: center;
+    gap: 12px;
+    background: var(--paper);
+    border: 1px solid var(--line);
+    border-radius: 999px;
+    padding: 8px 18px 8px 8px;
+  }
+  .hero-for .avatar {
+    width: 30px; height: 30px;
+    border-radius: 50%;
+    background: var(--gold);
+    color: #16130a;
+    display: flex; align-items: center; justify-content: center;
+    font-weight: 800;
+    font-size: 13px;
+  }
+  .hero-for .who strong { display: block; font-size: 12.5px; color: var(--ink); }
+  .hero-for .who span { font-size: 11px; color: var(--muted); }
+
+  section.block { padding: 30px 0; border-bottom: 1px solid var(--line); }
+  section.block:last-of-type { border-bottom: none; }
+  .eyebrow {
+    font-size: 11px;
+    text-transform: uppercase;
+    letter-spacing: 0.14em;
+    color: var(--gold);
+    font-weight: 700;
+    margin-bottom: 6px;
+  }
+  h2.h {
+    font-size: 22px;
+    margin: 0 0 6px;
+    color: var(--ink);
+    font-weight: 800;
+    letter-spacing: -0.01em;
+  }
+  p.lead {
+    color: var(--muted);
+    font-size: 13.5px;
+    margin: 0 0 20px;
+    max-width: 640px;
+  }
+
+  /* ICON CARDS */
+  .card-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 12px;
+  }
+  .icon-card {
+    background: var(--paper);
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    padding: 16px;
+  }
+  .icon-card .ic {
+    width: 34px; height: 34px;
+    border-radius: 9px;
+    background: var(--gold-soft);
+    border: 1px solid var(--gold-line);
+    display: flex; align-items: center; justify-content: center;
+    margin-bottom: 10px;
+  }
+  .icon-card .ic svg { width: 17px; height: 17px; stroke: var(--gold); fill: none; }
+  .icon-card strong { display: block; font-size: 13.5px; margin-bottom: 3px; color: var(--ink); }
+  .icon-card span { font-size: 12px; color: var(--muted); line-height: 1.4; }
+
+  /* SCOPE LIST */
+  .scope-list { display: flex; flex-direction: column; gap: 0; }
+  .scope-row {
+    display: grid;
+    grid-template-columns: 34px 1fr;
+    gap: 12px;
+    padding: 11px 0;
+    border-top: 1px solid var(--line);
+    align-items: baseline;
+  }
+  .scope-row:last-child { border-bottom: 1px solid var(--line); }
+  .scope-row .idx { color: var(--gold); font-weight: 800; font-size: 12px; }
+  .scope-row .txt strong { color: var(--ink); font-size: 13.5px; }
+  .scope-row .txt span { display: block; color: var(--muted); font-size: 12px; margin-top: 1px; }
+
+  /* INVESTMENT */
+  .invest-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 18px;
+    margin-top: 6px;
+  }
+  .price-card {
+    background: var(--paper);
+    border: 1px solid var(--line);
+    border-radius: 14px;
+    padding: 24px;
+    text-align: center;
+  }
+  .price-card.hi {
+    border-color: var(--gold-line);
+    background: radial-gradient(ellipse at top, var(--gold-soft), var(--paper) 70%);
+  }
+  .price-card .tag {
+    display: inline-block;
+    font-size: 10.5px;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    font-weight: 700;
+    color: var(--muted);
+    border: 1px solid var(--line);
+    border-radius: 999px;
+    padding: 3px 12px;
+    margin-bottom: 14px;
+  }
+  .price-card h3 { font-size: 15px; margin: 0 0 16px; color: var(--ink); }
+  .price-card .num {
+    font-size: 40px;
+    font-weight: 800;
+    color: var(--gold-2);
+    letter-spacing: -0.02em;
+    line-height: 1;
+  }
+  .price-card .num small { font-size: 14px; font-weight: 500; color: var(--muted); }
+  .price-card .plus {
+    font-size: 26px;
+    font-weight: 800;
+    color: var(--ink);
+    margin: 6px 0 4px;
+  }
+  .price-card .basis { font-size: 12px; color: var(--muted); margin-top: 10px; }
+  .basis-note {
+    margin-top: 16px;
+    font-size: 11.5px;
+    color: var(--muted);
+    text-align: center;
+  }
+
+  .next-step {
+    background: linear-gradient(135deg, var(--gold), var(--gold-2));
+    color: #17140a;
+    border-radius: 14px;
+    padding: 22px 26px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 20px;
+  }
+  .next-step h3 { margin: 0 0 4px; font-size: 16px; }
+  .next-step p { margin: 0; color: #3a3212; font-size: 12.5px; }
+
+  footer {
+    padding: 16px 0 30px;
+    font-size: 10.5px;
+    color: var(--muted);
+    display: flex;
+    justify-content: space-between;
+  }
+
+  @media print {
+    .icon-card, .price-card, .scope-row, .next-step { break-inside: avoid; }
+    section.block { break-inside: avoid; }
+  }
+</style>
+</head>
+<body>
+
+  <div class="hero">
+    <div class="shell">
+      <div class="kicker">Proposta de Coprodução</div>
+      <h1>WiseChats × Diogo Kaleo</h1>
+      <p class="sub">Marketing completo — do zero à venda</p>
+      <div class="rule"></div>
+      <p class="desc">Coprodução de marketing. Eu assumo estratégia, tráfego, copy, funil e página — inteiro, numa operação só.</p>
+      <div class="hero-for">
+        <div class="avatar">AM</div>
+        <div class="who"><strong>Allan Moreno</strong><span>WiseChats.ai</span></div>
+      </div>
+    </div>
+  </div>
+
+  <section class="block">
+    <div class="shell">
+      <div class="eyebrow">Minha atuação</div>
+      <h2 class="h">Estrategista digital da operação</h2>
+      <p class="lead">Não entro só pra criar oferta — entro como estrategista digital da operação inteira, pra qualquer modelo: lançamento, evento, recorrência, tráfego direto ou low-ticket.</p>
+      <div class="card-grid">
+        <div class="icon-card">
+          <div class="ic"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9" stroke-width="1.6"/><circle cx="12" cy="12" r="4.5" stroke-width="1.6"/><circle cx="12" cy="12" r="1" fill="currentColor" stroke="none"/></svg></div>
+          <strong>Gestão de tráfego pago</strong>
+          <span>Estruturação e operação de campanhas de aquisição.</span>
+        </div>
+        <div class="icon-card">
+          <div class="ic"><svg viewBox="0 0 24 24"><path d="M4 5h16M4 12h10M4 19h6" stroke-width="1.6" stroke-linecap="round"/></svg></div>
+          <strong>Estratégia e funil</strong>
+          <span>Arquitetura de aquisição ponta a ponta, etapa por etapa.</span>
+        </div>
+        <div class="icon-card">
+          <div class="ic"><svg viewBox="0 0 24 24"><path d="M4 20l4-1 11-11-3-3L5 16l-1 4z" stroke-width="1.6" stroke-linejoin="round"/></svg></div>
+          <strong>Copywriting</strong>
+          <span>Copy de oferta, página, anúncio e roteiro de VSL.</span>
+        </div>
+        <div class="icon-card">
+          <div class="ic"><svg viewBox="0 0 24 24"><rect x="3.5" y="4" width="17" height="16" rx="2" stroke-width="1.6"/><path d="M3.5 9h17" stroke-width="1.6"/></svg></div>
+          <strong>Desenvolvimento de páginas</strong>
+          <span>Páginas de venda construídas para converter.</span>
+        </div>
+        <div class="icon-card">
+          <div class="ic"><svg viewBox="0 0 24 24"><rect x="3.5" y="3.5" width="17" height="17" rx="2" stroke-width="1.6"/><path d="M3.5 15l4.5-4.5 3 3 4-4 5.5 5.5" stroke-width="1.6" stroke-linejoin="round"/></svg></div>
+          <strong>Criativos de venda</strong>
+          <span>Estáticos, campanha e peças para cada etapa do funil.</span>
+        </div>
+        <div class="icon-card">
+          <div class="ic"><svg viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="6.5" stroke-width="1.6"/><path d="M19.5 19.5l-4-4" stroke-width="1.6" stroke-linecap="round"/></svg></div>
+          <strong>Pesquisa de mercado</strong>
+          <span>Benchmark de concorrentes e mapeamento de referência.</span>
+        </div>
+        <div class="icon-card">
+          <div class="ic"><svg viewBox="0 0 24 24"><path d="M12 3l9 4.5-9 4.5-9-4.5L12 3z" stroke-width="1.6" stroke-linejoin="round"/><path d="M3 12l9 4.5 9-4.5" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+          <strong>Infraestrutura e tracking</strong>
+          <span>Checkout, UTMs e tracking configurados ponta a ponta.</span>
+        </div>
+        <div class="icon-card">
+          <div class="ic"><svg viewBox="0 0 24 24"><path d="M3 11.5L21 4l-7.5 18-2-8-8.5-2.5z" stroke-width="1.6" stroke-linejoin="round"/></svg></div>
+          <strong>Automação de disparos</strong>
+          <span>E-mail marketing, automação de WhatsApp e área de membros.</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="block">
+    <div class="shell">
+      <div class="eyebrow">Escopo completo</div>
+      <h2 class="h">O que fica comigo</h2>
+      <div class="scope-list">
+        <div class="scope-row"><span class="idx">01</span><div class="txt"><strong>Pesquisa de mercado e benchmark de concorrentes</strong><span>Mapeamento de quem já vende bem no nicho de comunidades e IA.</span></div></div>
+        <div class="scope-row"><span class="idx">02</span><div class="txt"><strong>Pesquisa de referência</strong><span>Modelos e cases que já funcionam, adaptados pra realidade da WiseChats.</span></div></div>
+        <div class="scope-row"><span class="idx">03</span><div class="txt"><strong>Estratégia de aquisição e funil completo</strong><span>Do primeiro contato até o fechamento, ponta a ponta.</span></div></div>
+        <div class="scope-row"><span class="idx">04</span><div class="txt"><strong>Desenho e arquitetura do funil</strong><span>Etapas, gatilhos e jornada do lead mapeados.</span></div></div>
+        <div class="scope-row"><span class="idx">05</span><div class="txt"><strong>Gestão de tráfego pago</strong><span>Estruturação e operação das campanhas de aquisição.</span></div></div>
+        <div class="scope-row"><span class="idx">06</span><div class="txt"><strong>Copy de oferta, página e anúncios</strong><span>Toda a copy de conversão — nutrição, follow-up e venda.</span></div></div>
+        <div class="scope-row"><span class="idx">07</span><div class="txt"><strong>Roteiro e produção de VSL</strong><span>Vídeo de vendas estruturado pra reforçar prova e conversão.</span></div></div>
+        <div class="scope-row"><span class="idx">08</span><div class="txt"><strong>Criativos estáticos de venda</strong><span>Posts, anúncios e materiais de campanha.</span></div></div>
+        <div class="scope-row"><span class="idx">09</span><div class="txt"><strong>Desenvolvimento das páginas de venda</strong><span>Construção da camada de conversão, não só o design.</span></div></div>
+        <div class="scope-row"><span class="idx">10</span><div class="txt"><strong>Infraestrutura de tracking</strong><span>Checkout, UTMs e tracking configurados ponta a ponta.</span></div></div>
+        <div class="scope-row"><span class="idx">11</span><div class="txt"><strong>Automação e disparos</strong><span>E-mail marketing, automação de WhatsApp e área de membros.</span></div></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="block">
+    <div class="shell">
+      <div class="eyebrow">Investimento</div>
+      <h2 class="h">Duas formas de entrar</h2>
+      <p class="lead">Mesmo escopo de trabalho nas duas. A diferença é só como isso é pago — você escolhe a que fizer mais sentido pro seu momento.</p>
+
+      <div class="invest-grid">
+        <div class="price-card">
+          <div class="tag">Opção A</div>
+          <h3>Participação plena</h3>
+          <div class="num">20%</div>
+          <div class="basis">da receita bruta da plataforma, sem fixo mensal.</div>
+        </div>
+        <div class="price-card hi">
+          <div class="tag">Opção B</div>
+          <h3>Fixo + participação</h3>
+          <div class="num">R$ 3.000<small>/mês</small></div>
+          <div class="plus">+ 12%</div>
+          <div class="basis">da receita bruta da plataforma.</div>
+        </div>
+      </div>
+
+      <p class="basis-note">Em ambas as opções, o percentual incide sobre a receita bruta que passa pela sua plataforma de vendas, somando todos os produtos — educacional, SaaS e implementação.</p>
+    </div>
+  </section>
+
+  <section class="block" style="border-bottom:none;">
+    <div class="shell">
+      <div class="next-step">
+        <div>
+          <h3>Próximo passo</h3>
+          <p>Escolher a opção de investimento e alinhar prazo mínimo de vigência — sugestão de 90 dias.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <div class="shell" style="display:flex; justify-content:space-between; width:100%;">
+      <span>Proposta de Coprodução — WiseChats</span>
+      <span>Diogo Kaleo · 08/08/2026</span>
+    </div>
+  </footer>
+
+</body>
+</html>
