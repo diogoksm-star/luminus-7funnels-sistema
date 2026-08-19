@@ -11,9 +11,11 @@ Objetivo: impedir que a luminus volte para linguagem antiga de agencia, expert g
 | Aposentado | Usar agora |
 |---|---|
 | SCAN | Diagnostico |
-| BUILD | Projetos de Implementacao |
-| RUN / RUN Core / RUN Growth | FLUXO Essencial / FLUXO Core / FLUXO Scale |
-| STACK | FLUXO Scale + projetos sob demanda |
+| BUILD | escopo dentro do FLUXO (implementacao nao e mais projeto avulso) |
+| RUN / RUN Core / RUN Growth | FLUXO (agencia, sem tiers nomeados, ver abaixo) |
+| STACK | Luminus Scale (coproducao) |
+| FLUXO Essencial / Core / Scale (tiers fixos, descontinuados ago/2026) | FLUXO — piso R$4.000/mes, escopo variavel |
+| Projeto de Oferta/LP/Tracking/Automacao (trilha separada, descontinuada ago/2026) | Implementacao dentro do escopo do FLUXO (empurra o preco pra cima da regua) |
 | 7Funnels / 7FUNNELS | luminus |
 | Agencia de trafego | Arquitetura de Receita |
 | Expert como eixo central | Autoridade pratica / negocio real com demanda |
@@ -112,26 +114,28 @@ Estrutura preferida:
 
 ---
 
-## Oferta atual
+## Oferta atual (v3.0, ago/2026)
 
-### Servicos recorrentes - Sistema FLUXO(TM)
+### FLUXO(TM) — agencia, sem tiers fixos
 
-| Plano | Investimento | ICP |
-|---|---|---|
-| FLUXO Essencial | R$2.500/mes | R$30-50k/mes |
-| FLUXO Core | R$3.500/mes | R$40-100k/mes |
-| FLUXO Scale | R$4.800/mes | R$80-200k/mes |
+| Investimento/mes | Escopo de referencia |
+|---|---|
+| R$4.000 (piso) | Google Ads + Meta Ads, criativos, landing pages |
+| R$6.000 | Google + Meta + TikTok (3 canais), mais criativos, mais LPs, IA opcional |
+| Acima de R$6.000 | Mais canais/frentes, implementacao mais profunda — calibrado por diagnostico |
 
-Contrato inicial de 90 dias. Midia fora do fee.
+Sem tabela fechada de planos — o preco escala com o escopo. Contrato inicial de 90 dias. Midia fora do fee.
 
-### Projetos de Implementacao
+**Implementacao (oferta, landing page, tracking, automacao) nao e mais projeto avulso** — faz parte do escopo do FLUXO, empurra o investimento pra cima da regua em vez de virar cobranca separada.
 
-| Projeto | Investimento | Prazo |
-|---|---|---|
-| Projeto de Oferta | R$2.500-4.000 | 10 dias uteis |
-| Projeto de Landing Page | R$1.800-3.000 | 7 dias uteis |
-| Projeto de Tracking | R$1.200-1.800 | 5 dias uteis |
-| Projeto de Automacao | R$2.000-3.000 | 10 dias uteis |
+### Luminus Scale (coproducao) — modelo separado, sem mudanca
+
+| | |
+|---|---|
+| Investimento | % sobre receita, negociado por escopo (nao fee fixo) |
+| Criterio de entrada | audiencia propria + confianca, nao ICP de faturamento |
+
+Luminus Scale nao segue a tabela do FLUXO — nao e retainer fixo. Ver `comercial/luminus_scale_oferta.md`.
 
 Fluxo de entrada:
 

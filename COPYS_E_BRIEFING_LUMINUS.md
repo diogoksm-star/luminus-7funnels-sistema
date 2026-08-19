@@ -432,15 +432,15 @@ Entregaveis:
 - Inteligencia: Pixel, eventos e leitura de funil por etapa
 - Ritmo: 2 calls estrategicas/mes + dashboard de decisao
 
-#### FLUXO Scale
+#### Luminus Scale (coproducao) — antigo FLUXO Scale, descontinuado como retainer fixo (ago/2026)
 
 Resumo:
 
-> Para operacoes com mais volume, mais canais ou time comercial, onde perder contexto entre anuncio e atendimento comeca a custar caro.
+> Para experts com audiencia/base propria e confianca ja estabelecida. Sem fee fixo — a luminus recebe % sobre a receita gerada pela estrategia.
 
 Preco:
 
-> R$4.800/mes - contrato inicial 90 dias
+> % sobre receita, negociado por escopo - contrato minimo 90 dias. Ver `comercial/luminus_scale_oferta.md`.
 
 Best for:
 

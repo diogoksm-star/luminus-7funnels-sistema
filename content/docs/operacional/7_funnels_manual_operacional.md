@@ -541,9 +541,11 @@ Cada seção abaixo cobre um plano. Abra a seção do plano do seu cliente e sig
 
 ---
 
-## FLUXO Scale — R$ 4.800/mês
+## FLUXO Scale — descontinuado (ago/2026)
 
-**Entregáveis do mês — referência rápida**
+> Este tier de retainer fixo (R$4.800/mês) foi substituído pela **Luminus Scale** (coprodução, % sobre receita). Ver `comercial/luminus_scale_oferta.md`. Tabela abaixo mantida como referência histórica do escopo de trabalho, que ainda serve de base pro escopo full-service da Luminus Scale.
+
+**Entregáveis do mês — referência rápida (histórico)**
 
 | Área | Entrega |
 |---|---|
@@ -670,7 +672,7 @@ Cada seção abaixo cobre um plano. Abra a seção do plano do seu cliente e sig
 
 **Canal padrão:** grupo de WhatsApp por cliente
 **SLA FLUXO Essencial e Core:** 24h úteis
-**SLA FLUXO Scale:** mesmo dia útil
+**SLA Luminus Scale:** conforme acordo de coprodução
 
 **Regras:**
 - Nunca deixar mensagem de cliente sem resposta dentro do SLA, mesmo que seja para dizer que está verificando

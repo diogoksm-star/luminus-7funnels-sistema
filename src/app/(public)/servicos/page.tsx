@@ -3,8 +3,9 @@ import type { Metadata } from "next";
 import {
   caseStudies,
   entrySteps,
-  fluxoPlans,
-  implementationProjects,
+  fluxoScope,
+  implementationNote,
+  luminusScale,
   operationMap,
   painPoints,
   proofSignals,
@@ -408,34 +409,33 @@ export default function ServicosPage() {
       <section id="planos" className="mx-auto max-w-6xl px-6 py-20 max-md:px-5">
         <Eyebrow>Operacao mensal</Eyebrow>
         <h2 className="mt-4 max-w-2xl">
-          O plano certo depende do tamanho do vazamento.
+          Sem tabela de planos fechada. O investimento escala com o escopo.
         </h2>
         <p className="mt-4 max-w-2xl text-sm leading-relaxed text-[var(--muted)]">
-          Meta, Google, criativos, paginas, tracking e CRM sao partes da
-          operacao. Mas o escopo certo depende do estagio do negocio, da oferta,
+          Meta, Google, TikTok, criativos, paginas, tracking e CRM sao partes da
+          operacao. O escopo certo depende do estagio do negocio, da oferta,
           do volume de demanda e da quantidade de frentes que precisam rodar sem
-          virar improviso.
+          virar improviso. Piso de R$4.000/mes.
         </p>
         <div className="mt-10 grid grid-cols-3 gap-5 max-lg:grid-cols-1">
-          {fluxoPlans.map((plan) => (
+          {fluxoScope.map((tier) => (
             <Card
-              key={plan.name}
+              key={tier.tier}
               className={
-                plan.highlight
+                tier.highlight
                   ? "border-[var(--gold)]/40 ring-1 ring-[var(--gold)]/20"
                   : ""
               }
             >
-              {plan.highlight && <Badge tone="gold">Mais indicado</Badge>}
+              {tier.highlight && <Badge tone="gold">Referencia</Badge>}
               <div className="mt-4 text-xs uppercase tracking-[0.2em] text-[var(--muted)]">
-                Plano
+                {tier.tier}
               </div>
-              <h3 className="mt-2 text-2xl">{plan.name}</h3>
               <p className="mt-4 text-sm leading-relaxed text-[var(--muted)]">
-                {plan.summary}
+                {tier.summary}
               </p>
               <div className="mt-6 border-y border-[var(--border)] py-5">
-                <div className="font-display text-4xl font-bold">{plan.price}</div>
+                <div className="font-display text-4xl font-bold">{tier.price}</div>
                 <div className="mt-1 text-xs uppercase tracking-[0.16em] text-[var(--muted)]">
                   /mes - contrato inicial 90 dias
                 </div>
@@ -444,11 +444,30 @@ export default function ServicosPage() {
                 </div>
               </div>
               <div className="mt-5">
-                <Checklist items={plan.bestFor} />
+                <Table head={["Frente", "Escopo"]} rows={tier.deliverables} />
               </div>
             </Card>
           ))}
         </div>
+
+        <Card className="mt-5 border-[var(--gold)]/30 bg-[var(--surface)]">
+          <div className="flex flex-wrap items-start justify-between gap-3">
+            <div>
+              <Badge tone="gold">Coproducao</Badge>
+              <h3 className="mt-3 text-2xl">{luminusScale.name}</h3>
+            </div>
+          </div>
+          <p className="mt-3 text-sm font-semibold text-[var(--gold-light)]">
+            {luminusScale.tagline}
+          </p>
+          <p className="mt-4 max-w-3xl text-sm leading-relaxed text-[var(--muted)]">
+            {luminusScale.summary}
+          </p>
+          <div className="mt-5">
+            <Checklist items={luminusScale.bestFor} />
+          </div>
+          <p className="mt-4 text-xs text-[var(--faint)]">{luminusScale.caseReference}</p>
+        </Card>
       </section>
 
       <section className="border-y border-[var(--border)] bg-[var(--surface)]">
@@ -459,40 +478,23 @@ export default function ServicosPage() {
             clareza sobre o que atrai, o que trava e o que ajustar.
           </h2>
           <div className="space-y-6">
-            {fluxoPlans.map((plan) => (
-              <Card key={plan.name} className="bg-[var(--bg)]">
+            {fluxoScope.map((tier) => (
+              <Card key={tier.tier} className="bg-[var(--bg)]">
                 <div className="mb-4 flex flex-wrap items-center justify-between gap-3">
-                  <h3>{plan.name}</h3>
-                  <Badge tone={plan.highlight ? "gold" : "default"}>
-                    {plan.price}/mes
+                  <h3>{tier.tier}</h3>
+                  <Badge tone={tier.highlight ? "gold" : "default"}>
+                    {tier.price}/mes
                   </Badge>
                 </div>
-                <Table head={["Frente", "Entregavel"]} rows={plan.deliverables} />
+                <Table head={["Frente", "Escopo"]} rows={tier.deliverables} />
               </Card>
             ))}
           </div>
           <Card className="mt-6 bg-[var(--bg)]">
             <div className="font-display text-xl font-semibold">
-              Projetos de Implementacao
+              Implementacao dentro do escopo
             </div>
-            <p className="mt-2 text-sm text-[var(--muted)]">
-              Quando o vazamento exige construcao, vira projeto separado. As
-              vezes, o diagnostico mostra que algo precisa ser construido antes:
-              oferta, landing page, tracking ou automacao.
-            </p>
-            <div className="mt-5 grid grid-cols-4 gap-3 max-lg:grid-cols-2 max-md:grid-cols-1">
-              {implementationProjects.map((project) => (
-                <div
-                  key={project.name}
-                  className="rounded-lg border border-[var(--border)] p-4"
-                >
-                  <div className="text-sm font-semibold">{project.name}</div>
-                  <div className="mt-2 text-xs text-[var(--muted)]">
-                    {project.price} - {project.deadline}
-                  </div>
-                </div>
-              ))}
-            </div>
+            <p className="mt-2 text-sm text-[var(--muted)]">{implementationNote}</p>
           </Card>
         </div>
       </section>

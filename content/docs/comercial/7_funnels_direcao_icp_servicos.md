@@ -233,8 +233,9 @@ O ICP quer:
 
 Existem duas camadas de oferta na luminus:
 
-1. Serviços recorrentes: FLUXO Essencial (R$2.500/mês), FLUXO Core (R$3.500/mês), FLUXO Scale (R$4.800/mês). Contrato inicial de 90 dias.
+1. Serviços recorrentes: FLUXO Essencial (R$2.500/mês), FLUXO Core (R$3.500/mês). Contrato inicial de 90 dias.
 2. Projetos de implementação: Oferta, Landing Page, Tracking, Automação — entregas únicas sob demanda.
+3. Luminus Scale: coprodução por % sobre receita (não é retainer fixo) — ver `luminus_scale_oferta.md`.
 
 A página de serviços não deve tentar explicar toda a arquitetura da empresa de uma vez.
 
@@ -332,7 +333,7 @@ Inclui:
 
 ## Como conciliar com a oferta oficial
 
-- Os nomes públicos são FLUXO Essencial, FLUXO Core e FLUXO Scale — esses são os nomes definitivos, tanto interno quanto externo.
+- Os nomes públicos são FLUXO Essencial e FLUXO Core (retainer fixo) e Luminus Scale (coprodução, % sobre receita) — esses são os nomes definitivos, tanto interno quanto externo. FLUXO Scale (retainer fixo de R$4.800) foi descontinuado, ver `luminus_scale_oferta.md`.
 - Quando o diagnóstico revelar necessidade de construção antes da operação, propor o Projeto de Implementação correspondente (Oferta, LP, Tracking ou Automação).
 - SCAN, BUILD, RUN CORE, RUN GROWTH e STACK foram aposentados na versão 2.0 de maio 2026.
 

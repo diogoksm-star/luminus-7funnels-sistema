@@ -1,0 +1,721 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Dr. Guilherme Braga — Inteligência de Palavras-Chave & Termos de Busca (19/08/2026)</title>
+<style>
+:root {
+  --bg: #f4efe7;
+  --paper: #fffaf2;
+  --ink: #17120d;
+  --muted: #746858;
+  --line: #e2d4bd;
+  --gold: #b58a32;
+  --gold2: #f4d98d;
+  --green: #0e8f62;
+  --red: #b42318;
+  --blue: #1d4ed8;
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font-family: Inter, -apple-system, BlinkMacSystemFont, Segoe UI, Roboto, Helvetica, Arial, sans-serif;
+  font-size: 14px;
+  line-height: 1.55;
+}
+header {
+  min-height: 380px;
+  padding: 56px 48px 40px;
+  background: radial-gradient(circle at 75% 20%, rgba(244, 217, 141, 0.42), transparent 30%), linear-gradient(135deg, #100d0a, #2e2116 54%, #78522b);
+  color: #fff;
+  position: relative;
+  overflow: hidden;
+}
+header:after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background-image: linear-gradient(rgba(255, 255, 255, 0.04) 1px, transparent 1px), linear-gradient(90deg, rgba(255, 255, 255, 0.04) 1px, transparent 1px);
+  background-size: 54px 54px;
+  opacity: 0.55;
+}
+header > * { position: relative; z-index: 1; }
+.tag {
+  display: inline-block;
+  background: var(--gold2);
+  color: #17120d;
+  border-radius: 999px;
+  font-size: 10px;
+  font-weight: 900;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  padding: 7px 14px;
+  margin-bottom: 20px;
+}
+h1 {
+  font-size: clamp(36px, 5.2vw, 68px);
+  line-height: 0.95;
+  letter-spacing: -0.055em;
+  margin: 0 0 16px;
+  max-width: 1000px;
+}
+h1 span { color: var(--gold2); font-weight: 800; }
+.lead {
+  max-width: 900px;
+  color: rgba(255, 255, 255, 0.82);
+  font-size: 16px;
+  margin: 0 0 24px;
+}
+.hero-kpis {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 14px;
+  margin-bottom: 20px;
+}
+.hero-kpis .kpi {
+  background: rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  backdrop-filter: blur(16px);
+  border-radius: 18px;
+  padding: 16px;
+}
+.hero-kpis .kpi span { color: rgba(255, 255, 255, 0.55); font-size: 10px; text-transform: uppercase; font-weight: 900; }
+.hero-kpis .kpi strong { color: var(--gold2); font-size: 26px; }
+.hero-kpis .kpi small { color: rgba(255, 255, 255, 0.7); font-size: 11px; }
+.nav-pills a {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  text-decoration: none;
+  background: rgba(255, 255, 255, 0.12);
+  color: #fff;
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  border-radius: 999px;
+  padding: 8px 16px;
+  font-weight: 800;
+  font-size: 12px;
+}
+.nav-pills a:hover { background: var(--gold2); color: #17120d; }
+main {
+  max-width: 1320px;
+  margin: auto;
+  padding: 34px 24px 60px;
+}
+section { margin: 0 0 44px; }
+.section-head {
+  display: flex;
+  gap: 14px;
+  align-items: flex-start;
+  border-bottom: 2px solid var(--line);
+  padding-bottom: 14px;
+  margin-bottom: 20px;
+}
+.num {
+  width: 36px;
+  height: 36px;
+  border-radius: 11px;
+  background: #17120d;
+  color: white;
+  display: grid;
+  place-items: center;
+  font-weight: 950;
+  font-size: 14px;
+  flex: 0 0 auto;
+}
+h2 {
+  font-size: 22px;
+  font-weight: 950;
+  letter-spacing: -0.035em;
+  margin: 0 0 4px;
+  color: var(--ink);
+}
+.sub { font-size: 12px; color: var(--muted); max-width: 980px; }
+.grid-3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; }
+.grid-2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+.card {
+  background: var(--paper);
+  border: 1px solid var(--line);
+  border-radius: 18px;
+  padding: 18px;
+}
+.card h3 { margin: 0 0 10px; font-size: 15px; font-weight: 800; color: var(--ink); }
+.card p { margin: 0 0 8px; font-size: 13px; color: #42372e; line-height: 1.5; }
+.alert {
+  background: var(--paper);
+  border-left: 4px solid var(--gold);
+  border-radius: 12px;
+  padding: 14px 16px;
+  margin: 14px 0;
+  border: 1px solid var(--line);
+  border-left-width: 5px;
+}
+.alert.good { border-left-color: var(--green); background: #ecfdf5; color: #065f46; border-color: #a7f3d0; }
+.alert.bad { border-left-color: var(--red); background: #fff1f2; color: #9f1239; border-color: #fecdd3; }
+.table-wrap {
+  overflow: auto;
+  background: var(--paper);
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  margin: 14px 0;
+  max-width: 100%;
+}
+table {
+  width: 100%;
+  border-collapse: collapse;
+  min-width: 1000px;
+  font-size: 12px;
+}
+th {
+  background: #17120d;
+  color: rgba(255, 255, 255, 0.82);
+  font-size: 10px;
+  letter-spacing: 0.07em;
+  text-transform: uppercase;
+  text-align: left;
+  padding: 10px 12px;
+}
+td {
+  padding: 9px 12px;
+  border-bottom: 1px solid #eadcc8;
+  vertical-align: top;
+  color: #42372e;
+}
+tr:nth-child(even) td { background: #fbf6ee; }
+tr.good td { background: #ecfdf5 !important; }
+tr.bad td { background: #fff1f2 !important; }
+tr.warn td { background: #fffbeb !important; }
+.td-name { font-weight: 800; color: #17120d; }
+.td-r { text-align: right; white-space: nowrap; }
+.badge-tag {
+  display: inline-block;
+  padding: 3px 6px;
+  border-radius: 6px;
+  font-size: 9px;
+  font-weight: 800;
+  text-transform: uppercase;
+}
+.badge-red { background: #fee2e2; color: #991b1b; }
+.badge-yellow { background: #fef3c7; color: #92400e; }
+.badge-green { background: #d1fae5; color: #065f46; }
+footer {
+  background: #17120d;
+  color: rgba(255, 255, 255, 0.6);
+  text-align: center;
+  padding: 24px;
+  font-size: 12px;
+}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="tag">Luminus Reports / Google Search Intelligence</div>
+  <h1>Palavras-Chave <span>& Inteligência de Busca</span></h1>
+  <p class="lead">Aprofundamento técnico do Google Search no período de 01 a 19 de agosto de 2026. Diagnóstico do Índice de Qualidade (IQ), termos de pesquisa reais, candidatos a negativação e termos sem custo.</p>
+
+  <div class="hero-kpis">
+    <div class="kpi">
+      <span>Total Palavras-chave</span>
+      <strong>148</strong>
+      <small>cadastradas em 9 campanhas</small>
+    </div>
+    <div class="kpi good">
+      <span>Qualificadas / Rodando</span>
+      <strong>106</strong>
+      <small>com entregas ativas</small>
+    </div>
+    <div class="kpi bad">
+      <span>Sem Custo / Travadas</span>
+      <strong>61</strong>
+      <small>22 baixo vol. + 11 pausadas</small>
+    </div>
+    <div class="kpi good">
+      <span>Economia Mapeada</span>
+      <strong>≈ R$ 335,00</strong>
+      <small>via negativas de pesquisa</small>
+    </div>
+  </div>
+
+  <div class="nav-pills">
+    <a href="./index.html">← Voltar ao Relatório Principal</a>
+  </div>
+</header>
+
+<main>
+
+  <!-- SEÇÃO 1 -->
+  <section>
+    <div class="section-head">
+      <div class="num">1</div>
+      <div>
+        <h2>Diagnóstico do Índice de Qualidade (IQ)</h2>
+        <div class="sub">Entenda por que certas palavras-chave custam caro e como a nota de qualidade impacta o leilão.</div>
+      </div>
+    </div>
+
+    <div class="grid-3">
+      <div class="card">
+        <h3>CTR Esperada</h3>
+        <p>Avalia a probabilidade de clique no anúncio. Termos como <code>"dr guilherme braga"</code> (10/10) e <code>"andrologista rio de janeiro"</code> (8/10) estão <strong>Acima da média</strong>.</p>
+      </div>
+
+      <div class="card" style="border-top: 4px solid var(--red);">
+        <h3>Experiência na Página de Destino</h3>
+        <p>O principal gargalo. Mais de 50% dos termos estão <strong>"Abaixo da média"</strong> (ex: <code>preenchimento peniano acido hialuronico</code> nota 3/10). A LP precisa de melhoria de velocidade e ancoragem textual.</p>
+      </div>
+
+      <div class="card">
+        <h3>Relevância do Anúncio</h3>
+        <p>A correspondência entre o texto do anúncio e a busca é <strong>"Acima da média"</strong> na maior parte dos grupos, provando que a copy é aderente.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- SEÇÃO 2 -->
+  <section>
+    <div class="section-head">
+      <div class="num">2</div>
+      <div>
+        <h2>Ranking das Principais Palavras-Chave (por Investimento)</h2>
+        <div class="sub">Palavras-chave que concentraram os R$ 3.404,08 de investimento na rede de pesquisa.</div>
+      </div>
+    </div>
+
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>#</th>
+            <th>Palavra-chave</th>
+            <th>Corresp.</th>
+            <th>Campanha</th>
+            <th>Grupo</th>
+            <th>Impr.</th>
+            <th>Cliques</th>
+            <th>CTR</th>
+            <th>CPC Méd.</th>
+            <th>Custo</th>
+            <th>Conv.</th>
+            <th>CPA</th>
+            <th>IQ</th>
+            <th>CTR Esp.</th>
+            <th>Exp. LP</th>
+            <th>Rel. Anúncio</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr class="good">
+            <td>1</td>
+            <td class="td-name">urofill rio de janeiro</td>
+            <td>Ampla</td>
+            <td>Preench. Tecnica ‑ Forms</td>
+            <td>Como Funciona</td>
+            <td class="td-r">961</td>
+            <td class="td-r">79</td>
+            <td class="td-r">8,22%</td>
+            <td class="td-r">R$ 4,13</td>
+            <td class="td-r"><strong>R$ 326,66</strong></td>
+            <td class="td-r"><strong>8,00</strong></td>
+            <td class="td-r"><strong>R$ 40,83</strong></td>
+            <td>—</td>
+            <td>—</td>
+            <td>—</td>
+            <td>—</td>
+          </tr>
+          <tr class="bad">
+            <td>2</td>
+            <td class="td-name">preenchimento peniano acido hialuronico</td>
+            <td>Ampla</td>
+            <td>Preench. Tecnica</td>
+            <td>Como Funciona</td>
+            <td class="td-r">1.750</td>
+            <td class="td-r">88</td>
+            <td class="td-r">5,03%</td>
+            <td class="td-r">R$ 2,54</td>
+            <td class="td-r"><strong>R$ 223,26</strong></td>
+            <td class="td-r"><strong>2,00</strong></td>
+            <td class="td-r"><strong>R$ 111,63</strong></td>
+            <td><strong>3/10</strong></td>
+            <td>Abaixo</td>
+            <td>Abaixo</td>
+            <td>Acima</td>
+          </tr>
+          <tr>
+            <td>3</td>
+            <td class="td-name">"protese peniana valor"</td>
+            <td>Frase</td>
+            <td>Protese Proc. ‑ Forms</td>
+            <td>Grupo B ‑ Custo</td>
+            <td class="td-r">468</td>
+            <td class="td-r">89</td>
+            <td class="td-r">19,02%</td>
+            <td class="td-r">R$ 2,16</td>
+            <td class="td-r"><strong>R$ 191,80</strong></td>
+            <td class="td-r"><strong>1,33</strong></td>
+            <td class="td-r"><strong>R$ 143,85</strong></td>
+            <td><strong>7/10</strong></td>
+            <td>Na média</td>
+            <td>Na média</td>
+            <td>Acima</td>
+          </tr>
+          <tr class="good">
+            <td>4</td>
+            <td class="td-name">urofill rio de janeiro</td>
+            <td>Ampla</td>
+            <td>Preench. Tecnica</td>
+            <td>Como Funciona</td>
+            <td class="td-r">619</td>
+            <td class="td-r">43</td>
+            <td class="td-r">6,95%</td>
+            <td class="td-r">R$ 3,99</td>
+            <td class="td-r"><strong>R$ 171,78</strong></td>
+            <td class="td-r"><strong>4,00</strong></td>
+            <td class="td-r"><strong>R$ 42,94</strong></td>
+            <td><strong>6/10</strong></td>
+            <td>Acima</td>
+            <td>Abaixo</td>
+            <td>Na média</td>
+          </tr>
+          <tr>
+            <td>5</td>
+            <td class="td-name">preenchimento peniano</td>
+            <td>Ampla</td>
+            <td>Preench. Estetico ‑ Forms</td>
+            <td>Grupo A ‑ Aumento</td>
+            <td class="td-r">1.349</td>
+            <td class="td-r">83</td>
+            <td class="td-r">6,15%</td>
+            <td class="td-r">R$ 1,98</td>
+            <td class="td-r"><strong>R$ 164,59</strong></td>
+            <td class="td-r"><strong>1,50</strong></td>
+            <td class="td-r"><strong>R$ 109,72</strong></td>
+            <td><strong>5/10</strong></td>
+            <td>Na média</td>
+            <td>Abaixo</td>
+            <td>Acima</td>
+          </tr>
+          <tr>
+            <td>6</td>
+            <td class="td-name">"protese peniana disfuncao eretil"</td>
+            <td>Frase</td>
+            <td>Protese ‑ Disf. Eretil</td>
+            <td>Grupo A ‑ DE Grave</td>
+            <td class="td-r">635</td>
+            <td class="td-r">39</td>
+            <td class="td-r">6,14%</td>
+            <td class="td-r">R$ 3,70</td>
+            <td class="td-r"><strong>R$ 144,13</strong></td>
+            <td class="td-r"><strong>2,00</strong></td>
+            <td class="td-r"><strong>R$ 72,06</strong></td>
+            <td>—</td>
+            <td>—</td>
+            <td>—</td>
+            <td>—</td>
+          </tr>
+          <tr class="good">
+            <td>7</td>
+            <td class="td-name">preenchimento peniano</td>
+            <td>Ampla</td>
+            <td>Preench. Estetico</td>
+            <td>Grupo A ‑ Aumento</td>
+            <td class="td-r">940</td>
+            <td class="td-r">56</td>
+            <td class="td-r">5,96%</td>
+            <td class="td-r">R$ 2,18</td>
+            <td class="td-r"><strong>R$ 121,83</strong></td>
+            <td class="td-r"><strong>5,00</strong></td>
+            <td class="td-r"><strong>R$ 24,37</strong></td>
+            <td><strong>7/10</strong></td>
+            <td>Na média</td>
+            <td>Na média</td>
+            <td>Acima</td>
+          </tr>
+          <tr class="good">
+            <td>8</td>
+            <td class="td-name">custo harmonizacao peniana</td>
+            <td>Ampla</td>
+            <td>Preench. Estetico</td>
+            <td>Grupo B ‑ Preço</td>
+            <td class="td-r">798</td>
+            <td class="td-r">60</td>
+            <td class="td-r">7,52%</td>
+            <td class="td-r">R$ 2,02</td>
+            <td class="td-r"><strong>R$ 120,95</strong></td>
+            <td class="td-r"><strong>5,00</strong></td>
+            <td class="td-r"><strong>R$ 24,19</strong></td>
+            <td>—</td>
+            <td>—</td>
+            <td>—</td>
+            <td>—</td>
+          </tr>
+          <tr class="good">
+            <td>9</td>
+            <td class="td-name">"dr guilherme braga"</td>
+            <td>Frase</td>
+            <td>Marca</td>
+            <td>Marca</td>
+            <td class="td-r">128</td>
+            <td class="td-r">21</td>
+            <td class="td-r">16,41%</td>
+            <td class="td-r">R$ 3,98</td>
+            <td class="td-r"><strong>R$ 83,67</strong></td>
+            <td class="td-r"><strong>4,00</strong></td>
+            <td class="td-r"><strong>R$ 20,92</strong></td>
+            <td><strong>10/10</strong></td>
+            <td>Acima</td>
+            <td>Acima</td>
+            <td>Acima</td>
+          </tr>
+          <tr class="good">
+            <td>10</td>
+            <td class="td-name">"protese peniana valor"</td>
+            <td>Frase</td>
+            <td>Protese ‑ Procedimento</td>
+            <td>Grupo B ‑ Custo</td>
+            <td class="td-r">276</td>
+            <td class="td-r">34</td>
+            <td class="td-r">12,32%</td>
+            <td class="td-r">R$ 2,07</td>
+            <td class="td-r"><strong>R$ 70,38</strong></td>
+            <td class="td-r"><strong>2,67</strong></td>
+            <td class="td-r"><strong>R$ 26,39</strong></td>
+            <td><strong>7/10</strong></td>
+            <td>Acima</td>
+            <td>Abaixo</td>
+            <td>Acima</td>
+          </tr>
+          <tr class="good">
+            <td>11</td>
+            <td class="td-name">"preenchimento peniano preco"</td>
+            <td>Frase</td>
+            <td>Preench. Estetico</td>
+            <td>Grupo B ‑ Preço</td>
+            <td class="td-r">250</td>
+            <td class="td-r">30</td>
+            <td class="td-r">12,00%</td>
+            <td class="td-r">R$ 2,34</td>
+            <td class="td-r"><strong>R$ 70,24</strong></td>
+            <td class="td-r"><strong>3,00</strong></td>
+            <td class="td-r"><strong>R$ 23,41</strong></td>
+            <td><strong>5/10</strong></td>
+            <td>Na média</td>
+            <td>Abaixo</td>
+            <td>Acima</td>
+          </tr>
+          <tr class="good">
+            <td>12</td>
+            <td class="td-name">"andrologista rio de janeiro"</td>
+            <td>Frase</td>
+            <td>Protese ‑ Disf. Eretil</td>
+            <td>Grupo B ‑ Andrologista</td>
+            <td class="td-r">160</td>
+            <td class="td-r">17</td>
+            <td class="td-r">10,63%</td>
+            <td class="td-r">R$ 3,53</td>
+            <td class="td-r"><strong>R$ 59,93</strong></td>
+            <td class="td-r"><strong>2,00</strong></td>
+            <td class="td-r"><strong>R$ 29,96</strong></td>
+            <td><strong>8/10</strong></td>
+            <td>Acima</td>
+            <td>Na média</td>
+            <td>Acima</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- SEÇÃO 3 -->
+  <section>
+    <div class="section-head">
+      <div class="num">3</div>
+      <div>
+        <h2>Palavras-Chave Sem Gasto no Período (61)</h2>
+        <div class="sub">Classificação das palavras cadastradas que tiveram R$ 0,00 de custo no período analisado.</div>
+      </div>
+    </div>
+
+    <div class="grid-3">
+      <div class="card">
+        <h3>Pausadas (11 termos)</h3>
+        <p style="font-size:12px; color:var(--muted);">Termos pausados estrategicamente ou por baixo rendimento:</p>
+        <p><code>[protese peniana]</code>, <code>"quanto custa protese peniana"</code>, <code>[custo protese peniana]</code>, <code>[disfuncao eretil tratamento]</code>, <code>"impotencia tratamento"</code>, <code>"aumento peniano sem cirurgia"</code>.</p>
+      </div>
+
+      <div class="card">
+        <h3>Baixo Volume de Pesquisas (22 termos)</h3>
+        <p style="font-size:12px; color:var(--muted);">Termos com buscas insuficientes no Google:</p>
+        <p><code>"implante peniano rio de janeiro"</code>, <code>"andrologista protese peniana"</code>, <code>"disfuncao eretil refrataria"</code>, <code>"especialista disfuncao eretil rj"</code>, <code>"dismorfia peniana tratamento"</code>.</p>
+      </div>
+
+      <div class="card">
+        <h3>Baixo IQ / Sem Exibição (28 termos)</h3>
+        <p style="font-size:12px; color:var(--muted);">Termos qualificados mas sem lance ou com IQ 2/10:</p>
+        <p><code>"protese peniana maleavel"</code> (IQ 2/10), <code>protese peniana inflavel</code>, <code>"custo protese peniana"</code>, <code>"protese inflavel ou maleavel"</code>.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- SEÇÃO 4 -->
+  <section>
+    <div class="section-head">
+      <div class="num">4</div>
+      <div>
+        <h2>Top 20 Termos de Pesquisa Reais & Ação Recomendada</h2>
+        <div class="sub">Termos que geraram cliques reais e a recomendação técnica de defesa ou negativação.</div>
+      </div>
+    </div>
+
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>#</th>
+            <th>Termo Real Pesquisado</th>
+            <th>Campanha Ativada</th>
+            <th>Cliques</th>
+            <th>Impr.</th>
+            <th>CTR</th>
+            <th>CPC</th>
+            <th>Custo</th>
+            <th>Conv.</th>
+            <th>Ação Sugerida</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr class="good">
+            <td>1</td>
+            <td class="td-name">urofill rio de janeiro</td>
+            <td>Preench. Tecnica ‑ Forms</td>
+            <td class="td-r">77</td>
+            <td class="td-r">905</td>
+            <td class="td-r">8,51%</td>
+            <td class="td-r">R$ 4,14</td>
+            <td class="td-r"><strong>R$ 318,63</strong></td>
+            <td class="td-r"><strong>8,00</strong></td>
+            <td><span class="badge-tag badge-green">⚪ Defender</span></td>
+          </tr>
+          <tr>
+            <td>2</td>
+            <td class="td-name">protese peniana valor</td>
+            <td>Protese Proc. ‑ Forms</td>
+            <td class="td-r">63</td>
+            <td class="td-r">274</td>
+            <td class="td-r">22,99%</td>
+            <td class="td-r">R$ 2,23</td>
+            <td class="td-r"><strong>R$ 140,51</strong></td>
+            <td class="td-r"><strong>1,33</strong></td>
+            <td><span class="badge-tag badge-green">⚪ Defender</span></td>
+          </tr>
+          <tr class="bad">
+            <td>3</td>
+            <td class="td-name">urologista centro rj</td>
+            <td>Preench. Tecnica ‑ Forms</td>
+            <td class="td-r">12</td>
+            <td class="td-r">27</td>
+            <td class="td-r">44,44%</td>
+            <td class="td-r">R$ 4,37</td>
+            <td class="td-r"><strong>R$ 52,43</strong></td>
+            <td class="td-r"><strong>0,00</strong></td>
+            <td><span class="badge-tag badge-red">🔴 Negativar</span></td>
+          </tr>
+          <tr class="bad">
+            <td>4</td>
+            <td class="td-name">urologista campo grande rj</td>
+            <td>Preench. Tecnica ‑ Forms</td>
+            <td class="td-r">10</td>
+            <td class="td-r">21</td>
+            <td class="td-r">47,62%</td>
+            <td class="td-r">R$ 4,18</td>
+            <td class="td-r"><strong>R$ 41,78</strong></td>
+            <td class="td-r"><strong>0,00</strong></td>
+            <td><span class="badge-tag badge-red">🔴 Negativar</span></td>
+          </tr>
+          <tr class="good">
+            <td>5</td>
+            <td class="td-name">dr guilherme braga</td>
+            <td>Marca</td>
+            <td class="td-r">9</td>
+            <td class="td-r">38</td>
+            <td class="td-r">23,68%</td>
+            <td class="td-r">R$ 4,50</td>
+            <td class="td-r"><strong>R$ 40,53</strong></td>
+            <td class="td-r"><strong>2,00</strong></td>
+            <td><span class="badge-tag badge-green">⚪ Defender</span></td>
+          </tr>
+          <tr class="bad">
+            <td>6</td>
+            <td class="td-name">aumentar a potencia sexual</td>
+            <td>Protese Proc. ‑ Forms</td>
+            <td class="td-r">35</td>
+            <td class="td-r">95</td>
+            <td class="td-r">36,84%</td>
+            <td class="td-r">R$ 0,72</td>
+            <td class="td-r"><strong>R$ 25,18</strong></td>
+            <td class="td-r"><strong>0,00</strong></td>
+            <td><span class="badge-tag badge-red">🔴 Negativar</span></td>
+          </tr>
+          <tr class="bad">
+            <td>7</td>
+            <td class="td-name">urologista niteroi</td>
+            <td>Preench. Tecnica ‑ Forms</td>
+            <td class="td-r">5</td>
+            <td class="td-r">14</td>
+            <td class="td-r">35,71%</td>
+            <td class="td-r">R$ 3,85</td>
+            <td class="td-r"><strong>R$ 19,26</strong></td>
+            <td class="td-r"><strong>0,00</strong></td>
+            <td><span class="badge-tag badge-red">🔴 Negativar</span></td>
+          </tr>
+          <tr class="bad">
+            <td>8</td>
+            <td class="td-name">urologista madureira</td>
+            <td>Preench. Tecnica</td>
+            <td class="td-r">4</td>
+            <td class="td-r">9</td>
+            <td class="td-r">44,44%</td>
+            <td class="td-r">R$ 3,48</td>
+            <td class="td-r"><strong>R$ 13,92</strong></td>
+            <td class="td-r"><strong>0,00</strong></td>
+            <td><span class="badge-tag badge-red">🔴 Negativar</span></td>
+          </tr>
+          <tr class="warn">
+            <td>9</td>
+            <td class="td-name">androclinic</td>
+            <td>Preench. Tecnica</td>
+            <td class="td-r">3</td>
+            <td class="td-r">11</td>
+            <td class="td-r">27,27%</td>
+            <td class="td-r">R$ 3,85</td>
+            <td class="td-r"><strong>R$ 11,55</strong></td>
+            <td class="td-r"><strong>0,00</strong></td>
+            <td><span class="badge-tag badge-yellow">🟡 Concorrente</span></td>
+          </tr>
+          <tr class="good">
+            <td>10</td>
+            <td class="td-name">quanto custa uma protese peniana</td>
+            <td>Protese ‑ Procedimento</td>
+            <td class="td-r">5</td>
+            <td class="td-r">18</td>
+            <td class="td-r">27,78%</td>
+            <td class="td-r">R$ 2,21</td>
+            <td class="td-r"><strong>R$ 11,04</strong></td>
+            <td class="td-r"><strong>1,00</strong></td>
+            <td><span class="badge-tag badge-green">⚪ Defender</span></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  Relatório de Palavras-Chave gerado pela Luminus em 19/08/2026.
+</footer>
+
+</body>
+</html>

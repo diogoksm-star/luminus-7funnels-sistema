@@ -35,6 +35,14 @@ export const docs: DocItem[] = [
     status: "Fonte ativa",
   },
   {
+    slug: "luminus-scale-oferta",
+    title: "Luminus Scale — Coproducao",
+    category: "Comercial",
+    source: "comercial/luminus_scale_oferta.md",
+    description: "Oferta de coproducao: escopo, criterio de entrada, remuneracao e caso de referencia.",
+    status: "Fonte ativa",
+  },
+  {
     slug: "direcao-icp-servicos",
     title: "Direcao ICP e Servicos",
     category: "Comercial",

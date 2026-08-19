@@ -58,7 +58,7 @@ Exemplo:
 
 # O QUE RECOMENDAMOS
 
-## [FLUXO Essencial / FLUXO Core / FLUXO Scale]
+## [FLUXO Essencial / FLUXO Core / Luminus Scale]
 
 [JUSTIFICATIVA EM 2-3 LINHAS DO POR QUE ESSE PLANO É O CERTO PARA ESSE CLIENTE]
 
@@ -94,27 +94,38 @@ Após a entrega do projeto, inicia o serviço recorrente.
 
 Entregáveis mensais conforme plano:
 
-| Entregável | FLUXO Essencial | FLUXO Core | FLUXO Scale |
-|---|---|---|---|
-| Canal operado | 1 canal | 1 canal | 2 canais |
-| Criativos/mês | 20 | 25 | 30 |
-| Landing pages/fluxos | 1 | até 2 | até 2 |
-| Tracking | básico | completo | integrado |
-| Calls/mês | 1 | 2 | 4 |
-| SLA | 24h úteis | 24h úteis | mesmo dia |
+| Entregável | FLUXO Essencial | FLUXO Core |
+|---|---|---|
+| Canal operado | 1 canal | 1 canal |
+| Criativos/mês | 20 | 25 |
+| Landing pages/fluxos | 1 | até 2 |
+| Tracking | básico | completo |
+| Calls/mês | 1 | 2 |
+| SLA | 24h úteis | 24h úteis |
+
+*Se o plano recomendado for Luminus Scale (coprodução), não usar essa tabela — usar o escopo full-service e a estrutura de remuneração de `luminus_scale_oferta.md`.*
 
 ---
 
 # INVESTIMENTO
 
-## [Opção 1 — Plano Recomendado]
+## [Opção 1 — Plano Recomendado, se FLUXO Essencial ou Core]
 
 | | |
 |---|---|
-| **Plano** | [FLUXO Essencial / FLUXO Core / FLUXO Scale] |
+| **Plano** | [FLUXO Essencial / FLUXO Core] |
 | **Formato** | Mensal · Contrato inicial 90 dias |
-| **Mensalidade** | [R$2.500 / R$3.500 / R$4.800] |
-| **Total 90 dias** | [R$7.500 / R$10.500 / R$14.400] |
+| **Mensalidade** | [R$2.500 / R$3.500] |
+| **Total 90 dias** | [R$7.500 / R$10.500] |
+
+## [Opção 1b — Plano Recomendado, se Luminus Scale]
+
+| | |
+|---|---|
+| **Plano** | Luminus Scale (coprodução) |
+| **Formato** | % sobre receita bruta, negociado por escopo — ver `luminus_scale_oferta.md` |
+| **Fixo mensal** | [R$0 ou piso de recorrência, conforme opção escolhida] |
+| **Contrato mínimo** | 90 dias antes de revisão de cláusula |
 
 **Condições de pagamento:**
 - Mensalidade antecipada no início de cada mês

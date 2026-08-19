@@ -56,99 +56,62 @@ export const operationMap = [
   },
 ];
 
-export const fluxoPlans = [
+export const fluxoScope = [
   {
-    name: "FLUXO Essencial",
-    publicName: "Organizar crescimento",
-    price: "R$2.500",
-    icp: "R$30-50k/mes",
+    tier: "Piso",
+    price: "R$4.000",
     highlight: false,
-    summary:
-      "Para quem tem uma oferta principal e precisa descobrir qual promessa, publico e pagina conseguem gerar conversas comerciais de verdade.",
-    bestFor: [
-      "Trafego ainda nao testado de forma estruturada.",
-      "Uma oferta clara, mas sem campanha consistente.",
-      "Primeira operacao recorrente com leitura real.",
-    ],
+    summary: "Ponto de entrada da agencia — organiza o basico entre campanha, pagina e conversa.",
     deliverables: [
-      ["Aquisicao", "Gestao de 1 canal dominante"],
-      ["Criativos", "20 criativos/mes"],
-      ["Conversao", "1 landing page, formulario ou fluxo"],
-      ["Inteligencia", "Tracking basico configurado ou validado"],
-      ["Ritmo", "1 call estrategica/mes + WhatsApp da equipe"],
+      ["Aquisicao", "Google Ads + Meta Ads"],
+      ["Criativos", "Volume base — estatico, video ou misto"],
+      ["Conversao", "Landing pages"],
+      ["Comunicação", "Calls estrategicas + WhatsApp da equipe"],
     ],
   },
   {
-    name: "FLUXO Core",
-    publicName: "Aquisicao + conversao",
-    price: "R$3.500",
-    icp: "R$40-100k/mes",
+    tier: "Escopo ampliado",
+    price: "R$6.000",
     highlight: true,
-    summary:
-      "Para operacoes que ja recebem leads, mas precisam separar oportunidade real de curioso e transformar dados em decisao comercial.",
-    bestFor: [
-      "Quem ja tem trafego, mas nao tem resultado consistente.",
-      "Quem sabe que perde venda na pagina ou na conversa.",
-      "Quem precisa parar de decidir no feeling.",
-    ],
+    summary: "Para quem opera mais de um canal e quer mais profundidade de criativo, pagina e opcionalmente IA.",
     deliverables: [
-      ["Aquisicao", "Gestao de 1 canal dominante"],
-      ["Criativos", "25 criativos/mes testando argumentos"],
-      ["Conversao", "Ate 2 paginas ou fluxos"],
-      ["Inteligencia", "Pixel, eventos e leitura de funil por etapa"],
-      ["Ritmo", "2 calls estrategicas/mes + dashboard de decisao"],
+      ["Aquisicao", "Google + Meta + TikTok (3 canais)"],
+      ["Criativos", "Mais volume, testando argumentos"],
+      ["Conversao", "Mais landing pages/fluxos"],
+      ["Sistema de IA", "Componente de atendimento/qualificacao (opcional)"],
     ],
   },
   {
-    name: "FLUXO Scale",
-    publicName: "Operacao integrada",
-    price: "R$4.800",
-    icp: "R$80-200k/mes",
+    tier: "Escopo profundo",
+    price: "Acima de R$6.000",
     highlight: false,
-    summary:
-      "Para operacoes com mais volume, mais canais ou time comercial, onde perder contexto entre anuncio e atendimento comeca a custar caro.",
-    bestFor: [
-      "Quem opera Meta + Google.",
-      "Quem tem duas ofertas simultaneas.",
-      "Quem possui closer, atendimento ou time comercial.",
-      "Quem precisa medir por canal, oferta e etapa.",
-    ],
+    summary: "Quando o diagnostico aponta implementacao pesada — oferta, automacao ou tracking do zero — o escopo (e o preco) sobem junto.",
     deliverables: [
-      ["Aquisicao", "2 canais ou 2 ofertas em 1 canal"],
-      ["Criativos", "30 criativos/mes com bateria de angulos"],
-      ["Conversao", "Ate 2 paginas ou fluxos"],
-      ["Inteligencia", "CAC, CPL e funil completo por oferta"],
-      ["Ritmo", "4 calls estrategicas/mes + SLA mesmo dia util"],
+      ["Aquisicao", "Mais canais e frentes, calibrado por diagnostico"],
+      ["Implementacao", "Oferta, automacao, tracking avancado — dentro do escopo, nao cobrado a parte"],
+      ["Conversao", "Escopo completo conforme necessidade"],
+      ["Comunicação", "Cadencia mais intensa"],
     ],
   },
 ];
 
-export const implementationProjects = [
-  {
-    name: "Projeto de Oferta",
-    trigger: "A oferta existe, mas nao fecha.",
-    price: "R$2.500-4.000",
-    deadline: "10 dias uteis",
-  },
-  {
-    name: "Projeto de Landing Page",
-    trigger: "Nao tem pagina. Ou a pagina nao converte.",
-    price: "R$1.800-3.000",
-    deadline: "7 dias uteis",
-  },
-  {
-    name: "Projeto de Tracking",
-    trigger: "Investe em ads sem saber de onde vem cada venda.",
-    price: "R$1.200-1.800",
-    deadline: "5 dias uteis",
-  },
-  {
-    name: "Projeto de Automacao",
-    trigger: "Tem lead chegando mas nenhuma sequencia rodando depois.",
-    price: "R$2.000-3.000",
-    deadline: "10 dias uteis",
-  },
-];
+export const luminusScale = {
+  name: "Luminus Scale",
+  publicName: "Coproducao",
+  tagline: "Sem fee fixo. A luminus ganha % sobre a receita que a estrategia gera.",
+  summary:
+    "Para experts e operacoes com audiencia ou base propria e relacao de confianca ja estabelecida. A luminus entra como socia de crescimento: estrategia, trafego, criativos, paginas, infraestrutura e tracking, remunerada por porcentagem sobre a receita bruta gerada — nao por fee mensal fixo.",
+  bestFor: [
+    "Ja tem audiencia ou base propria — nao parte do zero de awareness.",
+    "Relacao de confianca estabelecida (e sociedade, nao so contrato de servico).",
+    "Escopo full-service sob demanda: funil, criativos, paginas, infraestrutura, tracking.",
+    "Remuneracao negociada caso a caso — fixo + % reduzido, ou % plena sem fixo.",
+  ],
+  caseReference: "Primeiro caso real: WiseChats (Allan Moreno), fechado ago/2026.",
+};
+
+export const implementationNote =
+  "Implementacao (oferta, landing page, tracking, automacao) nao e mais projeto avulso com preco proprio — a partir de ago/2026, faz parte do escopo do FLUXO. Quando o diagnostico aponta necessidade de implementacao, o investimento mensal sobe pra cima da regua (R$6k+), em vez de virar cobranca separada.";
 
 export const entrySteps = [
   {
@@ -165,7 +128,7 @@ export const entrySteps = [
   },
   {
     title: "Proposta e escopo",
-    description: "Indicamos o plano mais adequado: FLUXO Essencial, Core ou Scale.",
+    description: "Calibramos o escopo do FLUXO (a partir de R$4.000/mes) ou indicamos Luminus Scale (coproducao) quando fizer mais sentido.",
   },
   {
     title: "Onboarding e operacao",

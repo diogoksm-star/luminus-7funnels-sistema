@@ -1,0 +1,17 @@
+{
+  "slug": "clube-carvao-2026-08-10",
+  "client": "Clube Carvao",
+  "title": "Relatorio Clube Carvao - Agosto ate 10/08/2026",
+  "period": "01/08/2026 a 10/08/2026",
+  "reportDate": "2026-08-10",
+  "primaryReport": "relatorio/index.html",
+  "publication": {
+    "status": "local",
+    "domain": "https://grupoluminus.com.br/r/clube-carvao-2026-08-10"
+  },
+  "notes": "Relatorio parcial de agosto com Meta Ads separado entre WhatsApp, Forms Site e seguidores. Comparacao com fechamento de julho.",
+  "tax": {
+    "provider": "Meta Ads Brasil",
+    "rate": 0.125
+  }
+}

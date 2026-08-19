@@ -1,0 +1,40 @@
+{
+  "slug": "dr-guilherme-braga-2026-08-19",
+  "client": "Dr. Guilherme Braga",
+  "title": "Relatório Dr. Guilherme Braga - Raio-X Google Ads + Meta Ads - 19/08/2026",
+  "period": "01/08/2026 a 19/08/2026",
+  "reportDate": "2026-08-19",
+  "primaryReport": "relatorio/index.html",
+  "secondaryReports": [
+    {
+      "label": "Palavras-chave e Inteligência de Busca",
+      "path": "relatorio/palavras-chave.html"
+    }
+  ],
+  "publication": {
+    "status": "local",
+    "domain": "https://grupoluminus.com.br/r/dr-guilherme-braga-2026-08-19",
+    "suggestedDomain": "https://grupoluminus.com.br/r/dr-guilherme-braga-2026-08-19"
+  },
+  "notes": "Relatório aprofundado com auditoria completa de Google Ads (11 campanhas, 29 anúncios, 148 palavras-chave, termos de busca e diagnóstico de tag) e Meta Ads (259 leads com imposto de 12,15%).",
+  "metrics": {
+    "spendWithoutTax": 7780.37,
+    "spendWithTax": 7993.33,
+    "googleSpend": 6027.62,
+    "metaSpend": 1752.75,
+    "metaSpendWithTax": 1965.71,
+    "googleConversions": 1479.99,
+    "metaLeads": 259,
+    "totalActions": 1738.99,
+    "googleCpa": 4.07,
+    "metaCpl": 6.77,
+    "metaCplWithTax": 7.59,
+    "googleOptimizationScore": 82.6
+  },
+  "tax": {
+    "provider": "Meta Ads Brasil",
+    "rate": 0.1215,
+    "label": "PIS/COFINS 9,25% + ISS 2,9%",
+    "calculation": "spend_with_tax = spend_without_tax * 1.1215"
+  }
+}

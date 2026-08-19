@@ -19,17 +19,23 @@ A marca existe para transformar autoridade, demanda e reputacao em caminho de ve
 
 ## 2. Posicionamento
 
-**Categoria:** Arquitetura de Receita.
+**Categoria:** Sistema de Aquisicao.
 
-**Mecanismo:** Sistema FLUXO(TM).
+**Mecanismo:** Sistema FLUXO(TM) — a metodologia proprietaria da luminus para construir sistemas de aquisicao.
 
 **Tese:**
 
-> Negocio real nao precisa apenas aparecer mais. Precisa transformar atencao, lead e conversa em venda com previsibilidade.
+> A luminus nao vende trafego. A luminus constroi sistemas de aquisicao — com ou sem trafego pago dentro. Negocio real nao precisa apenas aparecer mais. Precisa transformar atencao, lead e conversa em venda com previsibilidade.
+
+**Frase-base:**
+
+> Nao vendemos trafego. Vendemos sistema de aquisicao.
 
 **Frase direta:**
 
 > O lead chega. A venda precisa acompanhar.
+
+*(Ver `referencia/POSICIONAMENTO_SISTEMA_DE_AQUISICAO.md` para a arquitetura completa — categoria, catalogo modular, e como Kaleo (core) e Gypsi (parceria externa, nao core) se encaixam nessa tese.)*
 
 ---
 
@@ -68,6 +74,9 @@ Usar:
 - atendimento
 - CRM
 - proximo teste
+- sistema de aquisicao
+- modulo (de aquisicao, de conversao, de atendimento)
+- diagnostico de sistema
 
 Evitar:
 
@@ -89,6 +98,7 @@ Evitar:
 5. CTA unico: Aplicacao luminus.
 6. Evitar urgencia falsa.
 7. Relatorio bom termina em decisao.
+8. Nunca abrir a comunicacao com "trafego". Abrir com o gargalo (onde a venda vaza) ou com o sistema (o que resolve). Trafego, quando aparecer, aparece como um modulo entre outros — nunca como manchete.
 
 ---
 
@@ -142,7 +152,7 @@ Nao deve parecer:
 |---|---|---|
 | FLUXO Essencial | R$2.500/mes | R$30-50k/mes |
 | FLUXO Core | R$3.500/mes | R$40-100k/mes |
-| FLUXO Scale | R$4.800/mes | R$80-200k/mes |
+| Luminus Scale (coproducao) | % sobre receita, negociado | audiencia propria + confianca |
 
 **Projetos de Implementacao**
 

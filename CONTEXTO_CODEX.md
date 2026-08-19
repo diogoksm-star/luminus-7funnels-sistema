@@ -86,7 +86,7 @@ npm audit --omit=dev
 
 - FLUXO Essencial: recorrente essencial, R$ 2.500/mes, contrato 90 dias.
 - FLUXO Core: recorrente completo (mais indicado), R$ 3.500/mes, contrato 90 dias.
-- FLUXO Scale: recorrente p/ 2 canais ou 2 ofertas, R$ 4.800/mes, contrato 90 dias.
+- Luminus Scale: coproducao (% sobre receita, negociado), substituiu o antigo FLUXO Scale fixo (R$4.800/mes) em ago/2026 — ver `comercial/luminus_scale_oferta.md`.
 - Projetos de Implementacao: Oferta / Landing Page / Tracking / Automacao — escopo unico.
 
 ## Proxima etapa tecnica recomendada

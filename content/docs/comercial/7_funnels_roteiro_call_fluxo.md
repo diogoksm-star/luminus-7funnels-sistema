@@ -271,13 +271,13 @@ Se não:
 
 ---
 
-### Se FLUXO Scale
+### Se Luminus Scale (coprodução)
 
-*"O que eu recomendo é o FLUXO Scale."*
+*"O que eu recomendo aqui não é um plano fixo — é a Luminus Scale."*
 
-*"Você opera em mais de um canal [ou tem mais de uma oferta]. O que falta é visão integrada: saber quanto cada canal gera, o que está travando em cada etapa e estruturar o handoff para quem fecha. O Scale cobre 2 canais ou 2 ofertas, 30 criativos por mês, medição integrada e 4 calls por mês para manter o ritmo."*
+*"Você já tem audiência ou base própria — não estamos partindo do zero de atenção. Em vez de fee mensal fixo, eu entro como sócio de crescimento: assumo a estratégia completa (funil, criativos, páginas, tracking) e ganho uma porcentagem sobre a receita que essa estratégia gerar. Não tem tabela fixa — a gente desenha o percentual junto, olhando escopo e ticket."*
 
-*"Mensalidade de R$ 4.800. Contrato inicial de 90 dias, mídia por sua conta."*
+*"O contrato mínimo sugerido é de 90 dias antes de qualquer revisão de cláusula."*
 
 ---
 

@@ -328,7 +328,7 @@ Registrar cada contato em planilha com as colunas abaixo. Atualizar a cada inter
 | Canal de abordagem | Instagram / LinkedIn / Indicação / Inbound |
 | Data do primeiro contato | DD/MM |
 | Status | Sem resposta / Respondeu / Aplicação enviada / Aplicação recebida / Call agendada / Proposta enviada / Fechado / Não perfil |
-| Plano mais provável | FLUXO Essencial / FLUXO Core / FLUXO Scale / Projeto |
+| Plano mais provável | FLUXO Essencial / FLUXO Core / Luminus Scale / Projeto |
 | Observação | — |
 | Próxima ação | — |
 | Data da próxima ação | DD/MM |

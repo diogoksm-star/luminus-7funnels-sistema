@@ -1,0 +1,17 @@
+{
+  "slug": "clube-carvao-2026-07-31",
+  "client": "Clube Carvao",
+  "title": "Relatorio Clube Carvao - Fechamento Julho/2026",
+  "period": "01/07/2026 a 31/07/2026",
+  "reportDate": "2026-07-31",
+  "primaryReport": "relatorio/index.html",
+  "publication": {
+    "status": "local",
+    "domain": "https://grupoluminus.com.br/r/clube-carvao-2026-07-31"
+  },
+  "notes": "Fechamento mensal de julho com comparação contra base de junho disponível no ecossistema. Seguidores separados de leads comerciais.",
+  "tax": {
+    "provider": "Meta Ads Brasil",
+    "rate": 0.125
+  }
+}
