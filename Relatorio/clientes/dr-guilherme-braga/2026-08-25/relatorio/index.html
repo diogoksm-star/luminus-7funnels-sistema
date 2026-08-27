@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="pt-BR">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Dr. Guilherme Braga - Relatório 25/08/2026</title><style>
+@import url('https://fonts.googleapis.com/css2?family=Archivo+Black&family=Inter:wght@500;600;700;800;900&family=JetBrains+Mono:wght@500;700&display=swap');
+:root{--black:#050607;--white:#eef2f0;--muted:#8b9a93;--emerald:#35e0a0;--line:rgba(238,242,240,.13);--glass:rgba(238,242,240,.045)}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--black);color:var(--white);font-family:Inter,Arial,sans-serif;line-height:1.45;-webkit-font-smoothing:antialiased}
+body:before{content:"";position:fixed;inset:0;pointer-events:none;opacity:.06;z-index:20;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='180' height='180' filter='url(%23n)' opacity='.55'/%3E%3C/svg%3E")}
+.deck{width:min(1600px,100%);margin:0 auto}.slide{position:relative;min-height:min(900px,100vh);padding:clamp(34px,5vw,72px);display:flex;flex-direction:column;justify-content:space-between;overflow:hidden;border-bottom:1px solid var(--line);background:radial-gradient(circle at 103% 46%,rgba(53,224,160,.44),rgba(53,224,160,.1) 22%,transparent 48%),#050607}
+.slide.dim{background:radial-gradient(circle at 105% 46%,rgba(53,224,160,.22),rgba(53,224,160,.06) 22%,transparent 48%),#050607}.slide-label{position:absolute;right:34px;bottom:24px;font:700 10px/1 JetBrains Mono,monospace;letter-spacing:.22em;color:rgba(238,242,240,.34);text-transform:uppercase}.eyebrow{font:700 11px/1 JetBrains Mono,monospace;letter-spacing:.22em;text-transform:uppercase;color:var(--emerald)}h1,h2,.metric{font-family:"Archivo Black",Inter,sans-serif;letter-spacing:-.06em;margin:0}h1{font-size:clamp(70px,12vw,190px);line-height:.86;max-width:1180px}h2{font-size:clamp(46px,7vw,110px);line-height:.9;max-width:1080px}.slide.dense{justify-content:flex-start;gap:20px}.slide.dense h2{font-size:clamp(42px,5vw,76px);max-width:1260px}.slide.dense p{font-size:clamp(16px,1.45vw,22px)}.slide.dense .table-wrap{margin-top:16px}.slide.dense table{font-size:10.5px}.slide.dense th{font-size:8px;padding:7px 8px}.slide.dense td{padding:7px 8px}.slide.dense .bar{margin:9px 0}.slide.dense .insight-grid{margin-top:20px}.slide.dense .insight{padding:18px;border-radius:22px}.slide.dense .insight h3{font-size:20px}.slide.dense .insight p{font-size:14px}.accent{color:var(--emerald)}p{margin:0;color:rgba(238,242,240,.7);font-size:clamp(17px,2vw,28px);max-width:840px}.pill{display:inline-flex;width:max-content;align-items:center;gap:12px;margin-top:30px;background:var(--white);color:var(--black);border-radius:999px;padding:18px 28px;font-weight:900;text-decoration:none}.topline{display:flex;align-items:center;justify-content:space-between;gap:20px}.kpi-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin-top:34px}.kpi{background:var(--glass);border:1px solid var(--line);border-radius:28px;padding:22px;backdrop-filter:blur(18px)}.kpi span{display:block;font:700 10px/1.2 JetBrains Mono,monospace;letter-spacing:.16em;text-transform:uppercase;color:var(--muted);margin-bottom:11px}.kpi strong{display:block;font-size:clamp(26px,3.4vw,50px);line-height:1;font-weight:900;letter-spacing:-.05em;color:var(--white)}.kpi small{display:block;margin-top:10px;color:rgba(238,242,240,.54);font-size:13px}.proof{width:min(1180px,100%);margin:42px auto 0;border:1px solid var(--line);border-radius:34px;background:#0b100e;box-shadow:0 34px 120px rgba(0,0,0,.46),0 0 90px rgba(53,224,160,.08);overflow:hidden}.chrome{height:58px;border-bottom:1px solid var(--line);display:flex;align-items:center;gap:10px;padding:0 20px;color:var(--muted);font:700 11px JetBrains Mono,monospace;letter-spacing:.08em}.dot{width:10px;height:10px;border-radius:99px;background:#2a302d}.url{margin-left:10px}.proof-body{padding:24px;display:grid;grid-template-columns:1.1fr .9fr;gap:20px}.panel{background:rgba(238,242,240,.035);border:1px solid var(--line);border-radius:24px;padding:22px;min-width:0}.panel h3{margin:0 0 14px;font-size:18px}.metric{font-size:clamp(92px,13vw,210px);line-height:.86;color:var(--emerald);text-shadow:0 0 44px rgba(53,224,160,.28)}.metric-line{margin-top:20px;font-size:clamp(22px,3vw,44px);font-weight:800;color:var(--white);max-width:980px}.split{display:grid;grid-template-columns:1fr 1fr;gap:24px;align-items:center;margin-top:34px}.bar{display:grid;grid-template-columns:minmax(150px,280px) 1fr 100px;gap:14px;align-items:center;margin:14px 0}.bar span{font-weight:800;color:rgba(238,242,240,.78);font-size:14px}.track{height:13px;border-radius:999px;background:rgba(238,242,240,.09);overflow:hidden}.fill{display:block;height:100%;border-radius:999px;background:var(--emerald);box-shadow:0 0 22px rgba(53,224,160,.34)}.bar b{text-align:right;font:700 13px JetBrains Mono,monospace;color:var(--emerald)}.insight-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:34px}.insight{border:1px solid var(--line);background:var(--glass);border-radius:26px;padding:22px}.insight b{display:block;color:var(--emerald);font:700 11px JetBrains Mono,monospace;letter-spacing:.14em;text-transform:uppercase;margin-bottom:14px}.insight h3{font-size:24px;line-height:1.05;margin:0 0 12px}.insight p{font-size:15px;color:rgba(238,242,240,.62)}.table-wrap{overflow:visible;margin-top:24px;border:1px solid var(--line);border-radius:24px;background:rgba(238,242,240,.035)}table{width:100%;border-collapse:collapse;min-width:0;font-size:12px;table-layout:fixed}th{background:#0d120f;color:var(--muted);font:700 9px JetBrains Mono,monospace;letter-spacing:.1em;text-transform:uppercase;text-align:left;padding:10px;border-bottom:1px solid var(--line)}td{padding:10px;border-bottom:1px solid rgba(238,242,240,.08);color:rgba(238,242,240,.7);overflow-wrap:anywhere}td small{display:block;color:rgba(238,242,240,.4);font:700 9px JetBrains Mono,monospace;text-transform:uppercase;margin-top:4px}tr.good td{background:rgba(53,224,160,.06)}tr.bad td{background:rgba(255,255,255,.04)}.timeline{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px;margin-top:36px}.event{min-height:180px;border:1px solid var(--line);border-radius:24px;padding:18px;background:rgba(238,242,240,.035)}.event .date{color:var(--emerald);font:700 12px JetBrains Mono,monospace;margin-bottom:12px}.event p{font-size:14px;color:rgba(238,242,240,.63)}.footer{padding:26px 72px;color:rgba(238,242,240,.38);font:700 10px JetBrains Mono,monospace;letter-spacing:.14em;text-transform:uppercase}.caption{margin-top:14px;text-align:center;font:700 11px JetBrains Mono,monospace;letter-spacing:.12em;color:rgba(238,242,240,.42);text-transform:uppercase}
+@media(max-width:980px){.proof-body,.split,.insight-grid{grid-template-columns:1fr}.kpi-grid{grid-template-columns:1fr 1fr}.timeline{grid-template-columns:1fr 1fr}.slide{min-height:auto}.metric{font-size:84px}}
+@media(max-width:620px){.slide{padding:28px 18px}.kpi-grid,.timeline{grid-template-columns:1fr}.bar{grid-template-columns:1fr}.bar b{text-align:left}h1{font-size:58px}h2{font-size:42px}}
+</style></head>
+<body>
+<main class="deck">
+  <section class="slide">
+    <div class="topline"><div class="eyebrow">LUMINUS REPORTS / GOOGLE + META</div><div class="eyebrow">01-25 AGO 2026</div></div>
+    <div>
+      <h1>Dr. Gui<br><span class="accent">trafego em leitura.</span></h1>
+      <p>O relatório deixa de ser só uma lista de números: primeiro vem a narrativa do que está puxando volume, depois a prova operacional com campanhas, custos e ajustes.</p>
+      <a class="pill" href="#visao">ver leitura →</a>
+    </div>
+    <div class="slide-label">slide 01 / cover</div>
+  </section>
+
+  <section class="slide dim" id="visao">
+    <div><div class="eyebrow">EXECUTIVE SIGNAL</div><h2>Volume existe. A pergunta é qualidade.</h2></div>
+    <div>
+      <div class="kpi-grid">
+        <div class='kpi '><span>Investimento lido</span><strong>R$ 10.726,23</strong><small>com imposto Meta: R$ 10.994,31</small></div>
+        <div class='kpi '><span>Ações rastreadas</span><strong>2.474,99</strong><small>2.171,99 Google + 303 Meta</small></div>
+        <div class='kpi '><span>Google Ads</span><strong>R$ 8.519,77</strong><small>CPA R$ 3,92 | CPC R$ 0,43</small></div>
+        <div class='kpi '><span>Meta Ads</span><strong>R$ 2.206,46</strong><small>CPL R$ 7,28 | com imposto R$ 8,17</small></div>
+      </div>
+      <div class="proof">
+        <div class="chrome"><span class="dot"></span><span class="dot"></span><span class="dot"></span><span class="url">app.luminus.report/dr-gui/agosto</span></div>
+        <div class="proof-body">
+          <div class="panel"><h3>Distribuição de conversões</h3><div class='bar'><span>Performance Max</span><div class='track'><i class='fill' style='width:100.0%'></i></div><b>2.064,99</b></div><div class='bar'><span>Pesquisa</span><div class='track'><i class='fill' style='width:5.2%'></i></div><b>107,00</b></div><div class='bar'><span>Meta Site</span><div class='track'><i class='fill' style='width:14.7%'></i></div><b>303</b></div></div>
+          <div class="panel"><h3>Leitura curta</h3><p>PMAX compra volume barato. Search compra intenção cara. Meta reforça formulário/site. A decisão não é só aumentar verba: é proteger o que gera volume e auditar qualidade do que chega no atendimento.</p></div>
+        </div>
+      </div>
+      <div class="caption">the report demonstrating itself — fewer tables, more signal</div>
+    </div>
+    <div class="slide-label">slide 02 / proof</div>
+  </section>
+
+  <section class="slide dim dense">
+    <div><div class="eyebrow">PRIMARY METRIC</div><div class="metric">2.171,99</div><div class="metric-line">conversões no Google em 25 dias, com CPA médio de R$ 3,92.</div></div>
+    <p>O número bruto é forte, mas ele precisa ser lido com cuidado: 95,10% das conversões vêm da Performance Max, enquanto Pesquisa consome mais verba e gera menos volume.</p>
+    <div class="slide-label">slide 03 / metric</div>
+  </section>
+
+  <section class="slide dim dense">
+    <div><div class="eyebrow">CHANNEL ECONOMICS</div><h2>PMAX escala. Search filtra intenção.</h2></div>
+    <div class="split">
+      <div class="panel"><h3>Gasto por frente</h3><div class='bar'><span>Pesquisa Google</span><div class='track'><i class='fill' style='width:100.0%'></i></div><b>R$ 4.884,35</b></div><div class='bar'><span>Performance Max</span><div class='track'><i class='fill' style='width:74.4%'></i></div><b>R$ 3.635,42</b></div><div class='bar'><span>Meta Site</span><div class='track'><i class='fill' style='width:45.2%'></i></div><b>R$ 2.206,46</b></div></div>
+      <div class="panel"><h3>Custo por ação</h3><div class='bar'><span>PMAX</span><div class='track'><i class='fill' style='width:3.9%'></i></div><b>R$ 1,76</b></div><div class='bar'><span>Meta Site</span><div class='track'><i class='fill' style='width:16.0%'></i></div><b>R$ 7,28</b></div><div class='bar'><span>Search</span><div class='track'><i class='fill' style='width:100.0%'></i></div><b>R$ 45,65</b></div></div>
+    </div>
+    <div class="insight-grid">
+      <div class="insight"><b>PMAX</b><h3>R$ 1,76 CPA</h3><p>Concentra volume e eficiência. Deve continuar como motor, mas com validação externa de qualidade no WhatsApp/agenda.</p></div>
+      <div class="insight"><b>SEARCH</b><h3>R$ 45,65 CPA</h3><p>Mais caro porque disputa intenção explícita. Aqui a melhora vem de termos, ranking, página e anúncios mais específicos.</p></div>
+      <div class="insight"><b>META</b><h3>303 leads</h3><p>Campanhas site/form entregam volume separado do Google, com CPL de R$ 7,28 sem imposto.</p></div>
+    </div>
+    <div class="slide-label">slide 04 / economics</div>
+  </section>
+
+  <section class="slide dim dense">
+    <div><div class="eyebrow">GOOGLE ADS DETAIL</div><h2>Só o que decide o mês.</h2><p>Campanhas antigas de Forms ficam fora do quadro principal. Aqui entram PMAX, as três frentes de Search ativas, Marca e Disfunção Erétil para leitura rápida.</p></div>
+    <div class='table-wrap'><table><thead><tr><th>Campanha</th><th>Tipo</th><th>Gasto</th><th>Conv.</th><th>CPA</th><th>Cliques</th><th>Perda ranking</th><th>Perda orçamento</th></tr></thead><tbody><tr class='good'><td><strong>Performance Max - Geral</strong><small>Ativa</small></td><td>PMax</td><td>R$ 2.684,93</td><td>1.998,27</td><td>R$ 1,34</td><td>15.683</td><td>&gt; 90%</td><td>4,77%</td></tr><tr class=''><td><strong>Preenchimento - Estetico</strong><small>Ativa</small></td><td>Search</td><td>R$ 888,69</td><td>37,00</td><td>R$ 24,02</td><td>369</td><td>39,75%</td><td>10,19%</td></tr><tr class=''><td><strong>Protese - Procedimento</strong><small>Ativa</small></td><td>Search</td><td>R$ 849,38</td><td>14,67</td><td>R$ 57,91</td><td>320</td><td>42,67%</td><td>17,89%</td></tr><tr class=''><td><strong>Preenchimento - Tecnica</strong><small>Ativa</small></td><td>Search</td><td>R$ 751,40</td><td>14,00</td><td>R$ 53,67</td><td>254</td><td>58,44%</td><td>10,07%</td></tr><tr class=''><td><strong>Protese - Disfuncao Eretil</strong><small>Ativa</small></td><td>Search</td><td>R$ 405,47</td><td>6,00</td><td>R$ 67,58</td><td>114</td><td>21,08%</td><td>3,56%</td></tr><tr class=''><td><strong>Marca</strong><small>Ativa</small></td><td>Search</td><td>R$ 386,35</td><td>11,00</td><td>R$ 35,12</td><td>86</td><td>14,55%</td><td>1,36%</td></tr></tbody></table></div>
+    <div class="insight-grid">
+      <div class="insight"><b>FORA DO QUADRO</b><h3>Forms 07/2026</h3><p>Estrutura antiga pausada, com CPA mais alto. Entra como histórico, não como prioridade da próxima rodada.</p></div>
+      <div class="insight"><b>FOCO</b><h3>Intenção real</h3><p>Preenchimento, prótese, valor, procedimento, Urofill RJ e marca são os termos que sustentam a leitura de demanda.</p></div>
+      <div class="insight"><b>RISCO</b><h3>Ranking e política</h3><p>Parte do encarecimento vem de qualidade, termos amplos e limitação por política. Não é só orçamento.</p></div>
+    </div>
+    <div class="slide-label">slide 05 / google detail</div>
+  </section>
+
+  <section class="slide dim dense">
+    <div><div class="eyebrow">META ADS DETAIL</div><h2>303 leads de site/form no Meta.</h2></div>
+    <div class="split">
+      <div class="panel"><h3>Leads por campanha</h3><div class='bar'><span>[RMKT] [LV01] - SITE NOVO</span><div class='track'><i class='fill' style='width:100.0%'></i></div><b>142</b></div><div class='bar'><span>[ABERTO] [LV01] - SITE NOVO</span><div class='track'><i class='fill' style='width:64.8%'></i></div><b>92</b></div><div class='bar'><span>[TESTE DE CRIATIVOS] [PNCH] [LV01] — Link Novo</span><div class='track'><i class='fill' style='width:24.6%'></i></div><b>35</b></div><div class='bar'><span>[TESTE DE CRIATIVOS] [LV01] — Link Novo</span><div class='track'><i class='fill' style='width:23.9%'></i></div><b>34</b></div></div>
+      <div class="panel"><h3>Maior volume</h3><p><strong>[RMKT] [LV01] - SITE NOVO</strong> entregou 142 leads com R$ 1.066,77 investidos, CPL de R$ 7,51, alcance de 6.388 e 25.618 impressões.</p></div>
+    </div>
+    <div class='table-wrap'><table><thead><tr><th>Campanha</th><th>Status</th><th>Gasto</th><th>Leads</th><th>CPL</th><th>Alcance</th></tr></thead><tbody><tr class='good'><td><strong>[RMKT] [LV01] - SITE NOVO</strong><small>actions:offsite_conversion.fb_pixel_lead</small></td><td>active</td><td>R$ 1.066,77</td><td>142</td><td>R$ 7,51</td><td>6.388</td></tr><tr class='good'><td><strong>[ABERTO] [LV01] - SITE NOVO</strong><small>actions:offsite_conversion.fb_pixel_lead</small></td><td>inactive</td><td>R$ 700,74</td><td>92</td><td>R$ 7,62</td><td>11.859</td></tr><tr class=''><td><strong>[TESTE DE CRIATIVOS] [PNCH] [LV01] — Link Novo</strong><small>actions:offsite_conversion.fb_pixel_lead</small></td><td>inactive</td><td>R$ 282,84</td><td>35</td><td>R$ 8,08</td><td>4.378</td></tr><tr class='good'><td><strong>[TESTE DE CRIATIVOS] [LV01] — Link Novo</strong><small>actions:offsite_conversion.fb_pixel_lead</small></td><td>inactive</td><td>R$ 156,11</td><td>34</td><td>R$ 4,59</td><td>4.158</td></tr></tbody></table></div>
+    <div class="slide-label">slide 06 / meta detail</div>
+  </section>
+
+  <section class="slide dim dense">
+    <div><div class="eyebrow">TIMELINE</div><h2>O mês mistura antes e depois dos ajustes.</h2><p>Essa é a explicação que faltava nos relatórios crus: o resultado de agosto não é um bloco único. Ele foi atravessado por mudança de janela, negativas, pausas e aumento de orçamento.</p></div>
+    <div class="timeline"><div class='event'><div class='date'>03/08</div><p>Campanhas de Disfunção Erétil ativadas e orçamentos reduzidos; acessos administrativos liberados.</p></div><div class='event'><div class='date'>10/08</div><p>Performance Max Geral e Performance Max Forms receberam aumento de orçamento.</p></div><div class='event'><div class='date'>21/08</div><p>Janela do Clique Whatsapp alterada de 90 para 30 dias, Calls from ads passou para contagem uma, 5 campanhas Forms 07/2026 pausadas e lista de negativas NEXTBASE criada/aplicada.</p></div><div class='event'><div class='date'>22/08</div><p>Correções em recomendações, alterações em campanhas, sitelinks antigos removidos, novos sitelinks/frases/snippets criados e ajustes de orçamento em Marca e campanhas principais.</p></div><div class='event'><div class='date'>24/08</div><p>Aumento forte de orçamento: PMAX Geral para R$ 220/dia, Prótese Procedimento para R$ 150/dia, Preenchimento Estético para R$ 150/dia e Preenchimento Técnica para R$ 90/dia.</p></div></div>
+    <div class="slide-label">slide 07 / changes</div>
+  </section>
+
+  <section class="slide dim dense">
+    <div><div class="eyebrow">NEXT MOVES</div><h2>Decisão operacional.</h2></div>
+    <div class="insight-grid">
+      <div class="insight"><b>DEFENDER</b><h3>PMAX Geral</h3><p>É o principal motor de volume e CPA baixo. A escala precisa vir com checagem de qualidade e rastreio de consulta real.</p></div>
+      <div class="insight"><b>AJUSTAR</b><h3>Search</h3><p>Reduzir desperdício de termos amplos, melhorar ranking em Preenchimento Técnica e priorizar buscas de valor/procedimento/localidade.</p></div>
+      <div class="insight"><b>VALIDAR</b><h3>CRM e agenda</h3><p>O próximo salto do relatório é cruzar mídia com consultas reais: lead, conversa, agendamento, presença e procedimento.</p></div>
+    </div>
+    <div class="slide-label">slide 08 / decision</div>
+  </section>
+</main>
+<footer class="footer">Relatório interno gerado pela Luminus em 25/08/2026 · fonte Google Ads MD + Meta Ads campanhas XLSX · não publicado</footer>
+</body></html>

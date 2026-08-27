@@ -1,0 +1,34 @@
+{
+  "slug": "dr-guilherme-braga-2026-08-25",
+  "client": "Dr. Guilherme Braga",
+  "title": "Relatório Dr. Guilherme Braga - Google + Meta - 25/08/2026",
+  "period": "01/08/2026 a 25/08/2026",
+  "reportDate": "2026-08-25",
+  "primaryReport": "relatorio/index.html",
+  "secondaryReports": [
+    {
+      "label": "Base Google em Markdown",
+      "path": "relatorio/relatorio-google-base.md"
+    },
+    {
+      "label": "Google geral da operação",
+      "path": "relatorio/google-geral-operacao.html"
+    },
+    {
+      "label": "Google + Meta agosto 2026",
+      "path": "relatorio/google-agosto-2026.html"
+    }
+  ],
+  "publication": {
+    "status": "local",
+    "domain": "https://grupoluminus.com.br/r/dr-guilherme-braga-2026-08-25",
+    "suggestedDomain": "https://grupoluminus.com.br/r/dr-guilherme-braga-2026-08-25"
+  },
+  "notes": "Relatório parcial de agosto com Google Ads a partir do markdown enviado e Meta Ads por planilha de campanhas.",
+  "tax": {
+    "provider": "Meta Ads Brasil",
+    "rate": 0.1215,
+    "label": "PIS/COFINS 9,25% + ISS 2,9%",
+    "calculation": "spend_with_tax = spend_without_tax * 1.1215"
+  }
+}

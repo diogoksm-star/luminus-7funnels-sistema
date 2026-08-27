@@ -1,0 +1,167 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Dr. Guilherme Braga · Ciclo 90 dias de trafego</title>
+  <style>
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@500;600;700;800;900&family=JetBrains+Mono:wght@500;700&display=swap');
+:root{--bg:#f5efe3;--ink:#17120c;--muted:#746a5c;--line:#dccfb9;--card:#fffaf0;--dark:#18100a;--dark2:#2b1e13;--gold:#c6952a;--gold2:#f4d982;--green:#079669;--red:#b92f2f}
+*{box-sizing:border-box} body{margin:0;background:var(--bg);color:var(--ink);font-family:Inter,Arial,sans-serif} a{color:inherit}.shell{max-width:1180px;margin:0 auto;padding:0 24px}
+.hero{background:radial-gradient(circle at 80% 10%,rgba(244,217,130,.35),transparent 34%),linear-gradient(135deg,#150d08,#3c2a17 58%,#7b5527);color:#fff;padding:72px 0 54px}
+.eyebrow{display:inline-flex;align-items:center;gap:8px;background:#ffe99b;color:#160f08;border-radius:999px;padding:9px 14px;font:800 12px/1 JetBrains Mono,monospace;letter-spacing:.12em;text-transform:uppercase}.hero h1{font-size:clamp(48px,8vw,92px);line-height:.9;margin:24px 0 18px;letter-spacing:-.06em;max-width:940px}.hero h1 span{color:var(--gold2)}.hero p{font-size:20px;line-height:1.55;color:#e9dfce;max-width:900px}.hero-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:18px;margin-top:34px}.kpi{border:1px solid rgba(255,255,255,.18);background:rgba(255,255,255,.08);border-radius:26px;padding:22px;min-height:130px;box-shadow:inset 0 1px rgba(255,255,255,.08)}.kpi span{display:block;color:rgba(255,255,255,.68);font:800 12px/1.2 JetBrains Mono,monospace;letter-spacing:.08em;text-transform:uppercase}.kpi strong{display:block;font-size:34px;margin:18px 0 8px;color:#ffe899;letter-spacing:-.04em}.kpi small{color:rgba(255,255,255,.72);line-height:1.35}.kpi.light{background:var(--card);border-color:var(--line);box-shadow:0 16px 50px rgba(31,19,7,.08)}.kpi.light span,.kpi.light small{color:var(--muted)}.kpi.light strong{color:var(--ink)}.kpi.green strong{color:#4af0ad}.kpi.red strong{color:#ffb4a8}
+main{padding:54px 0}.section{margin:0 0 56px}.section-title{display:flex;gap:14px;align-items:flex-start;border-bottom:1px solid var(--line);padding-bottom:18px;margin-bottom:24px}.num{flex:0 0 auto;width:32px;height:32px;border-radius:12px;background:#14100b;color:#fff;display:grid;place-items:center;font:800 13px/1 JetBrains Mono,monospace}.section h2{font-size:30px;line-height:1.05;margin:0;letter-spacing:-.04em}.section-title p{margin:7px 0 0;color:var(--muted);line-height:1.45}.grid{display:grid;grid-template-columns:repeat(12,1fr);gap:20px}.card{background:var(--card);border:1px solid var(--line);border-radius:26px;padding:24px;box-shadow:0 20px 60px rgba(38,25,9,.08)}.span4{grid-column:span 4}.span5{grid-column:span 5}.span6{grid-column:span 6}.span7{grid-column:span 7}.span8{grid-column:span 8}.span12{grid-column:span 12}.card h3{margin:0 0 12px;font-size:20px;letter-spacing:-.03em}.card p{color:#4e463c;line-height:1.58;margin:0 0 14px}.kpi-row{display:grid;grid-template-columns:repeat(4,1fr);gap:18px}.step{background:#fff6e8;border:1px solid #eadcc4;border-radius:20px;padding:20px}.step h3{margin:0 0 12px;font-size:17px;letter-spacing:-.03em}.step p{color:#4e463c;line-height:1.58;margin:0}.note{background:#17100a;color:#f5ecd9;border-radius:22px;padding:20px;line-height:1.55}.note b{color:#ffe899}.warning{background:#fff2db;border:1px solid #edc77d;color:#3b2a0e;border-radius:22px;padding:18px;line-height:1.5}.warning b{color:#8b5300}.table-wrap{width:100%;overflow:auto;border:1px solid var(--line);border-radius:22px;background:var(--card)}table{border-collapse:collapse;width:100%;min-width:760px}th{background:#1b120b;color:#fff;text-align:left;font:800 11px/1.2 JetBrains Mono,monospace;text-transform:uppercase;letter-spacing:.08em;padding:14px}td{padding:14px;border-top:1px solid #eadfcd;vertical-align:top;color:#292018}td small{display:block;color:var(--muted);margin-top:6px;line-height:1.35}tr:hover td{background:#fff6e3}.pill{display:inline-flex;border-radius:999px;padding:6px 10px;font:800 11px JetBrains Mono,monospace;text-transform:uppercase;letter-spacing:.08em}.pill.gold{background:#ffe99b;color:#3a2500}.pill.green{background:#dff8ed;color:#075b3f}.pill.red{background:#ffe5df;color:#8a201d}.bars{display:grid;gap:12px}.bar-row{display:grid;grid-template-columns:minmax(180px,1.4fr) 2fr auto;gap:12px;align-items:center}.bar-row span{font-weight:800}.bar-row div{height:12px;background:#eadfcc;border-radius:999px;overflow:hidden}.bar-row i{display:block;height:100%;border-radius:999px;background:linear-gradient(90deg,var(--gold),var(--gold2))}.bar-row i.blue{background:linear-gradient(90deg,#0f67d8,#65b7ff)}.bar-row i.green{background:linear-gradient(90deg,#087f5b,#52d49e)}.bar-row b{font:800 12px JetBrains Mono,monospace}.footer{background:#120c07;color:#938877;text-align:center;padding:24px;font:700 11px JetBrains Mono,monospace;letter-spacing:.06em}
+@media(max-width:900px){.hero-grid,.grid,.kpi-row{grid-template-columns:1fr}.span4,.span5,.span6,.span7,.span8,.span12{grid-column:span 1}.hero h1{font-size:52px}.hero-grid{gap:12px}.bar-row{grid-template-columns:1fr}.shell{padding:0 16px}main{padding:36px 0}.section{margin-bottom:40px}}
+</style>
+</head>
+<body>
+  <header class="hero">
+    <div class="shell">
+      <div class="eyebrow">Luminus Reports / NextBase only</div>
+      <h1>Dr. Guilherme Braga <span>90 dias</span> de trafego</h1>
+      <p>Relatorio completo cruzando o recorte NextBase do relatorio de agencia com Google Ads, Meta Ads e CRM. A leitura usa apenas o que e nosso dentro do ciclo e separa conversao de plataforma de lead real do funil.</p>
+      <p style="font-size:14px;color:#d7c8b4;font-family:JetBrains Mono,monospace;text-transform:uppercase;letter-spacing:.06em">Agencia/Google: 17/06 a 20/08/2026 · Meta: 01/06 a 20/08/2026 · CRM: agosto ate 20/08</p>
+      <div class="hero-grid">
+        <article class='kpi '><span>Investimento NextBase oficial</span><strong>R$ 15.974,25</strong><small>Google R$ 10.769,90 + Meta R$ 5.204,35</small></article>
+        <article class='kpi '><span>Leads do ciclo</span><strong>1.112</strong><small>CPL oficial R$ 14,37</small></article>
+        <article class='kpi '><span>Consultas de trafego</span><strong>16</strong><small>Custo/consulta R$ 998,00</small></article>
+        <article class='kpi green'><span>Receita vinculada</span><strong>R$ 35.650,00</strong><small>ROAS 2,23x</small></article>
+      </div>
+    </div>
+  </header>
+
+  <main class="shell">
+    <section class="section">
+      <div class="section-title"><div class="num">1</div><div><h2>Placar NextBase no ciclo</h2><p>Recorte extraido do relatorio de agencia, sem puxar Buun para dentro da analise principal.</p></div></div>
+      <div class="grid">
+        <div class="card span7">
+          <h3>O que o relatorio de agencia confirma</h3>
+          <p>A NextBase fechou o ciclo com <b>R$ 15.974,25</b> de investimento oficial, <b>1.112</b> leads, <b>16</b> consultas de trafego e <b>R$ 35.650,00</b> de receita vinculada lead a lead.</p>
+          <p>O ponto central e que a operacao ficou eficiente por custo marginal: o custo por consulta do ciclo ficou em <b>R$ 998,00</b>, com agosto mostrando tracao melhor depois que Google e funil ja estavam mais maduros.</p>
+          <div class="warning"><b>Nota de janela:</b> o arquivo chama o estudo de ciclo 90 dias, mas a janela real declarada no proprio relatorio e 17/06 a 20/08/2026. Por isso este relatorio preserva o nome do ciclo e mostra a janela de cada fonte separada.</div>
+        </div>
+        <div class="card span5">
+          <h3>Mix de investimento oficial</h3>
+          <div class="bars">
+            <div class="bar-row"><span>Google Ads</span><div><i class="blue" style="width:67.4%"></i></div><b>67,4%</b></div>
+            <div class="bar-row"><span>Meta Ads</span><div><i class="green" style="width:32.6%"></i></div><b>32,6%</b></div>
+          </div>
+          <p style="margin-top:18px">Pelo fechamento oficial, Google representa a maior parte da verba e tambem a parte mais vinculada a demanda ativa. Meta entra como acelerador de criativo e remarketing, mas precisa ser lida com cuidado porque o pixel de lead nao e consulta.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="section-title"><div class="num">2</div><div><h2>Google Ads: leitura de trafego</h2><p>Periodo do raio-x: 17/06 a 20/08/2026. O volume e grande, mas a conversao principal ainda e proxy de clique no WhatsApp.</p></div></div>
+      <div class="grid">
+        <div class="span12 kpi-row">
+          <article class='kpi light'><span>Gasto Google</span><strong>R$ 10.761,47</strong><small>20.946 cliques</small></article>
+          <article class='kpi light'><span>Conv. Google</span><strong>2.212</strong><small>CPA plataforma R$ 4,86</small></article>
+          <article class='kpi light'><span>Search</span><strong>R$ 7.027,97</strong><small>145 conv. / CPA R$ 48,47</small></article>
+          <article class='kpi light'><span>Performance Max</span><strong>R$ 3.733,50</strong><small>2.067 conv. / CPA R$ 1,81</small></article>
+        </div>
+        <div class="card span6">
+          <h3>Evolucao por mes</h3>
+          <div class='table-wrap '><table><thead><tr><th>Bloco</th><th>Mes</th><th>Gasto</th><th>Cliques</th><th>Conv.</th><th>CPA</th></tr></thead><tbody><tr><td><b>Conta</b></td><td>jun/2026 (17-30)</td><td>R$ 512,31</td><td>181</td><td>7,00</td><td>R$ 73,19</td></tr><tr><td><b>Conta</b></td><td>jul/2026</td><td>R$ 3.884,74</td><td>6.220</td><td>628,01</td><td>R$ 6,19</td></tr><tr><td><b>Conta</b></td><td>ago/2026 (1-20)</td><td>R$ 6.364,41</td><td>14.545</td><td>1.576,99</td><td>R$ 4,04</td></tr><tr><td><b>Pesquisa</b></td><td>jun/2026</td><td>R$ 512,31</td><td>0</td><td>7,00</td><td>R$ 73,19</td></tr><tr><td><b>Pesquisa</b></td><td>jul/2026</td><td>R$ 2.919,81</td><td>0</td><td>55,00</td><td>R$ 53,09</td></tr><tr><td><b>Pesquisa</b></td><td>ago/2026</td><td>R$ 3.595,84</td><td>0</td><td>83,00</td><td>R$ 43,32</td></tr><tr><td><b>Performance Max</b></td><td>jun/2026</td><td>R$ 0,00</td><td>0</td><td>0,00</td><td>R$ 0,00</td></tr><tr><td><b>Performance Max</b></td><td>jul/2026</td><td>R$ 964,93</td><td>0</td><td>573,01</td><td>R$ 1,68</td></tr><tr><td><b>Performance Max</b></td><td>ago/2026</td><td>R$ 2.768,57</td><td>0</td><td>1.493,99</td><td>R$ 1,85</td></tr></tbody></table></div>
+        </div>
+        <div class="card span6">
+          <h3>Diagnostico honesto</h3>
+          <p>A PMax gera quase todo o volume registrado no Google: <b>2.067</b> conversoes contra <b>145</b> no Search. O problema e que a conversao dominante e <b>Clique Whatsapp</b>, nao consulta, pagamento ou lead qualificado.</p>
+          <p>Search custa mais caro, mas e onde a intencao fica mais limpa. Dentro de Search, <b>Preenchimento - Estetico</b> e a melhor linha de eficiencia; ja duplicatas Forms, Disfuncao e algumas tecnicas estao consumindo verba com sinal menos claro.</p>
+          <p><a class="pill gold" href="diagnostico-google.html">Abrir diagnostico Google detalhado</a></p>
+        </div>
+        <div class="card span12">
+          <h3>Campanhas Google vinculadas</h3>
+          <div class='table-wrap '><table><thead><tr><th>Campanha</th><th>Tipo</th><th>Gasto</th><th>Cliques</th><th>Conv.</th><th>CPA</th><th>Papel</th></tr></thead><tbody><tr><td><b>Performance Max - Geral</b><small>Qualificada (limitada) / Limitada pelo orcamento</small></td><td>Performance Max</td><td>R$ 2.680,96</td><td>15.554</td><td>1.934,91</td><td>R$ 1,39</td><td>Volume/proxy</td></tr><tr><td><b>Protese - Procedimento</b><small>Qualificada (limitada)</small></td><td>Pesquisa</td><td>R$ 1.785,77</td><td>623</td><td>32,67</td><td>R$ 54,67</td><td>Pesquisa</td></tr><tr><td><b>Preenchimento - Estetico</b><small>Qualificada (limitada)</small></td><td>Pesquisa</td><td>R$ 1.438,74</td><td>601</td><td>51,00</td><td>R$ 28,21</td><td>Pesquisa</td></tr><tr><td><b>Preenchimento - Tecnica</b><small>Qualificada (limitada) / Limitada pelo orcamento</small></td><td>Pesquisa</td><td>R$ 1.161,83</td><td>458</td><td>22,00</td><td>R$ 52,81</td><td>Pesquisa</td></tr><tr><td><b>Performance Max - Geral - Forms</b><small>Qualificada (limitada)</small></td><td>Performance Max</td><td>R$ 1.052,53</td><td>2.828</td><td>132,09</td><td>R$ 7,97</td><td>Duplicata/forms</td></tr><tr><td><b>Preenchimento - Estetico - Forms</b><small>Qualificada (limitada)</small></td><td>Pesquisa</td><td>R$ 544,08</td><td>238</td><td>6,50</td><td>R$ 83,70</td><td>Duplicata/forms</td></tr><tr><td><b>Marca</b><small>Qualificada</small></td><td>Pesquisa</td><td>R$ 542,46</td><td>107</td><td>14,00</td><td>R$ 38,75</td><td>Protecao de demanda</td></tr><tr><td><b>Protese - Procedimento - Forms</b><small>Qualificada (limitada)</small></td><td>Pesquisa</td><td>R$ 512,56</td><td>223</td><td>5,33</td><td>R$ 96,10</td><td>Duplicata/forms</td></tr><tr><td><b>Preenchimento - Tecnica - Forms</b><small>Qualificada (limitada) / Limitada pelo orcamento</small></td><td>Pesquisa</td><td>R$ 502,27</td><td>155</td><td>9,50</td><td>R$ 52,87</td><td>Duplicata/forms</td></tr><tr><td><b>Protese - Disfuncao Eretil</b><small>Qualificada (limitada) / Limitado pela estrategia de lances</small></td><td>Pesquisa</td><td>R$ 449,18</td><td>131</td><td>4,00</td><td>R$ 112,30</td><td>Baixo sinal</td></tr><tr><td><b>Protese - Disfuncao Eretil - Forms</b><small>Qualificada (limitada)</small></td><td>Pesquisa</td><td>R$ 91,07</td><td>28</td><td>0,00</td><td>R$ 0,00</td><td>Baixo sinal</td></tr></tbody></table></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="section-title"><div class="num">3</div><div><h2>Meta Ads: campanhas e criativos</h2><p>Periodo da exportacao Meta: 01/06 a 20/08/2026. Engajamento foi separado de lead para nao inflar leitura.</p></div></div>
+      <div class="grid">
+        <div class="span12 kpi-row">
+          <article class='kpi light'><span>Gasto Meta total</span><strong>R$ 5.255,54</strong><small>inclui aquecimento/engajamento</small></article>
+          <article class='kpi light'><span>Gasto em lead</span><strong>R$ 4.969,16</strong><small>com imposto Meta: R$ 5.572,91</small></article>
+          <article class='kpi light'><span>Leads pixel</span><strong>1.027</strong><small>CPL R$ 4,84 / c imposto R$ 5,43</small></article>
+          <article class='kpi light'><span>Aquecimento</span><strong>53.399</strong><small>engajamentos, nao leads</small></article>
+        </div>
+        <div class="card span7">
+          <h3>Campanhas Meta</h3>
+          <div class='table-wrap '><table><thead><tr><th>Campanha</th><th>Leitura</th><th>Gasto</th><th>Resultados</th><th>Custo/result.</th><th>Imp.</th><th>Alcance</th></tr></thead><tbody><tr><td><b>[TESTE DE CRIATIVOS] [LV01]</b><small>inactive</small></td><td>Lead pixel</td><td>R$ 1.799,53</td><td>457</td><td>R$ 3,94</td><td>70.913</td><td>39.970</td></tr><tr><td><b>[TESTE DE CRIATIVOS] [PNCH] [LV01]</b><small>inactive</small></td><td>Lead pixel</td><td>R$ 1.151,85</td><td>262</td><td>R$ 4,40</td><td>40.343</td><td>23.075</td></tr><tr><td><b>[ABERTO] [LV01] - SITE NOVO</b><small>inactive</small></td><td>Lead pixel</td><td>R$ 699,43</td><td>92</td><td>R$ 7,60</td><td>20.387</td><td>11.787</td></tr><tr><td><b>[RMKT] [LV01] - SITE NOVO</b><small>active</small></td><td>Lead pixel</td><td>R$ 692,50</td><td>107</td><td>R$ 6,47</td><td>16.830</td><td>5.189</td></tr><tr><td><b>[TESTE DE CRIATIVOS] [PNCH] [LV01] — Link Novo</b><small>inactive</small></td><td>Lead pixel</td><td>R$ 413,59</td><td>55</td><td>R$ 7,52</td><td>10.060</td><td>6.201</td></tr><tr><td><b>[AQUECIMENTO]</b><small>inactive</small></td><td>Engajamento</td><td>R$ 286,38</td><td>53.399</td><td>R$ 0,01</td><td>69.983</td><td>50.138</td></tr><tr><td><b>[TESTE DE CRIATIVOS] [LV01] — Link Novo</b><small>inactive</small></td><td>Lead pixel</td><td>R$ 212,26</td><td>54</td><td>R$ 3,93</td><td>7.270</td><td>5.333</td></tr></tbody></table></div>
+        </div>
+        <div class="card span5">
+          <h3>Top criativos por lead pixel</h3>
+          <div class="bars"><div class='bar-row'><span>PROT - 02</span><div><i class='green' style='width:100.0%'></i></div><b>398</b></div><div class='bar-row'><span>PNCH - 05</span><div><i class='green' style='width:47.5%'></i></div><b>189</b></div><div class='bar-row'><span>LV - PROT - 02</span><div><i class='green' style='width:21.4%'></i></div><b>85</b></div><div class='bar-row'><span>LV - PROT - 02</span><div><i class='green' style='width:17.6%'></i></div><b>70</b></div><div class='bar-row'><span>PNCH - 06</span><div><i class='green' style='width:14.3%'></i></div><b>57</b></div><div class='bar-row'><span>PNCH - 06</span><div><i class='green' style='width:13.6%'></i></div><b>54</b></div><div class='bar-row'><span>PROT - 02</span><div><i class='green' style='width:13.6%'></i></div><b>54</b></div><div class='bar-row'><span>LV - PROT - 04</span><div><i class='green' style='width:5.0%'></i></div><b>20</b></div></div>
+          <p style="margin-top:16px">Os maiores volumes vieram de PROT/PNCH. Ainda assim, alguns criativos aparecem rejeitados ou sem entrega, entao a leitura correta e: eles deram sinal historico, mas precisam ser reaproveitados em versoes novas e aprovadas.</p>
+        </div>
+        <div class="card span12">
+          <h3>Criativos detalhados</h3>
+          <div class='table-wrap '><table><thead><tr><th>Criativo</th><th>Status</th><th>Gasto</th><th>Leads pixel</th><th>CPL</th><th>Imp.</th></tr></thead><tbody><tr><td><b>PROT - 02</b><small>[RJ] 30+ — Cópia</small></td><td>rejected</td><td>R$ 1.536,86</td><td>398</td><td>R$ 3,86</td><td>62.645</td></tr><tr><td><b>PNCH - 05</b><small>[RJ] 30+</small></td><td>rejected</td><td>R$ 939,01</td><td>189</td><td>R$ 4,97</td><td>33.765</td></tr><tr><td><b>LV - PROT - 02</b><small>RMKT</small></td><td>active</td><td>R$ 538,44</td><td>85</td><td>R$ 6,33</td><td>13.351</td></tr><tr><td><b>LV - PROT - 02</b><small>[RJ] 30+</small></td><td>not_delivering</td><td>R$ 564,48</td><td>70</td><td>R$ 8,06</td><td>16.960</td></tr><tr><td><b>PNCH - 06</b><small>[RJ] 30+</small></td><td>not_delivering</td><td>R$ 134,36</td><td>57</td><td>R$ 2,36</td><td>4.227</td></tr><tr><td><b>PNCH - 06</b><small>[RJ] 30+</small></td><td>not_delivering</td><td>R$ 393,13</td><td>54</td><td>R$ 7,28</td><td>9.630</td></tr><tr><td><b>PROT - 02</b><small>[RJ] 30+ — Cópia</small></td><td>not_delivering</td><td>R$ 208,33</td><td>54</td><td>R$ 3,86</td><td>7.169</td></tr><tr><td><b>LV - PROT - 04</b><small>RMKT</small></td><td>active</td><td>R$ 129,99</td><td>20</td><td>R$ 6,50</td><td>3.022</td></tr><tr><td><b>LV - PROT - 04</b><small>[RJ] 30+</small></td><td>not_delivering</td><td>R$ 120,66</td><td>19</td><td>R$ 6,35</td><td>3.067</td></tr><tr><td><b>PNCH - 02</b><small>[RJ] 30+</small></td><td>not_delivering</td><td>R$ 50,67</td><td>14</td><td>R$ 3,62</td><td>1.691</td></tr><tr><td><b>LV - PROT - 05</b><small>[RJ] 30+</small></td><td>not_delivering</td><td>R$ 4,20</td><td>2</td><td>R$ 2,10</td><td>102</td></tr><tr><td><b>PNCH - 08</b><small>[RJ] 30+</small></td><td>not_delivering</td><td>R$ 16,37</td><td>1</td><td>R$ 16,37</td><td>360</td></tr></tbody></table></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="section-title"><div class="num">4</div><div><h2>CRM agosto: vinculo com lead real</h2><p>Fonte: export de leads ate 20/08, filtrando apenas fonte_agencia = NextBase.</p></div></div>
+      <div class="grid">
+        <div class="span12 kpi-row">
+          <article class='kpi light'><span>Leads NextBase CRM</span><strong>539</strong><small>agosto ate 20/08</small></article>
+          <article class='kpi light'><span>Google no CRM</span><strong>393</strong><small>plataforma_origem Google Ads/Google</small></article>
+          <article class='kpi light'><span>Meta no CRM</span><strong>144</strong><small>plataforma_origem Meta Ads</small></article>
+          <article class='kpi light'><span>Avancaram no funil</span><strong>17</strong><small>3,2% do CRM NextBase</small></article>
+        </div>
+        <div class="card span5">
+          <h3>Origem dos leads CRM</h3>
+          <div class='table-wrap '><table><thead><tr><th>Origem</th><th>Leads</th><th>%</th></tr></thead><tbody><tr><td>Google Ads</td><td>393</td><td>72,9%</td></tr><tr><td>Meta Ads</td><td>144</td><td>26,7%</td></tr><tr><td>Instagram/outros</td><td>2</td><td>0,4%</td></tr></tbody></table></div>
+        </div>
+        <div class="card span7">
+          <h3>Status dentro do CRM</h3>
+          <div class='table-wrap '><table><thead><tr><th>Status CRM</th><th>Leads NextBase</th><th>%</th></tr></thead><tbody><tr><td>Novo Lead</td><td>365</td><td>67,7%</td></tr><tr><td>Venda perdida</td><td>136</td><td>25,2%</td></tr><tr><td>Qualificando</td><td>19</td><td>3,5%</td></tr><tr><td>Interesse em Agendar</td><td>4</td><td>0,7%</td></tr><tr><td>CONSULTA AGENDADA</td><td>4</td><td>0,7%</td></tr><tr><td>Pagamento</td><td>4</td><td>0,7%</td></tr><tr><td>RETORNO AGENDADO</td><td>3</td><td>0,6%</td></tr><tr><td>AGENDADO PROCEDIMENTO</td><td>2</td><td>0,4%</td></tr><tr><td>Coleta de Dados</td><td>1</td><td>0,2%</td></tr><tr><td>Lead dor</td><td>1</td><td>0,2%</td></tr></tbody></table></div>
+        </div>
+        <div class="card span12">
+          <div class="note"><b>Leitura importante:</b> Google informa 2.212 conversoes, Meta informa 1.027 leads pixel, mas o CRM de agosto mostra 539 leads NextBase. Isso nao e erro sozinho: sao janelas e definicoes diferentes. A decisao operacional deve usar CRM/consultas como verdade de funil, e plataformas como leitura de origem, custo e teste.</div>
+        </div>
+        <div class="card span12">
+          <h3>Consultas e avancos reais no CRM</h3>
+          <p>No export de agosto existem <b>17</b> registros NextBase em status de avanco: interesse em agendar, consulta agendada, pagamento, retorno agendado ou procedimento agendado. Isso e diferente das conversoes de plataforma e deve ser tratado como a camada mais proxima da verdade comercial.</p>
+          <p>Pela origem registrada, <b>16</b> desses avancos aparecem como Google Ads e <b>1</b> como Meta Ads. A limitacao e que os campos UTM/campanha vieram praticamente vazios, entao ainda nao da para cravar qual campanha especifica gerou cada consulta.</p>
+          
+    <div class="grid">
+      <div class="span6"><div class='table-wrap '><table><thead><tr><th>Status de avanço</th><th>Qtd.</th></tr></thead><tbody><tr><td>Interesse em Agendar</td><td>4</td></tr><tr><td>CONSULTA AGENDADA</td><td>4</td></tr><tr><td>Pagamento</td><td>4</td></tr><tr><td>RETORNO AGENDADO</td><td>3</td></tr><tr><td>AGENDADO PROCEDIMENTO</td><td>2</td></tr></tbody></table></div></div>
+      <div class="span6"><div class='table-wrap '><table><thead><tr><th>Canal no CRM</th><th>Qtd.</th></tr></thead><tbody><tr><td>Paid Search (Google)</td><td>8</td></tr><tr><td>Google</td><td>6</td></tr><tr><td>Facebook/Meta</td><td>1</td></tr><tr><td>TikTok</td><td>1</td></tr><tr><td>Paid Social (Meta)</td><td>1</td></tr></tbody></table></div></div>
+    </div>
+    
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="section-title"><div class="num">5</div><div><h2>Conclusao operacional</h2><p>O que fica claro quando conecta agencia, plataformas e CRM.</p></div></div>
+      <div class="grid">
+        <div class="card span6">
+          <h3>O que esta funcionando</h3>
+          <p><b>1.</b> A operacao NextBase consegue gerar volume com custo marginal competitivo quando Search e funil estao maduros.</p>
+          <p><b>2.</b> Preenchimento Estetico e o Search mais saudavel: tem o melhor CPA de pesquisa no raio-x e deve ser protegido.</p>
+          <p><b>3.</b> Meta mostra criativos com volume barato de lead pixel, principalmente PROT/PNCH, e RMKT/site novo ajudam a manter presenca.</p>
+        </div>
+        <div class="card span6">
+          <h3>O que precisa corrigir antes de escalar</h3>
+          <p><b>1.</b> A conversao principal do Google e Clique Whatsapp e ainda tem alerta de tag sem pings nos ultimos 7 dias. Isso precisa virar evento de lead/conversa/consulta mais confiavel.</p>
+          <p><b>2.</b> Duplicatas Forms no Google confundem leitura de campanha e podem canibalizar verba.</p>
+          <p><b>3.</b> Meta nao pode ser otimizado apenas para pixel lead se o criterio da casa e consulta/agendamento.</p>
+        </div>
+        <div class="card span12">
+          <h3>Plano pratico de 14 dias</h3>
+          <div class="grid">
+            <div class="step span4"><h3>01 · Mensuracao</h3><p>Revisar tag do clique WhatsApp, diferenciar lead, conversa iniciada, consulta agendada e pagamento. Sem isso, PMax parece melhor do que talvez seja.</p></div>
+            <div class="step span4"><h3>02 · Google</h3><p>Manter Marca e Preenchimento Estetico. Reestruturar duplicatas Forms e termos amplos de baixa intencao antes de subir verba.</p></div>
+            <div class="step span4"><h3>03 · Meta</h3><p>Recriar winners PROT/PNCH aprovaveis, separar aquecimento de conversao e otimizar para evento mais proximo do funil real.</p></div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+  <footer class="footer">Relatorio gerado pela Luminus · Dr. Guilherme Braga · 2026-08-20 · Fontes preservadas na pasta fontes.</footer>
+</body>
+</html>
