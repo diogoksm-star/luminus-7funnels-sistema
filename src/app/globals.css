@@ -34,9 +34,10 @@
   --color-gold: var(--gold);
   --color-gold-light: var(--gold-light);
 
-  --font-display: var(--font-space), "Space Grotesk", sans-serif;
-  --font-body: var(--font-space), "Space Grotesk", sans-serif;
-  --font-mono: var(--font-mono), "JetBrains Mono", monospace;
+  /* Keep the build independent of Google Fonts availability. */
+  --font-display: "Trebuchet MS", "Segoe UI", sans-serif;
+  --font-body: "Segoe UI", Arial, sans-serif;
+  --font-mono: "Cascadia Mono", Consolas, monospace;
 }
 
 * {
