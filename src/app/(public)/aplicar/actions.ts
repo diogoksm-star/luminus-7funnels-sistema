@@ -61,15 +61,15 @@ function recommendProduct(score: number, answers: Answers) {
     revenue.includes("Acima de R$200.000") ||
     budget.includes("acima de R$50.000")
   ) {
-    return "FLUXO Scale";
+    return "Coprodução de Crescimento";
   }
 
   if (score >= 68 || bottleneck.includes("Dados") || revenue.includes("R$80.000 a R$200.000")) {
-    return "FLUXO Core";
+    return "Retainer de Operação";
   }
 
-  if (score >= 45) return "FLUXO Essencial";
-  return "Projeto / Nao aprovado";
+  if (score >= 45) return "Sprint de Implementação";
+  return "Projeto / Não aprovado";
 }
 
 function priorityFromScore(score: number) {
@@ -79,10 +79,10 @@ function priorityFromScore(score: number) {
 }
 
 function valueFromProduct(product: string) {
-  if (product === "FLUXO Scale") return 14400;
-  if (product === "FLUXO Core") return 10500;
-  if (product === "FLUXO Essencial") return 7500;
-  return 2500;
+  if (product === "Coprodução de Crescimento") return 18000;
+  if (product === "Retainer de Operação") return 12000;
+  if (product === "Sprint de Implementação") return 6000;
+  return 3000;
 }
 
 export async function submitApplication(answers: Answers) {

@@ -3,60 +3,60 @@ import { Badge, Card, Checklist, Eyebrow, PageHeader, Table, Timeline } from "@/
 import { entrySteps, fluxoScope, implementationNote, luminusScale } from "@/lib/public-content";
 
 const terms = [
-  ["Investimento minimo", "R$4.000/mes — piso da agencia FLUXO, sem excecao."],
-  ["Midia", "Sempre por conta do cliente, fora do fee mensal."],
+  ["Investimento mínimo", "R$4.000/mês — piso do retainer de operação contínua."],
+  ["Mídia", "Sempre por conta do cliente, fora do fee mensal."],
   ["Contrato inicial", "90 dias para todos os planos recorrentes."],
-  ["Renovacao", "Mensal automatica apos o ciclo inicial."],
-  ["Cancelamento", "Aviso com 15 dias de antecedencia."],
+  ["Renovação", "Mensal automática após o ciclo inicial."],
+  ["Cancelamento", "Aviso com 15 dias de antecedência."],
   ["Pagamento", "Mensal antecipado."],
-  ["Setup fee", "Nao cobrado; absorvido pelo ciclo inicial de 90 dias."],
-  ["Revenue share", "Praticado via Luminus Scale — modelo separado, fora da linha FLUXO, ver secao propria abaixo."],
+  ["Setup fee", "Não cobrado; absorvido pelo ciclo inicial de 90 dias."],
+  ["Revenue share", "Praticado via Coprodução (Luminus Scale) — % sobre receita bruta gerada."],
 ];
 
 const recommendationRows = [
-  ["1 oferta, 1-2 canais, operacao basica", "FLUXO a partir de R$4.000/mes", "—"],
-  ["Multiplos canais ou implementacao pesada (oferta/tracking/automacao do zero)", "FLUXO a partir de R$6.000/mes", "—"],
-  ["Quer sistema de IA combinado com trafego", "FLUXO R$6.000/mes+ com componente de IA", "—"],
-  ["Expert com audiencia/base propria e confianca estabelecida", "Luminus Scale (coproducao)", "—"],
-  ["Empresa quer sistema de gestao com agentes de IA internamente", "RWG (negocio separado, ticket minimo R$20.000)", "—"],
+  ["1 oferta, 1-2 canais, operação de aquisição base", "Retainer a partir de R$4.000/mês", "—"],
+  ["Múltiplos canais e implementação avançada (oferta/tracking/automação)", "Retainer R$6.000/mês+", "—"],
+  ["Quer esteira de IA combinada com tráfego", "Retainer R$6.000/mês+ com componente de IA", "—"],
+  ["Expert com audiência/base própria e confiança estabelecida", "Luminus Scale (coprodução % sobre receita)", "—"],
+  ["Empresa quer sistema de gestão com agentes de IA internamente", "RWG (negócio separado, ticket mínimo R$15.000)", "—"],
 ];
 
 export default function OfertasPage() {
   return (
     <div>
       <PageHeader
-        label="Modulo / Ofertas"
-        title="Catalogo comercial"
-        description="Escopo, regras comerciais e Luminus Scale. Esta tela e o mapa interno para diagnostico, proposta e onboarding."
+        label="Módulo / Ofertas"
+        title="Catálogo Comercial"
+        description="Escopo, modelos contratuais e esteira de entregas. O mapa de operação para diagnóstico, proposta e onboarding."
       />
 
       <section className="mb-12 grid grid-cols-2 gap-5 max-lg:grid-cols-1">
         <Card>
           <div className="font-mono text-[0.68rem] font-semibold uppercase tracking-[0.16em] text-[var(--gold-light)]">
-            Agencia
+            Agência / Retainer
           </div>
-          <h2 className="mt-3 text-2xl">Sistema FLUXO</h2>
+          <h2 className="mt-3 text-2xl">Engenharia de Aquisição</h2>
           <p className="mt-3 text-sm leading-relaxed text-[var(--muted)]">
-            Operacao mensal de aquisicao e conversao: canal, criativo, pagina,
-            tracking, implementacao e proximo ciclo de teste. Sem tiers fixos —
-            piso de R$4.000/mes, escopo escala com o investimento.
+            Operação mensal contínua: tráfego multicanal, criativos em lote,
+            páginas de alta conversão, tracking CAPI server-side e relatórios executivos.
+            Piso de R$4.000/mês.
           </p>
         </Card>
         <Card>
           <div className="font-mono text-[0.68rem] font-semibold uppercase tracking-[0.16em] text-[var(--gold-light)]">
-            Coproducao
+            Coprodução
           </div>
           <h2 className="mt-3 text-2xl">Luminus Scale</h2>
           <p className="mt-3 text-sm leading-relaxed text-[var(--muted)]">
-            Modelo separado do FLUXO — % sobre receita em vez de fee fixo.
-            Ver secao propria abaixo.
+            Sociedade de crescimento para quem já tem audiência ou autoridade validada —
+            remuneração percentual sobre a receita bruta gerada.
           </p>
         </Card>
       </section>
 
       <section className="mb-12">
-        <Eyebrow>Escopo FLUXO</Eyebrow>
-        <h2 className="mb-6 mt-4 text-2xl">Piso de R$4.000/mes. Sem tabela fechada.</h2>
+        <Eyebrow>Escopo de Operação</Eyebrow>
+        <h2 className="mb-6 mt-4 text-2xl">Piso de R$4.000/mês. Calibrado por diagnóstico.</h2>
         <div className="grid grid-cols-3 gap-5 max-xl:grid-cols-1">
           {fluxoScope.map((tier) => (
             <Card

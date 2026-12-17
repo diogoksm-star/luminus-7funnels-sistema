@@ -5,6 +5,9 @@ import { redirect } from "next/navigation";
 import { logActivity } from "@/lib/activity-db";
 import { processRecords } from "@/lib/process-workspace";
 import { createSupabaseAdminClient } from "@/lib/supabase/server";
+import { cookies } from "next/headers";
+import { SESSION_COOKIE, verifySession } from "@/lib/auth";
+import { deliveryStatus, deliveryRisk, deliveryDate } from "@/lib/delivery-input";
 
 const revalidateOperationalPaths = () => {
   ["/operacional", "/projetos", "/entregas", "/financeiro"].forEach((path) => revalidatePath(path));
@@ -921,4 +924,53 @@ export async function updateProcessRun(formData: FormData) {
   revalidatePath("/processos");
   revalidateLinked(run?.linked_type ?? null, run?.linked_id ?? null);
   redirectBack(formData, "Execucao salva", `/processos/${processId}`);
+}
+
+async function requireDeliverySession() {
+  const token = (await cookies()).get(SESSION_COOKIE)?.value;
+  if (!await verifySession(token)) throw new Error("Sessão inválida.");
+}
+
+export async function updateDeliveryItem(data: {
+  id: string; status?: string; title?: string; owner?: string;
+  risk?: string; dueAt?: string; note?: string;
+}) {
+  await requireDeliverySession();
+  const patch: Record<string, string> = { updated_at: new Date().toISOString() };
+  if (data.title !== undefined) {
+    if (!data.title.trim()) throw new Error("Informe o título.");
+    patch.title = data.title.trim();
+  }
+  if (data.status !== undefined) patch.status = deliveryStatus(data.status);
+  if (data.owner !== undefined) {
+    if (!data.owner.trim()) throw new Error("Informe o responsável.");
+    patch.owner = data.owner.trim();
+  }
+  if (data.risk !== undefined) patch.risk = deliveryRisk(data.risk);
+  if (data.dueAt !== undefined) patch.due_at = deliveryDate(data.dueAt);
+  if (data.note !== undefined) patch.note = data.note;
+  const { error } = await createSupabaseAdminClient().from("deliveries")
+    .update(patch).eq("id", data.id).select("id").single();
+  if (error) throw new Error(error.message);
+  revalidateOperationalPaths();
+}
+
+export async function createDeliveryItem(data: {
+  title: string; projectId?: string | null; clientId?: string | null;
+  owner: string; status: string; risk: string; dueAt: string; note?: string; type?: string;
+}) {
+  await requireDeliverySession();
+  if (!data.title.trim() || !data.owner.trim()) throw new Error("Informe título e responsável.");
+  const linkedClientId = data.projectId ? await projectClientId(data.projectId) : null;
+  if (data.projectId && !linkedClientId) throw new Error("Projeto inválido.");
+  if (data.clientId && linkedClientId && data.clientId !== linkedClientId) throw new Error("Cliente e projeto incompatíveis.");
+  const { data: created, error } = await createSupabaseAdminClient().from("deliveries").insert({
+    title: data.title.trim(), project_id: data.projectId || null,
+    client_id: data.clientId || linkedClientId, owner: data.owner.trim(),
+    status: deliveryStatus(data.status), risk: deliveryRisk(data.risk),
+    due_at: deliveryDate(data.dueAt), note: data.note || null, type: data.type || null,
+  }).select("id").single();
+  if (error || !created) throw new Error(error?.message || "Entrega não criada.");
+  revalidateOperationalPaths();
+  return created.id as string;
 }

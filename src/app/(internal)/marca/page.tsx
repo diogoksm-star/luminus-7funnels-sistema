@@ -23,7 +23,7 @@ const voiceRows = [
 ];
 
 const vocabularyRows = [
-  ["Sistema FLUXO", "Metodologia operacional da casa", "metodo, framework, pacote"],
+  ["Engenharia de Aquisição", "Metodologia operacional da casa", "método genérico, pacote"],
   ["Arquitetura de Receita", "Categoria da luminus", "agencia de trafego, consultoria generica"],
   ["Infraestrutura de Receita", "O que construimos e operamos", "estrategia solta de marketing"],
   ["Zonas de Conversao", "Pontos onde a decisao acontece", "etapas genericas do funil"],

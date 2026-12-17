@@ -1,7 +1,10 @@
 import { redirect } from "next/navigation";
 
-export { metadata } from "./servicos/page";
+export const metadata = {
+  title: "Hub Operacional",
+  description: "Central Operacional de Entregas e Projetos",
+};
 
 export default function HomePage() {
-  redirect("/servicos");
+  redirect("/entregas");
 }

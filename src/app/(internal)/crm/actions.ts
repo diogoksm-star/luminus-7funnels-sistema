@@ -5,9 +5,12 @@ import { processRecords } from "@/lib/process-workspace";
 import { createSupabaseAdminClient } from "@/lib/supabase/server";
 
 function mrrFromProduct(product: string | null) {
-  if (product === "FLUXO Scale") return 4800;
-  if (product === "FLUXO Core") return 3500;
-  if (product === "FLUXO Essencial") return 2500;
+  // Preserve pricing when an existing lead still carries a historical product.
+  const historical: Record<string, number> = { "FLUXO Scale": 4800, "FLUXO Core": 3500, "FLUXO Essencial": 2500 };
+  if (product && historical[product]) return historical[product];
+  if (product === "Coprodução de Crescimento") return 6000;
+  if (product === "Retainer de Operação") return 4000;
+  if (product === "Sprint de Implementação") return 3500;
   return 0;
 }
 
@@ -24,15 +27,19 @@ function isoMonthPlus(months: number) {
 }
 
 function scopeFromProduct(product: string) {
-  if (product === "FLUXO Scale") {
-    return ["2 canais ou 2 ofertas", "30 criativos/mes", "Dashboard de decisao", "Handoff comercial"];
+  if (product === "Coprodução de Crescimento" || product === "FLUXO Scale") {
+    return ["2 canais ou 2 ofertas", "30 criativos/mês", "Dashboard de decisão", "Handoff comercial"];
   }
 
   if (product === "FLUXO Essencial") {
     return ["1 canal dominante", "12 criativos/mes", "Tracking base", "Relatorio quinzenal"];
   }
 
-  return ["1 canal dominante", "25 criativos/mes", "Ate 2 paginas ou fluxos", "Dashboard de decisao"];
+  if (product === "Sprint de Implementação") {
+    return ["Entrega pontual", "Página + Tracking", "Setup inicial de campanhas", "Relatório de go-live"];
+  }
+
+  return ["1 canal dominante", "25 criativos/mês", "Até 2 páginas ou fluxos", "Dashboard de decisão"];
 }
 
 async function ensureProcessRun({
@@ -191,7 +198,7 @@ export async function closeClient(formData: FormData) {
   const leadId = String(formData.get("leadId"));
   const lead = await getLead(leadId);
   const supabase = createSupabaseAdminClient();
-  const product = lead.recommended_product ?? "FLUXO Core";
+  const product = lead.recommended_product ?? "Retainer de Operação";
   const mrr = mrrFromProduct(product);
 
   await updateLeadStage(leadId, "client", "Criar onboarding e iniciar operacao.", 100);

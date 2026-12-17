@@ -47,7 +47,7 @@ export default async function ProjectsPage({
       <PageHeader
         label="Modulo / Projetos"
         title="Carteira de operacoes"
-        description="Cada contrato vira uma operacao com escopo, dono, marco, risco e progresso. Projetos pontuais ficam separados do recorrente FLUXO."
+        description="Cada contrato vira uma operação com escopo, dono, marco, risco e progresso. Acompanhamento cirúrgico de entregas e SLAs."
       />
       <SavedNotice message={saved} />
 
