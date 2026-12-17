@@ -10,7 +10,7 @@ import { Badge, Card, Eyebrow, Metric, PageHeader, Table } from "@/components/ui
 
 const modules = [
   ["CRM", "/crm", "Aplicacoes, diagnosticos, propostas e fechamento."],
-  ["Ofertas", "/ofertas", "Planos FLUXO, projetos e regra comercial."],
+  ["Ofertas", "/ofertas", "Serviços, escopos, projetos e regra comercial."],
   ["Processos", "/processos", "Onboarding, rotina, papeis e SOPs."],
   ["Conteudo", "/conteudo", "Pilares, backlog e pipeline editorial."],
   ["Documentos", "/documentos", "Fontes oficiais do ecossistema."],
